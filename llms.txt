@@ -16,11 +16,11 @@ Put the AGI in the bag, bro.
 
 ## Latest Posts
 
+- [Writing Is Thinking](https://jamesonstone.io/blog/2026/11/30/writing-is-thinking.html): A document I did not write is a document I have not thought through: the meeting document has to be written by the person in the room, because a generated draft skips the belief and a verbal agreement settles an adjacent problem.
 - [Praxist and Praxistry](https://jamesonstone.io/blog/2026/11/30/praxist-and-praxistry.html): A solved result is useful and still not in anyone's hands: praxistry is the work of seeing what a scientific or mathematical idea makes possible, then building the product that puts it there.
 - [Memory Systems XXI: No Surgical Fix](https://jamesonstone.io/blog/2026/11/27/memory-systems-no-surgical-fix.html): A fact baked into weights has no surgical update: a full rebuild keeps the score, a merge swings accuracy, and sequential knowledge edits forget, so a memory you live with has to change as text.
 - [The Tyranny of the KV Cache](https://jamesonstone.io/blog/2026/11/26/the-tyranny-of-the-kv-cache.html): The KV cache makes append-only transcripts cheap and editing expensive, so agents keep everything; a cheaper cache changes the bill, not the shape, and memory has to be managed at the conduit.
 - [Memory Systems XX: The Price of Compiling](https://jamesonstone.io/blog/2026/11/25/memory-systems-the-price-of-compiling.html): Compiling settled memory into weights is a trade: an adapter forgets about as much as it learns, and a replay repair shrinks the bill without making the write free.
-- [Do Things That Don't Generalize, and Then Generalize Them](https://jamesonstone.io/blog/2026/11/25/do-things-that-dont-generalize-then-generalize-them.html): Find the load-bearing exception first, then extract what transfers; generalizing early erases the exception, and a written pattern is what the next model can learn.
 
 ## Public Projects
 
