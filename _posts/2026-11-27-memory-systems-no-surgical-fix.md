@@ -26,4 +26,4 @@ My claim is that a memory you have to live with has to change as text. Weights c
 [2] Meng, Bau, Andonian and Belinkov, ["Locating and Editing Factual Associations in GPT"](https://arxiv.org/abs/2202.05262), 2022<br>
 [3] Gupta, Rao and Anumanchipalli, ["Model Editing at Scale leads to Gradual and Catastrophic Forgetting"](https://arxiv.org/abs/2401.07453), Findings of ACL 2024
 
-*[A philosophical exploration in memory systems](/blog/2026/11/08/memory-systems-introduction.html), part 21.* [Terms](/blog/2026/11/08/memory-systems-terms.html) · [Previous: The Price of Compiling](/blog/2026/11/25/memory-systems-the-price-of-compiling.html)
+*[A philosophical exploration in memory systems](/blog/2026/11/08/memory-systems-introduction.html), part 21.* [Terms](/blog/2026/11/08/memory-systems-terms.html) · [Previous: The Price of Compiling](/blog/2026/11/25/memory-systems-the-price-of-compiling.html) · [Next: Sidecar and Harness](/blog/2026/12/01/memory-systems-sidecar-and-harness.html)

@@ -35,5 +35,6 @@ The notes, in the order they were written:
 19. [Memory Is a Process, Not a Taxonomy](/blog/2026/11/14/memory-systems-memory-is-a-process-not-a-taxonomy.html)
 20. [The Price of Compiling](/blog/2026/11/25/memory-systems-the-price-of-compiling.html)
 21. [No Surgical Fix](/blog/2026/11/27/memory-systems-no-surgical-fix.html)
+22. [Sidecar and Harness](/blog/2026/12/01/memory-systems-sidecar-and-harness.html)
 
 *A philosophical exploration in memory systems.* [Next: Terms](/blog/2026/11/08/memory-systems-terms.html)
