@@ -18,4 +18,4 @@ The strongest objection to me is the one the article makes: every guess about wh
 
 [1] Arjun Kumar, ["The bitter lesson for agent memory"](https://hatchery.build/blog/the-bitter-lesson-for-agent-memory), Hatchery, Dec 2, 2026
 
-*[A philosophical exploration in memory systems](/blog/2026/11/08/memory-systems-introduction.html), part 23.* [Terms](/blog/2026/11/08/memory-systems-terms.html) · [Previous: Sidecar and Harness](/blog/2026/12/01/memory-systems-sidecar-and-harness.html)
+*[A philosophical exploration in memory systems](/blog/2026/11/08/memory-systems-introduction.html), part 23.* [Terms](/blog/2026/11/08/memory-systems-terms.html) · [Previous: Sidecar and Harness](/blog/2026/12/01/memory-systems-sidecar-and-harness.html) · [Next: The Sidecar Pivot](/blog/2026/12/02/memory-systems-the-sidecar-pivot.html)
