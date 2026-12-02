@@ -26,4 +26,4 @@ The strongest objection is that a small contract is a limit, and a memory system
 
 [1] Qijia Zhuang, Rui Liu, and Yuxiang Ren, ["Who Schedules Agent Memory? A Sidecar Approach to Long-Horizon Tasks"](https://arxiv.org/abs/2611.00779), arXiv 2611.00779, 2026
 
-*[A philosophical exploration in memory systems](/blog/2026/11/08/memory-systems-introduction.html), part 22.* [Terms](/blog/2026/11/08/memory-systems-terms.html) · [Previous: No Surgical Fix](/blog/2026/11/27/memory-systems-no-surgical-fix.html)
+*[A philosophical exploration in memory systems](/blog/2026/11/08/memory-systems-introduction.html), part 22.* [Terms](/blog/2026/11/08/memory-systems-terms.html) · [Previous: No Surgical Fix](/blog/2026/11/27/memory-systems-no-surgical-fix.html) · [Next: Search Is Not Serve](/blog/2026/12/02/memory-systems-search-is-not-serve.html)
