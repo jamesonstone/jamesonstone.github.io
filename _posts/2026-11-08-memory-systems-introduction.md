@@ -37,5 +37,7 @@ The notes, in the order they were written:
 21. [No Surgical Fix](/blog/2026/11/27/memory-systems-no-surgical-fix.html)
 22. [Sidecar and Harness](/blog/2026/12/01/memory-systems-sidecar-and-harness.html)
 23. [Search Is Not Serve](/blog/2026/12/02/memory-systems-search-is-not-serve.html)
+24. [The Sidecar Pivot](/blog/2026/12/02/memory-systems-the-sidecar-pivot.html)
+25. [eBPF and the Sidecar](/blog/2026/12/02/memory-systems-ebpf-and-the-sidecar.html)
 
 *A philosophical exploration in memory systems.* [Next: Terms](/blog/2026/11/08/memory-systems-terms.html)
