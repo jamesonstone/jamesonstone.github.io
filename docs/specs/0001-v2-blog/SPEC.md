@@ -222,7 +222,7 @@ The feature depends on GitHub Pages and Jekyll as the publishing and content mod
 2. The blog post URL shape must be `/blog/YYYY/MM/DD/slug.html`.
 3. New posts must be authored as concise Markdown posts with front matter containing the data needed to render title, date, layout, and optional classification or excerpt metadata.
 4. The homepage must make the new blog identity clear and provide direct navigation to `Blog`, `Paintings`, `Projects`, and `About`.
-5. The blog archive must list migrated public posts and future posts in a clear dated reading order.
+5. The blog archive must list migrated public posts and newer writing by year, newest first, with dates and archive labels visible.
 6. Public legacy blog posts from the old repository must be migrated as archive material mostly verbatim, with only necessary formatting, metadata, link, asset-path, and public-identity normalization changes.
 7. Dot-prefixed old-blog Markdown files must remain unpublished and out of the migration unless a later approval explicitly changes scope.
 8. Migrated posts without reliable front matter dates must derive dates from old-repo Git history when practical and mark uncertainty in metadata or implementation notes when the date cannot be proven.
@@ -232,7 +232,7 @@ The feature depends on GitHub Pages and Jekyll as the publishing and content mod
 12. The site must not include generated legacy artifacts such as `_site`, `params.json`, or `javascripts/scale.fix.js`.
 13. Deployment must default to GitHub Pages publishing on push without a custom Pages workflow unless implementation discovers a concrete need for custom Actions behavior.
 14. The implementation must document local preview and the Codex-assisted new-post workflow.
-15. The visual design must be whimsical but restrained, high contrast, readable, responsive, and blog-first, with no marketing-style landing page or heavy decorative treatment that competes with reading.
+15. The visual design must be whimsical but restrained, high contrast, readable, responsive, and blog-first. The archive uses one decorative masthead illustration and short link animations that respect reduced-motion preferences.
 16. The implementation must keep product code, templates, styles, and content structure minimal and explicit.
 
 ## ACCEPTANCE

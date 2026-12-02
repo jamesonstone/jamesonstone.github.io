@@ -72,6 +72,12 @@ class MachineContentTest < Minitest::Test
       refute_includes index, 'name="twitter:site"'
       refute_includes index, 'name="twitter:creator"'
       refute_includes index, "article:published_time"
+      archive = File.read(File.join(root, "_site", "blog", "index.html"))
+      fixture_year = archive[/<section class="blog-year" aria-labelledby="blog-year-2000">.*?<\/section>/m]
+      assert fixture_year, "expected a section for the fixture posts' year"
+      assert_equal ["/blog/2000/01/03/explicit.html", "/blog/2000/01/02/public.html"],
+                   fixture_year.scan(/class="blog-post" href="([^"]+)"/).flatten
+      refute_includes archive, 'href="/blog/2999/01/01/future.html"'
       preview = File.read(File.join(root, "_site", "blog", "2026", "11", "15", "micromanaging-the-model.html"))
       assert_includes preview, 'property="og:title" content="Micromanaging the Model"'
       assert_includes preview, 'property="og:type" content="article"'

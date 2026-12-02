@@ -11,8 +11,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
     {% if page.home %}<link rel="stylesheet" href="{{ '/assets/css/home.css' | relative_url }}">{% endif %}
+    {% if page.blog_index %}<link rel="stylesheet" href="{{ '/assets/css/blog.css' | relative_url }}">{% endif %}
   </head>
-  <body{% if page.home %} class="is-home"{% endif %}>
+  <body{% if page.home %} class="is-home"{% elsif page.blog_index %} class="is-blog-index"{% endif %}>
     <a class="skip-link" href="#main-content">Skip to content</a>
     <header class="site-header">
       <div class="site-header__inner">

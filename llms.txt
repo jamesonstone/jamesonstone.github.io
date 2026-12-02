@@ -7,7 +7,7 @@ Put the AGI in the bag, bro.
 ## Primary Pages
 
 - [Home](https://jamesonstone.io/): The blog homepage, latest writing, and a painting from the visual archive.
-- [Blog](https://jamesonstone.io/blog/): Complete writing archive.
+- [Blog](https://jamesonstone.io/blog/): Complete writing archive, organized by year.
 - [Paintings](https://jamesonstone.io/paintings/): A small visual archive.
 - [Projects](https://jamesonstone.io/projects/): Public tools and project records.
 - [Reasoning Machines](https://jamesonstone.io/reasoning-machines/): Studio, organizations, products, and research tools.
