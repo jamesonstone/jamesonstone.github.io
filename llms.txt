@@ -67,7 +67,7 @@ Put the AGI in the bag, bro.
 - [Applied Symbolics](https://github.com/appliedsymbolics): GitHub organization; its product sites are Ambient OS and OpenCarrier.
 - [Ambient OS](https://ambientos.dev/): Operations software marketing site.
 - [OpenCarrier](https://opencarrier.dev/): Carrier API marketing site.
-- [Limina Dev](https://limina-dev.github.io/): Warehouse and logistics software, including mapr and sortr.
+- [LiminaDev](https://limina-dev.github.io/): Warehouse and logistics software, including mapr and sortr.
 - [Spectral7](https://github.com/spectral7-ltd): Applied AI and operational software spanning logistics, communications, and knowledge systems.
 - [Scout](https://scout.jamesonstone.io/): AI research intelligence.
 - [Narrowband](https://narrowband.jamesonstone.io/): Software opportunity research.

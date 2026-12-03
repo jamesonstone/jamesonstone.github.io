@@ -8,7 +8,7 @@ Coordinator: jamesonstone/jamesonstone.github.io. Publication of the five prepar
 | Reasoning Machines | reasoningmachines/website | #2 / GH-2 | https://reasoningmachines.co/ | PR open; endpoint readiness pending |
 | Ambient OS | appliedsymbolics/ambientos.dev | #5 / GH-5 | https://ambientos.dev/ | PR open |
 | OpenCarrier | appliedsymbolics/opencarrier.dev | #5 / GH-5 | https://opencarrier.dev/ | PR open |
-| Limina Dev | limina-dev/limina-dev.github.io | #1 / GH-1 | https://limina-dev.github.io/ | PR open |
+| LiminaDev | limina-dev/limina-dev.github.io | #1 / GH-1 | https://limina-dev.github.io/ | PR open |
 | OpenVital | reasoningmachines/openvital-site | Separate workstream | https://openvital.co/ | Registration confirmed; live endpoint pending |
 | Applied Symbolics | Public organization profile | No new marketing repository | https://github.com/appliedsymbolics | Verified public identity |
 | Spectral7 | Public organization profile | No new marketing repository | https://github.com/spectral7-ltd | Verified profile; no public marketing site found |
