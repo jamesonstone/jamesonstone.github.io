@@ -39,5 +39,6 @@ The notes, in the order they were written:
 23. [Search Is Not Serve](/blog/2026/12/02/memory-systems-search-is-not-serve.html)
 24. [The Sidecar Pivot](/blog/2026/12/02/memory-systems-the-sidecar-pivot.html)
 25. [eBPF and the Sidecar](/blog/2026/12/02/memory-systems-ebpf-and-the-sidecar.html)
+26. [The Mesh Metaphor](/blog/2026/12/03/memory-systems-the-mesh-metaphor.html)
 
 *A philosophical exploration in memory systems.* [Next: Terms](/blog/2026/11/08/memory-systems-terms.html)

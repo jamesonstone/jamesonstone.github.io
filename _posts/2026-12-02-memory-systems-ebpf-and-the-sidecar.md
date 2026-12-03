@@ -27,4 +27,4 @@ So eBPF could sit beside the sidecar, posting what it saw for Dream to weigh. It
 [1] OpenAI, ["OpenAI and Cisco introduce Shirudo"](https://openai.com/index/introducing-shirudo/), November 23, 2026<br>
 [2] shirudo-dev, ["shirudo"](https://github.com/shirudo-dev/shirudo), README
 
-*[A philosophical exploration in memory systems](/blog/2026/11/08/memory-systems-introduction.html), part 25.* [Terms](/blog/2026/11/08/memory-systems-terms.html) · [Previous: The Sidecar Pivot](/blog/2026/12/02/memory-systems-the-sidecar-pivot.html)
+*[A philosophical exploration in memory systems](/blog/2026/11/08/memory-systems-introduction.html), part 25.* [Terms](/blog/2026/11/08/memory-systems-terms.html) · [Previous: The Sidecar Pivot](/blog/2026/12/02/memory-systems-the-sidecar-pivot.html) · [Next: The Mesh Metaphor](/blog/2026/12/03/memory-systems-the-mesh-metaphor.html)
