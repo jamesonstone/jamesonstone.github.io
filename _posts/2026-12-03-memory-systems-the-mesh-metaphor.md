@@ -28,4 +28,4 @@ What stays open is which mesh features are load-bearing here. Health checks, res
 [1] Istio, ["Architecture"](https://istio.io/latest/docs/ops/deployment/architecture/), Istio documentation<br>
 [2] Qijia Zhuang, Rui Liu, and Yuxiang Ren, ["Who Schedules Agent Memory? A Sidecar Approach to Long-Horizon Tasks"](https://arxiv.org/abs/2611.00779), arXiv 2611.00779, 2026
 
-*[A philosophical exploration in memory systems](/blog/2026/11/08/memory-systems-introduction.html), part 26.* [Terms](/blog/2026/11/08/memory-systems-terms.html) · [Previous: eBPF and the Sidecar](/blog/2026/12/02/memory-systems-ebpf-and-the-sidecar.html)
+*[A philosophical exploration in memory systems](/blog/2026/11/08/memory-systems-introduction.html), part 26.* [Terms](/blog/2026/11/08/memory-systems-terms.html) · [Previous: eBPF and the Sidecar](/blog/2026/12/02/memory-systems-ebpf-and-the-sidecar.html) · [Next: Narrow Evals, Narrow Conclusions](/blog/2026/12/03/memory-systems-narrow-evals-narrow-conclusions.html)
