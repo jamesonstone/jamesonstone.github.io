@@ -41,5 +41,6 @@ The notes, in the order they were written:
 25. [eBPF and the Sidecar](/blog/2026/12/02/memory-systems-ebpf-and-the-sidecar.html)
 26. [The Mesh Metaphor](/blog/2026/12/03/memory-systems-the-mesh-metaphor.html)
 27. [Narrow Evals, Narrow Conclusions](/blog/2026/12/03/memory-systems-narrow-evals-narrow-conclusions.html)
+28. [Fail-Open Memory](/blog/2026/12/04/memory-systems-fail-open-memory.html)
 
 *A philosophical exploration in memory systems.* [Next: Terms](/blog/2026/11/08/memory-systems-terms.html)
