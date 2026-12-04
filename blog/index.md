@@ -43,12 +43,29 @@ blog_index: true
         }
       }
 
-      function pickImage(lastSrc) {
+      function pathOf(value) {
+        if (!value) {
+          return "";
+        }
+        try {
+          return new URL(value, window.location.href).pathname;
+        } catch (_error) {
+          return value;
+        }
+      }
+
+      function pickImage(blocked) {
+        var blockedPaths = blocked.map(pathOf);
         var choices = images.filter(function (src) {
-          return src !== lastSrc;
+          return blockedPaths.indexOf(pathOf(src)) === -1;
         });
         var pool = choices.length > 0 ? choices : images;
         return pool[Math.floor(Math.random() * pool.length)];
+      }
+
+      function shownSrc() {
+        var image = document.querySelector(".blog-hero__art");
+        return image ? image.getAttribute("src") : null;
       }
 
       function escapeAttr(value) {
@@ -67,10 +84,10 @@ blog_index: true
         writeLast(src);
       }
 
-      showImage(pickImage(readLast()), true);
+      showImage(pickImage([readLast()]), true);
       window.addEventListener("pageshow", function (event) {
         if (event.persisted) {
-          showImage(pickImage(readLast()), false);
+          showImage(pickImage([readLast(), shownSrc()]), false);
         }
       });
     }());
