@@ -39,9 +39,12 @@ When `no review` is supplied:
 ---
 layout: post
 title: "Post title"
+category: ai
 date: YYYY-MM-DD HH:MM:SS -0400
 ---
 ```
+
+- Set `category` to exactly one of `ai`, `engineering`, `technology`, `human-performance`, `philosophy`, `teams`, `science`, or `life`. Do not put the category in the title. Use the singular key `category`.
 
 - Use the correct `America/New_York` UTC offset for the selected date.
 - Add `excerpt` or `tags` only when the user supplied them or they are clearly useful for the post.

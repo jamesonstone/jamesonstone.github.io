@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Introducing Mint"
+category: engineering
 date: 2026-10-18 07:40:00 -0400
 ---
 

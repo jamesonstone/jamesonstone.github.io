@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Memory Systems XVII: Tense Is Not Toward"
+category: ai
 date: 2026-11-09 16:17:00 -0500
 ---
 

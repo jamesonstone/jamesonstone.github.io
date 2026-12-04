@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Superposition III: Before the Prompt"
+category: philosophy
 date: 2026-10-25 11:23:00 -0400
 ---
 

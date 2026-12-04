@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Memory Systems XIII: Capacity"
+category: ai
 date: 2026-11-08 16:13:00 -0500
 ---
 

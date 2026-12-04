@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Memory Systems XXIII: Search Is Not Serve"
+category: ai
 date: 2026-12-02 16:00:00 -0500
 ---
 

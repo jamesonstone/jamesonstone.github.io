@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "[Pt 2] Installing and Configuring the Kubernetes Dashboard with Kind"
+category: engineering
 date: 2020-02-22 12:00:00 -0500
 archive: true
 date_source: legacy_git_first_commit

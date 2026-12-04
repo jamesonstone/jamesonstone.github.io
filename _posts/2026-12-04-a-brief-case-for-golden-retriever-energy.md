@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "A Brief Case for Golden Retriever Energy"
+category: life
 date: 2026-12-04 09:46:00 -0500
 ---
 

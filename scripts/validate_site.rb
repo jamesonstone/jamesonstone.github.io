@@ -53,6 +53,16 @@ LLMS_REQUIRED_SITE_ROUTES = [
 ].freeze
 
 LLMS_LATEST_POST_LIMIT = 5
+POST_CATEGORIES = %w[
+  ai
+  engineering
+  technology
+  human-performance
+  philosophy
+  teams
+  science
+  life
+].freeze
 SOCIAL_WIDTH = 1200
 SOCIAL_HEIGHT = 630
 SOCIAL_DESCRIPTION_LIMIT = 500
@@ -314,11 +324,23 @@ def post_date_path(post_id, value)
   post_time(post_id, value).strftime("%Y/%m/%d")
 end
 
+def assert_post_category(post_id, metadata)
+  category = metadata["category"]
+  return if POST_CATEGORIES.include?(category)
+
+  if category.nil? || category == ""
+    fail_with("#{post_id} missing required category front matter")
+  else
+    fail_with("#{post_id} has unknown category #{category.inspect}")
+  end
+end
+
 def assert_post_front_matter(post_id, metadata)
   fail_with("#{post_id} missing required layout front matter") unless metadata.key?("layout")
   fail_with("#{post_id} must use post layout") unless metadata["layout"] == "post"
   fail_with("#{post_id} missing required title front matter") if metadata["title"].to_s.strip.empty?
   fail_with("#{post_id} missing required date front matter") unless metadata.key?("date")
+  assert_post_category(post_id, metadata)
 end
 
 def latest_post_records

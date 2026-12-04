@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "You probably don't need the big model"
+category: ai
 date: 2026-11-10 08:00:00 -0500
 ---
 

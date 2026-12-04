@@ -55,6 +55,45 @@ class ValidateSiteTest < Minitest::Test
     end
   end
 
+  def test_missing_category_fails
+    with_site_fixture do |root|
+      write_post(
+        root,
+        "2026-06-08-uncategorized",
+        <<~YAML
+          layout: post
+          title: Uncategorized
+          date: 2026-06-08 12:00:00 -0400
+        YAML
+      )
+
+      _stdout, stderr, status = run_validator(root)
+
+      refute status.success?
+      assert_includes stderr, "2026-06-08-uncategorized missing required category front matter"
+    end
+  end
+
+  def test_unknown_category_fails
+    with_site_fixture do |root|
+      write_post(
+        root,
+        "2026-06-08-unknown-category",
+        <<~YAML
+          layout: post
+          title: Unknown Category
+          date: 2026-06-08 12:00:00 -0400
+          category: cooking
+        YAML
+      )
+
+      _stdout, stderr, status = run_validator(root)
+
+      refute status.success?
+      assert_includes stderr, '2026-06-08-unknown-category has unknown category "cooking"'
+    end
+  end
+
   def test_missing_rendered_permalink_fails
     with_site_fixture do |root|
       FileUtils.rm_f(File.join(root, "_site", "blog", "2026", "06", "07", "new-post.html"))
@@ -75,6 +114,7 @@ class ValidateSiteTest < Minitest::Test
           layout: post
           title: Bad Filename
           date: 2026-06-07 12:00:00 -0400
+          category: engineering
         YAML
       )
 
@@ -259,6 +299,7 @@ class ValidateSiteTest < Minitest::Test
         <<~YAML
           layout: post
           title: Café
+          category: engineering
           date: 2019-01-01 12:00:00 -0500
         YAML
       )
@@ -282,6 +323,7 @@ class ValidateSiteTest < Minitest::Test
           ---
           layout: post
           title: "#{title}"
+          category: engineering
           date: 2019-01-02 12:00:00 -0500
           ---
 
@@ -441,6 +483,7 @@ class ValidateSiteTest < Minitest::Test
         <<~YAML
           layout: post
           title: Legacy #{post_id}
+          category: engineering
           date: #{post_id[0, 10]} 12:00:00 -0500
           archive: true
           date_source: legacy_git_first_commit
@@ -454,6 +497,7 @@ class ValidateSiteTest < Minitest::Test
       <<~YAML
         layout: post
         title: New Post
+        category: engineering
         date: 2026-06-07 12:00:00 -0400
       YAML
     )

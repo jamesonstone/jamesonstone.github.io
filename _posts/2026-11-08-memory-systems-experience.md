@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Memory Systems X: Experience"
+category: ai
 date: 2026-11-08 16:10:00 -0500
 ---
 

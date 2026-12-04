@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Memory Systems: Introduction"
+category: ai
 date: 2026-11-08 15:59:00 -0500
 ---
 

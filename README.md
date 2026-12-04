@@ -72,9 +72,12 @@ Use this front matter:
 ---
 layout: post
 title: "Post title"
+category: ai
 date: YYYY-MM-DD HH:MM:SS -0400
 ---
 ```
+
+Set `category` to one of `ai`, `engineering`, `technology`, `human-performance`, `philosophy`, `teams`, `science`, or `life`. Do not put the category in the title.
 
 Use the correct `America/New_York` UTC offset for the selected date. For same-day publication, use a time that has already occurred; GitHub Pages skips future-dated posts during normal builds.
 

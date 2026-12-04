@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "A Semantic Versioning Function for the Makefile"
+category: engineering
 date: 2020-01-17 12:00:00 -0500
 archive: true
 date_source: legacy_git_first_commit

@@ -28,6 +28,7 @@ blog_index: true
               {{ post.title }}
               {% if post.archive %}<span class="note note--archive">Archive</span>{% endif %}
             </span>
+            <span class="blog-post__pill">{% include category-pill.html category=post.category %}</span>
             <span class="blog-post__arrow" aria-hidden="true">→</span>
           </a>
         </li>

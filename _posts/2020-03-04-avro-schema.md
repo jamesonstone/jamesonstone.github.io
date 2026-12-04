@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Getting Started Avro Schema and Debezium"
+category: engineering
 date: 2020-03-04 12:00:00 -0500
 archive: true
 date_source: legacy_git_first_commit

@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "What Weather Forecasts Tell Us About Progress and Technology"
+category: technology
 date: 2020-01-12 12:00:00 -0500
 archive: true
 date_source: legacy_git_first_commit

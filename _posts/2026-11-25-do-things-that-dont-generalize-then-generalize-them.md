@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Do Things That Don't Generalize, and Then Generalize Them"
+category: ai
 date: 2026-11-25 10:00:00 -0500
 ---
 

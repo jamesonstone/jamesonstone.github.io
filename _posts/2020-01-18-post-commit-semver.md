@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "A Post Commit Git Hook for Semantic Version Updates, Docker Build, Tag, and Push"
+category: engineering
 date: 2020-01-18 12:00:00 -0500
 archive: true
 date_source: legacy_git_first_commit

@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Team Joiners"
+category: ai
 date: 2026-10-28 08:14:11 -0400
 ---
 

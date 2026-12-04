@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Expertise Is Learned Structure"
+category: ai
 date: 2026-11-04 13:30:58 -0500
 ---
 

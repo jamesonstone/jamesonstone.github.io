@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Memory Systems XXIV: The Sidecar Pivot"
+category: ai
 date: 2026-12-02 16:10:00 -0500
 ---
 

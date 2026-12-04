@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Memory Systems XVIII: A Rule, Not a Structure"
+category: ai
 date: 2026-11-14 15:00:00 -0500
 ---
 

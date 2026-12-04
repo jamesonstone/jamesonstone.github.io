@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "The Structure Beneath Language"
+category: ai
 date: 2026-11-06 08:00:00 -0500
 ---
 

@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "The Right Task"
+category: ai
 date: 2026-11-24 09:30:00 -0500
 ---
 

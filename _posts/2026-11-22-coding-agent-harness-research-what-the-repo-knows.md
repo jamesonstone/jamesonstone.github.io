@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Coding-Agent Harness Research I: What the Repo Knows"
+category: engineering
 date: 2026-11-22 07:30:00 -0500
 ---
 

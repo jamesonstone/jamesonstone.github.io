@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Memory Systems XXV: eBPF and the Sidecar"
+category: ai
 date: 2026-12-02 16:15:00 -0500
 ---
 

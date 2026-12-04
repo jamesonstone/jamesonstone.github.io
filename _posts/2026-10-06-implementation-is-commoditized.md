@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Implementation is Commoditized"
+category: ai
 date: 2026-10-06 08:00:00 -0400
 ---
 

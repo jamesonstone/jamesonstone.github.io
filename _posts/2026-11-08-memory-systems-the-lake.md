@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Memory Systems XIV: The Lake"
+category: ai
 date: 2026-11-08 16:14:00 -0500
 ---
 

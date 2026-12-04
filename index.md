@@ -30,9 +30,13 @@ home: true
       {% for post in site.posts limit: 5 %}
         <li{% if forloop.first %} class="home-featured"{% endif %}>
           <article class="post-card">
-            <div class="post-card__meta">
-              {% if forloop.first %}<span class="eyebrow">Latest essay</span>{% endif %}
-              <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%B %-d, %Y" }}</time>
+            <div class="post-card__meta post-card__meta--row">
+              {% if forloop.first %}
+                <span class="eyebrow">Latest essay</span>
+              {% else %}
+                <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%B %-d, %Y" }}</time>
+              {% endif %}
+              {% include category-pill.html category=post.category %}
             </div>
             <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
             {% assign excerpt_text = post.excerpt | strip_html | normalize_whitespace | strip %}

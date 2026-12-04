@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Praxist and Praxistry"
+category: philosophy
 date: 2026-11-30 11:00:00 -0500
 ---
 
