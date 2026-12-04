@@ -10,9 +10,76 @@ blog_index: true
     <h1 id="blog">Blog<span aria-hidden="true">.</span></h1>
     <p>Short notes and migrated archive posts.</p>
   </div>
-  <img class="blog-hero__art"
-    src="{{ '/assets/images/blog/paper-boat.webp' | relative_url }}"
-    width="1050" height="700" fetchpriority="high" alt="">
+  <script>
+    (function () {
+      var storageKey = "jamesonstone.blogHero";
+      var images = [
+        "{{ '/assets/images/blog/paper-boat.webp' | relative_url }}",
+        "{{ '/assets/images/blog/writing-is-thinking.webp' | relative_url }}",
+        "{{ '/assets/images/blog/memory-lake.webp' | relative_url }}",
+        "{{ '/assets/images/blog/bitter-lesson-one-level-down.webp' | relative_url }}",
+        "{{ '/assets/images/blog/progressive-overload.webp' | relative_url }}",
+        "{{ '/assets/images/blog/golden-retriever-energy.webp' | relative_url }}",
+        "{{ '/assets/images/blog/kit-beside-freehand.webp' | relative_url }}",
+        "{{ '/assets/images/blog/superposition.webp' | relative_url }}",
+        "{{ '/assets/images/blog/adjacent-problems.webp' | relative_url }}",
+        "{{ '/assets/images/blog/score-is-part-of-the-result.webp' | relative_url }}",
+        "{{ '/assets/images/blog/stop-saying-thank-you.webp' | relative_url }}"
+      ];
+
+      function readLast() {
+        try {
+          return window.sessionStorage.getItem(storageKey);
+        } catch (_error) {
+          return null;
+        }
+      }
+
+      function writeLast(value) {
+        try {
+          window.sessionStorage.setItem(storageKey, value);
+        } catch (_error) {
+          return;
+        }
+      }
+
+      function pickImage(lastSrc) {
+        var choices = images.filter(function (src) {
+          return src !== lastSrc;
+        });
+        var pool = choices.length > 0 ? choices : images;
+        return pool[Math.floor(Math.random() * pool.length)];
+      }
+
+      function escapeAttr(value) {
+        return String(value).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+      }
+
+      function showImage(src, insert) {
+        if (insert) {
+          document.write('<img class="blog-hero__art" src="' + escapeAttr(src) + '" width="1050" height="700" fetchpriority="high" alt="">');
+        } else {
+          var image = document.querySelector(".blog-hero__art");
+          if (image) {
+            image.setAttribute("src", src);
+          }
+        }
+        writeLast(src);
+      }
+
+      showImage(pickImage(readLast()), true);
+      window.addEventListener("pageshow", function (event) {
+        if (event.persisted) {
+          showImage(pickImage(readLast()), false);
+        }
+      });
+    }());
+  </script>
+  <noscript>
+    <img class="blog-hero__art"
+      src="{{ '/assets/images/blog/paper-boat.webp' | relative_url }}"
+      width="1050" height="700" fetchpriority="high" alt="">
+  </noscript>
 </header>
 
 {% assign post_years = site.posts | group_by_exp: "post", "post.date | date: '%Y'" %}

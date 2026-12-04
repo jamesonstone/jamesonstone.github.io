@@ -430,6 +430,17 @@ class ValidateSiteTest < Minitest::Test
     end
   end
 
+  def test_rotating_home_hero_requires_built_script
+    with_site_fixture do |root|
+      File.write(File.join(root, "index.md"), "jamesonstone.homePainting\n")
+
+      _stdout, stderr, status = run_validator(root)
+
+      refute status.success?
+      assert_includes stderr, "home hero missing rotation key"
+    end
+  end
+
   private
 
   def with_site_fixture
