@@ -32,7 +32,8 @@
 .home-text-link { font: 600 0.8rem/1.5 var(--sans); }
 .home-text-link span { margin-left: 0.5em; }
 .home-art { margin: 0; min-width: 0; }
-.home-art > a { display: block; background: var(--line); }
+.home-art > a,
+.home-art > noscript > a { display: block; background: var(--line); }
 .home-art img { width: 100%; aspect-ratio: 1.08; object-fit: cover; border-radius: 0; }
 .home-art figcaption { display: flex; justify-content: space-between; gap: 1rem; margin-top: 0.8rem; color: var(--muted); font: 400 0.7rem/1.6 var(--sans); }
 .home-art figcaption > a { white-space: nowrap; }

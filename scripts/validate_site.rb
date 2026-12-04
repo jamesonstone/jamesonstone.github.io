@@ -588,4 +588,187 @@ end
 
 assert_link_previews
 
+HOME_PAINTINGS = [
+  {
+    "src" => "/assets/images/paintings/continuity-home.jpg",
+    "title" => "Continuity of Complexity",
+    "alt" => "Blue, white, and charcoal brushstrokes in Continuity of Complexity"
+  },
+  {
+    "src" => "/assets/images/paintings/amoteofdust-home.jpg",
+    "title" => "A Mote of Dust Suspended in a Sunbeam",
+    "alt" => "A Mote of Dust Suspended in a Sunbeam"
+  },
+  {
+    "src" => "/assets/images/paintings/thelightthatbeckons-home.jpg",
+    "title" => "The Light That Beckons",
+    "alt" => "The Light That Beckons"
+  }
+].freeze
+
+BLOG_HERO_IMAGES = %w[
+  paper-boat.webp
+  writing-is-thinking.webp
+  memory-lake.webp
+  bitter-lesson-one-level-down.webp
+  progressive-overload.webp
+  golden-retriever-energy.webp
+  kit-beside-freehand.webp
+  superposition.webp
+  adjacent-problems.webp
+  score-is-part-of-the-result.webp
+  stop-saying-thank-you.webp
+].freeze
+
+JPEG_SOF_MARKERS = [0xC0, 0xC1, 0xC2, 0xC3, 0xC5, 0xC6, 0xC7, 0xC9, 0xCA, 0xCB, 0xCD, 0xCE, 0xCF].freeze
+
+def jpeg_dimensions(data)
+  index = 2
+  while index < data.bytesize - 8
+    unless data.getbyte(index) == 0xFF
+      index += 1
+      next
+    end
+    index += 1 while index < data.bytesize && data.getbyte(index) == 0xFF
+    break if index >= data.bytesize
+
+    marker = data.getbyte(index)
+    index += 1
+    next if marker == 0xD8 || marker == 0xD9
+    break if index + 1 >= data.bytesize
+
+    segment_length = data[index, 2].unpack1("n")
+    if JPEG_SOF_MARKERS.include?(marker) && index + 7 < data.bytesize
+      height, width = data[index + 3, 4].unpack("n2")
+      return [width, height]
+    end
+    index += segment_length
+  end
+  nil
+end
+
+def webp_dimensions(data)
+  index = 12
+  while index + 8 <= data.bytesize
+    tag = data[index, 4]
+    size = data[index + 4, 4].unpack1("V")
+    chunk = data[index + 8, size] || "".b
+    if tag == "VP8X" && chunk.bytesize >= 10
+      width = 1 + (chunk.getbyte(4) | (chunk.getbyte(5) << 8) | (chunk.getbyte(6) << 16))
+      height = 1 + (chunk.getbyte(7) | (chunk.getbyte(8) << 8) | (chunk.getbyte(9) << 16))
+      return [width, height]
+    end
+    if tag == "VP8 " && chunk.bytesize >= 10
+      signature = [0x9D, 0x01, 0x2A].pack("C*")
+      signature_at = chunk.index(signature)
+      if signature_at && signature_at + 7 <= chunk.bytesize
+        width = chunk[signature_at + 3, 2].unpack1("v") & 0x3FFF
+        height = chunk[signature_at + 5, 2].unpack1("v") & 0x3FFF
+        return [width, height]
+      end
+    end
+    if tag == "VP8L" && chunk.bytesize >= 5
+      byte0 = chunk.getbyte(1)
+      byte1 = chunk.getbyte(2)
+      byte2 = chunk.getbyte(3)
+      byte3 = chunk.getbyte(4)
+      width = 1 + (((byte1 & 0x3F) << 8) | byte0)
+      height = 1 + (((byte3 & 0x0F) << 10) | (byte2 << 2) | ((byte1 & 0xC0) >> 6))
+      return [width, height]
+    end
+    index += 8 + size + (size & 1)
+  end
+  nil
+end
+
+def image_dimensions(path)
+  data = File.binread(path)
+  return jpeg_dimensions(data) if data.start_with?("\xFF\xD8".b)
+  return webp_dimensions(data) if data.start_with?("RIFF".b) && data.bytesize >= 12 && data[8, 4] == "WEBP"
+
+  nil
+end
+
+def assert_image_dimensions(url, width, height)
+  path = File.join(ROOT, url.delete_prefix("/"))
+  assert_file(path)
+  actual = image_dimensions(path)
+  return if actual == [width, height]
+
+  fail_with("#{url} is #{actual.inspect}, expected #{width}x#{height}")
+end
+
+def hero_region(html, pattern, label)
+  region = html[pattern]
+  fail_with("#{label} region missing") unless region
+
+  region
+end
+
+def static_markup(html)
+  html.gsub(%r{<script\b[^>]*>.*?</script>}m, "").gsub(%r{<noscript\b[^>]*>.*?</noscript>}m, "")
+end
+
+def assert_parser_blocking_script(html, key, label)
+  script = html.scan(%r{<script\b([^>]*)>(.*?)</script>}m).find { |_attrs, body| body.include?(key) }
+  fail_with("#{label} missing parser-blocking script") unless script
+  attrs = script[0]
+  fail_with("#{label} script must not load from a URL") if attrs.include?("src")
+  fail_with("#{label} script must not be deferred") if attrs.match?(/\b(?:defer|async|type)\b/)
+end
+
+def assert_home_hero(html)
+  fail_with("home hero missing rotation key") unless html.include?("jamesonstone.homePainting")
+  fail_with("home hero missing pageshow rotation") unless html.include?("pageshow") && html.include?("event.persisted")
+  assert_parser_blocking_script(html, "jamesonstone.homePainting", "home hero")
+  figure = hero_region(html, %r{<figure class="home-art">.*?</figure>}m, "home hero")
+  write_at = figure.index("document.write")
+  fallback_at = figure.index("<noscript")
+  fail_with("home hero script must run before the fallback image") unless write_at && fallback_at && write_at < fallback_at
+  fallback = hero_region(figure, %r{<noscript\b[^>]*>.*?</noscript>}m, "home hero fallback")
+  fail_with("home hero fallback must keep Continuity of Complexity") unless fallback.include?("/assets/images/paintings/continuity-home.jpg") && fallback.include?(">Continuity of Complexity<")
+  fail_with("home hero fallback alt is wrong") unless fallback.include?("Blue, white, and charcoal brushstrokes in Continuity of Complexity")
+  fail_with("home hero fallback link label is wrong") unless fallback.include?('aria-label="Explore paintings: Continuity of Complexity"')
+  fail_with("home hero has a static image outside noscript") if static_markup(figure).include?("<img")
+  HOME_PAINTINGS.each do |painting|
+    fail_with("home hero missing #{painting["title"]}") unless html.include?(painting["src"]) && html.include?(painting["alt"])
+    assert_image_dimensions(painting["src"], 1100, 825)
+  end
+  %w[amoteofdust.jpg continuity.jpg thelightthatbeckons.jpg].each do |name|
+    fail_with("home hero references gallery original #{name}") if html.include?("/assets/images/paintings/#{name}")
+  end
+end
+
+def assert_blog_hero(html)
+  fail_with("blog hero missing rotation key") unless html.include?("jamesonstone.blogHero")
+  fail_with("blog hero missing pageshow rotation") unless html.include?("pageshow") && html.include?("event.persisted")
+  assert_parser_blocking_script(html, "jamesonstone.blogHero", "blog hero")
+  header = hero_region(html, %r{<header class="blog-hero">.*?</header>}m, "blog hero")
+  write_at = header.index("document.write")
+  fallback_at = header.index("<noscript")
+  fail_with("blog hero script must run before the fallback image") unless write_at && fallback_at && write_at < fallback_at
+  fallback = hero_region(header, %r{<noscript\b[^>]*>.*?</noscript>}m, "blog hero fallback")
+  fail_with("blog hero fallback must keep the paper boat") unless fallback.include?("/assets/images/blog/paper-boat.webp") && fallback.include?('alt=""')
+  fail_with("blog hero has a static image outside noscript") if static_markup(header).include?("<img")
+  BLOG_HERO_IMAGES.each do |name|
+    url = "/assets/images/blog/#{name}"
+    fail_with("blog hero missing #{url}") unless html.include?(url)
+    assert_image_dimensions(url, 1050, 700)
+  end
+end
+
+def assert_rotating_heroes
+  home_source = File.join(ROOT, "index.md")
+  if File.file?(home_source) && File.read(home_source).include?("jamesonstone.homePainting")
+    assert_home_hero(File.read(site_path("/index.html")))
+  end
+
+  blog_source = File.join(ROOT, "blog", "index.md")
+  return unless File.file?(blog_source) && File.read(blog_source).include?("jamesonstone.blogHero")
+
+  assert_blog_hero(File.read(site_path("/blog/index.html")))
+end
+
+assert_rotating_heroes
+
 puts "validate_site: ok"

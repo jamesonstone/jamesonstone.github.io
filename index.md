@@ -14,10 +14,104 @@ home: true
       <a class="home-text-link" href="#latest-posts">Explore the writing <span aria-hidden="true">↓</span></a>
     </div>
     <figure class="home-art">
-      <a href="{{ '/paintings/' | relative_url }}" aria-label="Explore paintings: Continuity of Complexity">
-        <img src="{{ '/assets/images/paintings/continuity-home.jpg' | relative_url }}" alt="Blue, white, and charcoal brushstrokes in Continuity of Complexity" width="1100" height="825" fetchpriority="high">
-      </a>
-      <figcaption><span>Continuity of Complexity</span><a href="{{ '/paintings/' | relative_url }}">Paintings <span aria-hidden="true">↗</span></a></figcaption>
+      <script>
+        (function () {
+          var storageKey = "jamesonstone.homePainting";
+          var gallery = "{{ '/paintings/' | relative_url }}";
+          var paintings = [
+            {
+              src: "{{ '/assets/images/paintings/continuity-home.jpg' | relative_url }}",
+              title: "Continuity of Complexity",
+              alt: "Blue, white, and charcoal brushstrokes in Continuity of Complexity"
+            },
+            {
+              src: "{{ '/assets/images/paintings/amoteofdust-home.jpg' | relative_url }}",
+              title: "A Mote of Dust Suspended in a Sunbeam",
+              alt: "A Mote of Dust Suspended in a Sunbeam"
+            },
+            {
+              src: "{{ '/assets/images/paintings/thelightthatbeckons-home.jpg' | relative_url }}",
+              title: "The Light That Beckons",
+              alt: "The Light That Beckons"
+            }
+          ];
+
+          function readLast() {
+            try {
+              return window.sessionStorage.getItem(storageKey);
+            } catch (_error) {
+              return null;
+            }
+          }
+
+          function writeLast(value) {
+            try {
+              window.sessionStorage.setItem(storageKey, value);
+            } catch (_error) {
+              return;
+            }
+          }
+
+          function pickPainting(lastSrc) {
+            var choices = paintings.filter(function (painting) {
+              return painting.src !== lastSrc;
+            });
+            var pool = choices.length > 0 ? choices : paintings;
+            return pool[Math.floor(Math.random() * pool.length)];
+          }
+
+          function escapeAttr(value) {
+            return String(value).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+          }
+
+          function escapeText(value) {
+            return String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+          }
+
+          function applyPainting(painting, insert) {
+            if (insert) {
+              document.write(
+                '<a href="' + escapeAttr(gallery) + '" aria-label="Explore paintings: ' + escapeAttr(painting.title) + '">' +
+                  '<img src="' + escapeAttr(painting.src) + '" alt="' + escapeAttr(painting.alt) + '" width="1100" height="825" fetchpriority="high">' +
+                "</a>" +
+                "<figcaption><span>" + escapeText(painting.title) + '</span><a href="' + escapeAttr(gallery) + '">Paintings <span aria-hidden="true">↗</span></a></figcaption>'
+              );
+            } else {
+              var figure = document.querySelector(".home-art");
+              if (!figure) {
+                return;
+              }
+              var image = figure.querySelector("img");
+              var caption = figure.querySelector("figcaption span");
+              var link = figure.querySelector("a");
+              if (image) {
+                image.setAttribute("src", painting.src);
+                image.setAttribute("alt", painting.alt);
+              }
+              if (caption) {
+                caption.textContent = painting.title;
+              }
+              if (link) {
+                link.setAttribute("aria-label", "Explore paintings: " + painting.title);
+              }
+            }
+            writeLast(painting.src);
+          }
+
+          applyPainting(pickPainting(readLast()), true);
+          window.addEventListener("pageshow", function (event) {
+            if (event.persisted) {
+              applyPainting(pickPainting(readLast()), false);
+            }
+          });
+        }());
+      </script>
+      <noscript>
+        <a href="{{ '/paintings/' | relative_url }}" aria-label="Explore paintings: Continuity of Complexity">
+          <img src="{{ '/assets/images/paintings/continuity-home.jpg' | relative_url }}" alt="Blue, white, and charcoal brushstrokes in Continuity of Complexity" width="1100" height="825" fetchpriority="high">
+        </a>
+        <figcaption><span>Continuity of Complexity</span><a href="{{ '/paintings/' | relative_url }}">Paintings <span aria-hidden="true">↗</span></a></figcaption>
+      </noscript>
     </figure>
   </section>
 
