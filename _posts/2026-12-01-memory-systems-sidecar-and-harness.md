@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Memory Systems XXII: Sidecar and Harness"
+category: ai
 date: 2026-12-01 09:45:00 -0500
 ---
 

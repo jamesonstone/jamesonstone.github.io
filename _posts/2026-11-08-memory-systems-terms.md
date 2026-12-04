@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Memory Systems: Terms"
+category: ai
 date: 2026-11-08 16:00:00 -0500
 ---
 

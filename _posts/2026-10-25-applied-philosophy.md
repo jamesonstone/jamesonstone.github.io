@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Applied Philosophy"
+category: philosophy
 date: 2026-10-25 11:56:00 -0400
 ---
 

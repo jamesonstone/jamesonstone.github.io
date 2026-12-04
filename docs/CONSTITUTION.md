@@ -53,6 +53,13 @@ If a change touches behavior covered by existing specs, update the relevant spec
 - Link the author's own jamesonstone.io posts inline in the text as normal Markdown links. Cite other people's work only with numbered `[1]`-style markers in the text, with those sources (including any links) listed only in a footer at the end of the post, separated with `<br>`.
 - Do not use DOI links. Keep references to a few and keep the ideas over a pile of names. Heavy outbound linking adds security exposure to the blog.
 
+## POST CATEGORIES
+
+- Every post sets exactly one `category` in front matter, chosen from: `ai`, `engineering`, `technology`, `human-performance`, `philosophy`, `teams`, `science`, `life`.
+- The category is a visual pill with an icon near the title on the post page, on the blog listing, and on the homepage latest posts.
+- Do not put the category in the title.
+- When publishing a post, assign the category before opening the pull request. The site validator rejects a post with no category or an unknown category.
+
 ## NON-GOALS
 
 - Do not turn the site into a SaaS landing page, portfolio funnel, CMS, SPA, server-rendered application, analytics platform, or newsletter system by default.

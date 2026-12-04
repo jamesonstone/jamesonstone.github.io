@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Micromanaging the Model"
+category: ai
 date: 2026-11-15 07:15:00 -0500
 ---
 

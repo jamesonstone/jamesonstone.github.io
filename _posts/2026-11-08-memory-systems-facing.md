@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Memory Systems I: Facing"
+category: ai
 date: 2026-11-08 16:01:00 -0500
 ---
 

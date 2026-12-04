@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Memory Systems VI: Threads"
+category: ai
 date: 2026-11-08 16:06:00 -0500
 ---
 

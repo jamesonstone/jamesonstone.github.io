@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Specificity Is the Solution"
+category: ai
 date: 2026-11-24 09:40:00 -0500
 ---
 

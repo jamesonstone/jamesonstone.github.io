@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Memory Systems II: Equipment"
+category: ai
 date: 2026-11-08 16:02:00 -0500
 ---
 

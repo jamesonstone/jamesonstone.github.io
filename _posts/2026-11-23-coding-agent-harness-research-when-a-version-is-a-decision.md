@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Coding-Agent Harness Research II: When a Version Is a Decision"
+category: engineering
 date: 2026-11-23 13:00:00 -0500
 ---
 

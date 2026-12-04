@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Memory Systems XX: The Price of Compiling"
+category: ai
 date: 2026-11-25 10:30:00 -0500
 ---
 

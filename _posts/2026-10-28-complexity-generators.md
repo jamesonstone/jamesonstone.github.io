@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Complexity Generators"
+category: teams
 date: 2026-10-28 11:40:00 -0400
 ---
 

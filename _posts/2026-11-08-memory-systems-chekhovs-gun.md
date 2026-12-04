@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Memory Systems III: Chekhov's Gun"
+category: ai
 date: 2026-11-08 16:03:00 -0500
 ---
 

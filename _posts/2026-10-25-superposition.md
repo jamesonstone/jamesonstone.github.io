@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Superposition I: Articulation"
+category: philosophy
 date: 2026-10-25 11:21:00 -0400
 ---
 

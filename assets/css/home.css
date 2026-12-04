@@ -45,6 +45,13 @@
 .post-card { height: 100%; }
 .post-card__meta { display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 0.9rem; }
 .post-card__meta .eyebrow { margin: 0; }
+.post-card__meta--row {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
 .post-list--home time { margin: 0; font-size: 0.7rem; }
 .post-card h3 { margin: 0 0 0.8rem; font-size: 1.3rem; letter-spacing: -0.035em; line-height: 1.25; }
 .home-featured h3 { font-size: clamp(1.8rem, 3vw, 2.55rem); }

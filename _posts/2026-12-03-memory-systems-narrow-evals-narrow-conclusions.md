@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Memory Systems XXVII: Narrow Evals, Narrow Conclusions"
+category: ai
 date: 2026-12-03 14:50:00 -0500
 ---
 

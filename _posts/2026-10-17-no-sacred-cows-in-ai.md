@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "No Sacred Cows in AI"
+category: ai
 date: 2026-10-17 09:29:38 -0400
 ---
 

@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Writing Is Thinking"
+category: philosophy
 date: 2026-11-30 11:45:00 -0500
 ---
 

@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Memory Systems XXI: No Surgical Fix"
+category: ai
 date: 2026-11-27 16:15:00 -0500
 ---
 

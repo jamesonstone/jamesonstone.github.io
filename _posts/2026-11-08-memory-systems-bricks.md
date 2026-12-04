@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Memory Systems XI: Bricks"
+category: ai
 date: 2026-11-08 16:11:00 -0500
 ---
 

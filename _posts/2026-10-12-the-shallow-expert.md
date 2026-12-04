@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "The Shallow Expert"
+category: ai
 date: 2026-10-12 08:00:00 -0400
 ---
 

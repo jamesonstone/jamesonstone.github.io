@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Memory Systems XV: Emulate, Then Supersede"
+category: ai
 date: 2026-11-08 16:15:00 -0500
 ---
 

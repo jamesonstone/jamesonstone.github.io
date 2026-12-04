@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Docker Compose, Kotlin, and Kafka: Why Can't I Connect"
+category: engineering
 date: 2020-02-15 12:00:00 -0500
 archive: true
 date_source: legacy_git_first_commit

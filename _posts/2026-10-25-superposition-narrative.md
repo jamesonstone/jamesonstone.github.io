@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Superposition II: Narrative"
+category: philosophy
 date: 2026-10-25 11:22:00 -0400
 ---
 

@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Building Code and Recipes: Kit Beside Freehand"
+category: engineering
 date: 2026-12-04 15:05:00 -0500
 ---
 

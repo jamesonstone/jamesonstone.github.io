@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Memory Systems IX: Emotion"
+category: ai
 date: 2026-11-08 16:09:00 -0500
 ---
 

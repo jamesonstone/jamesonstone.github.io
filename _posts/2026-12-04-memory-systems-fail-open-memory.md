@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Memory Systems XXVIII: Fail-Open Memory"
+category: ai
 date: 2026-12-04 09:38:00 -0500
 ---
 

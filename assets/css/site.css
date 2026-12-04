@@ -434,6 +434,53 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
   -webkit-line-clamp: 5;
 }
 
+.category-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  padding: 0.16rem 0.52rem 0.16rem 0.38rem;
+  border: 1px solid var(--pill-border, var(--line));
+  border-radius: 999px;
+  background: var(--pill-bg, var(--bg));
+  color: var(--pill-ink, var(--accent));
+  font-family: var(--sans);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.category-pill svg {
+  width: 0.78rem;
+  height: 0.78rem;
+  flex: none;
+  display: block;
+}
+
+.category-pill--ai { --pill-bg: #e4efe9; --pill-ink: #0b6358; --pill-border: #c5d9d0; }
+.category-pill--engineering { --pill-bg: #f6e7df; --pill-ink: #8b3f2d; --pill-border: #e4cbbf; }
+.category-pill--technology { --pill-bg: #e7e6f1; --pill-ink: #3e4668; --pill-border: #d0cfe0; }
+.category-pill--human-performance { --pill-bg: #f4ecd6; --pill-ink: #6d5420; --pill-border: #e3d3ad; }
+.category-pill--philosophy { --pill-bg: #efe6ee; --pill-ink: #684864; --pill-border: #ddcedb; }
+.category-pill--teams { --pill-bg: #e7eee3; --pill-ink: #3d5a3a; --pill-border: #cedbc8; }
+.category-pill--science { --pill-bg: #e3eef0; --pill-ink: #275862; --pill-border: #c7dadc; }
+.category-pill--life { --pill-bg: #f3e6df; --pill-ink: #7a4634; --pill-border: #e4cfc4; }
+
+.post-header .category-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0 0 0.85rem;
+}
+
+.post-header .category-row .note--archive {
+  margin-top: 0;
+}
+
 @media (prefers-reduced-motion: reduce) {
   a { transition: none; }
   .link-preview { transition: none; }

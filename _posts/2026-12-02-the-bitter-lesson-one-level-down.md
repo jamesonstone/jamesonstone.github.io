@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "The Bitter Lesson, One Level Down"
+category: ai
 date: 2026-12-02 16:05:00 -0500
 ---
 
