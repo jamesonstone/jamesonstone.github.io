@@ -441,7 +441,130 @@ class ValidateSiteTest < Minitest::Test
     end
   end
 
+  def test_rotating_heroes_accept_valid_assets
+    with_site_fixture do |root|
+      install_rotating_hero_assets(root)
+      enable_rotating_hero_sources(root)
+      append_site_file(root, "index.html", home_hero_markup)
+      append_site_file(root, "blog/index.html", blog_hero_markup)
+
+      stdout, stderr, status = run_validator(root)
+
+      assert status.success?, stderr
+      assert_includes stdout, "validate_site: ok"
+    end
+  end
+
+  def test_rotating_home_hero_rejects_wrong_dimensions
+    with_site_fixture do |root|
+      install_rotating_hero_assets(root, home_size: [1, 1])
+      File.write(File.join(root, "index.md"), "jamesonstone.homePainting\n")
+      append_site_file(root, "index.html", home_hero_markup)
+
+      _stdout, stderr, status = run_validator(root)
+
+      refute status.success?
+      assert_includes stderr, "/assets/images/paintings/continuity-home.jpg is [1, 1], expected 1100x825"
+    end
+  end
+
   private
+
+  HOME_HERO_IMAGES = {
+    "/assets/images/paintings/continuity-home.jpg" => "Blue, white, and charcoal brushstrokes in Continuity of Complexity",
+    "/assets/images/paintings/amoteofdust-home.jpg" => "A Mote of Dust Suspended in a Sunbeam",
+    "/assets/images/paintings/thelightthatbeckons-home.jpg" => "The Light That Beckons"
+  }.freeze
+
+  BLOG_HERO_FILES = %w[
+    paper-boat.webp
+    writing-is-thinking.webp
+    memory-lake.webp
+    bitter-lesson-one-level-down.webp
+    progressive-overload.webp
+    golden-retriever-energy.webp
+    kit-beside-freehand.webp
+    superposition.webp
+    adjacent-problems.webp
+    score-is-part-of-the-result.webp
+    stop-saying-thank-you.webp
+  ].freeze
+
+  def write_dimension_jpeg(path, width, height)
+    payload = [8].pack("C") + [height, width].pack("n2") + [1, 1, 0x11, 0].pack("C*")
+    segment = [payload.bytesize + 2].pack("n") + payload
+    FileUtils.mkdir_p(File.dirname(path))
+    File.binwrite(path, "\xFF\xD8".b + "\xFF\xC0".b + segment + "\xFF\xD9".b)
+  end
+
+  def write_dimension_webp(path, width, height)
+    payload = [0x9D, 0x01, 0x2A].pack("C*") + [width, height].pack("v2") + ("\x00".b * 3)
+    chunk = "VP8 ".b + [payload.bytesize].pack("V") + payload
+    body = "WEBP".b + chunk
+    FileUtils.mkdir_p(File.dirname(path))
+    File.binwrite(path, "RIFF".b + [body.bytesize].pack("V") + body)
+  end
+
+  def install_rotating_hero_assets(root, home_size: [1100, 825], blog_size: [1050, 700])
+    HOME_HERO_IMAGES.each_key do |url|
+      write_dimension_jpeg(File.join(root, url.delete_prefix("/")), *home_size)
+    end
+    BLOG_HERO_FILES.each do |name|
+      write_dimension_webp(File.join(root, "assets/images/blog", name), *blog_size)
+    end
+  end
+
+  def enable_rotating_hero_sources(root)
+    File.write(File.join(root, "index.md"), "jamesonstone.homePainting\n")
+    FileUtils.mkdir_p(File.join(root, "blog"))
+    File.write(File.join(root, "blog/index.md"), "jamesonstone.blogHero\n")
+  end
+
+  def append_site_file(root, route, extra)
+    path = File.join(root, "_site", route)
+    File.write(path, "#{File.read(path)}\n#{extra}")
+  end
+
+  def home_hero_markup
+    entries = HOME_HERO_IMAGES.map { |url, alt| "#{url} #{alt}" }.join(" ")
+    <<~HTML
+      <figure class="home-art">
+      <script>
+      (function () {
+      var storageKey = "jamesonstone.homePainting";
+      #{entries}
+      document.write("");
+      window.addEventListener("pageshow", function (event) { if (event.persisted) {} });
+      })();
+      </script>
+      <noscript>
+      <a href="/paintings/" aria-label="Explore paintings: Continuity of Complexity">
+      <img src="/assets/images/paintings/continuity-home.jpg" alt="Blue, white, and charcoal brushstrokes in Continuity of Complexity">
+      </a>
+      <figcaption><span>Continuity of Complexity</span></figcaption>
+      </noscript>
+      </figure>
+    HTML
+  end
+
+  def blog_hero_markup
+    entries = BLOG_HERO_FILES.map { |name| "/assets/images/blog/#{name}" }.join(" ")
+    <<~HTML
+      <header class="blog-hero">
+      <script>
+      (function () {
+      var storageKey = "jamesonstone.blogHero";
+      #{entries}
+      document.write("");
+      window.addEventListener("pageshow", function (event) { if (event.persisted) {} });
+      })();
+      </script>
+      <noscript>
+      <img src="/assets/images/blog/paper-boat.webp" alt="">
+      </noscript>
+      </header>
+    HTML
+  end
 
   def with_site_fixture
     Dir.mktmpdir("validate-site-test") do |root|
