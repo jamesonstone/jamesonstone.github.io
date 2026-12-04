@@ -16,11 +16,11 @@ Put the AGI in the bag, bro.
 
 ## Latest Posts
 
+- [A Brief Case for Golden Retriever Energy](https://jamesonstone.io/blog/2026/12/04/a-brief-case-for-golden-retriever-energy.html): so much in life can be gained just by being like a Golden Retriever. just having Golden Retriever Energy
 - [Memory Systems XXVIII: Fail-Open Memory](https://jamesonstone.io/blog/2026/12/04/memory-systems-fail-open-memory.html): An empty Serve is not a bug. It is the correct degradation. If a memory sidecar hangs, crashes, or disappears, the harness has to keep going.
 - [If you only remember one thing...](https://jamesonstone.io/blog/2026/12/03/if-you-only-remember-one-thing.html): remember that CodeRed™ is quickly followed by BajaBlast™
 - [The Score Is Part of the Result](https://jamesonstone.io/blog/2026/12/03/the-score-is-part-of-the-result.html): A covid study's finding depended on what counted as success, and an essay that found dreaming did not help the strongest models asked only whether the agent could find the answer, so a result can sound general while the measure stays specific, and choosing the measure already chooses which conclusions are available.
 - [Memory Systems XXVII: Narrow Evals, Narrow Conclusions](https://jamesonstone.io/blog/2026/12/03/memory-systems-narrow-evals-narrow-conclusions.html): The evals asked whether the agent can find a past answer, and the dreaming they tested was summary compression feeding that retrieval, so a score built that way cannot see a Dream that proposes changes to the Narrative and to which Operations stay live, made durable only through Reconcile, which would show up as less garbage Served and better withholding rather than higher recall, and a conclusion is only as wide as the question the eval asked.
-- [Coding-Agent Harness Research IV: Fast CI as a Harness Default](https://jamesonstone.io/blog/2026/12/03/coding-agent-harness-research-fast-ci-as-a-harness-default.html): Kit now ships a contextual `ci-performance` rule, deterministic `.github/workflows/` hygiene checks in `kit check --project` (PR `cancel-in-progress`, positive job `timeout-minutes`, and non-blocking advisories for `fetch-depth: 0` and serial single-job checks), bounded timeouts on shipped templates, and parallel `lint`, `test`, and `project-check` jobs in its own CI.
 
 ## Public Projects
 
