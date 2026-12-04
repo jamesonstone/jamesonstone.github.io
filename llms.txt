@@ -16,11 +16,11 @@ Put the AGI in the bag, bro.
 
 ## Latest Posts
 
+- [Building Code and Recipes: Kit Beside Freehand](https://jamesonstone.io/blog/2026/12/04/building-code-and-recipes-kit-beside-freehand.html): Freehand removes recipes and keeps building code. Kit landed on almost the same split on its own, for different reasons.
 - [A Brief Case for Golden Retriever Energy](https://jamesonstone.io/blog/2026/12/04/a-brief-case-for-golden-retriever-energy.html): so much in life can be gained just by being like a Golden Retriever. just having Golden Retriever Energy
 - [Memory Systems XXVIII: Fail-Open Memory](https://jamesonstone.io/blog/2026/12/04/memory-systems-fail-open-memory.html): An empty Serve is not a bug. It is the correct degradation. If a memory sidecar hangs, crashes, or disappears, the harness has to keep going.
 - [If you only remember one thing...](https://jamesonstone.io/blog/2026/12/03/if-you-only-remember-one-thing.html): remember that CodeRed™ is quickly followed by BajaBlast™
 - [The Score Is Part of the Result](https://jamesonstone.io/blog/2026/12/03/the-score-is-part-of-the-result.html): A covid study's finding depended on what counted as success, and an essay that found dreaming did not help the strongest models asked only whether the agent could find the answer, so a result can sound general while the measure stays specific, and choosing the measure already chooses which conclusions are available.
-- [Memory Systems XXVII: Narrow Evals, Narrow Conclusions](https://jamesonstone.io/blog/2026/12/03/memory-systems-narrow-evals-narrow-conclusions.html): The evals asked whether the agent can find a past answer, and the dreaming they tested was summary compression feeding that retrieval, so a score built that way cannot see a Dream that proposes changes to the Narrative and to which Operations stay live, made durable only through Reconcile, which would show up as less garbage Served and better withholding rather than higher recall, and a conclusion is only as wide as the question the eval asked.
 
 ## Public Projects
 
