@@ -16,6 +16,7 @@ Put the AGI in the bag, bro.
 
 ## Latest Posts
 
+- [Coding-Agent Harness Research V: Retiring an Agent Rule](https://jamesonstone.io/blog/2026/12/05/coding-agent-harness-research-retiring-an-agent-rule.html): Removing obsolete Work Ledger instructions and preserving project-owned guidance during Kit reconcile.
 - [Memory Systems XXIX: Four Verbs as a Sidecar ABI](https://jamesonstone.io/blog/2026/12/05/memory-systems-four-verbs-as-a-sidecar-abi.html): Serve, Propose, Reconcile, and Dream are not only memory theory. They are the sidecar's ABI.
 - [Progressive Overload, Progressive Underload](https://jamesonstone.io/blog/2026/12/04/progressive-overload-progressive-underload.html): Progressive overload sits under every lifting program, every technique, and every idea about training. Do a little more than last time, and keep doing that.
 - [Building Code and Recipes: Kit Beside Freehand](https://jamesonstone.io/blog/2026/12/04/building-code-and-recipes-kit-beside-freehand.html): Freehand removes recipes and keeps building code. Kit landed on almost the same split on its own, for different reasons.
