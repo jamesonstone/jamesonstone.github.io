@@ -498,9 +498,13 @@ forbidden_sources.each do |path|
 end
 
 forbidden_outputs = %w[
+  /DESIGN.html
+  /DESIGN.md
   /Gemfile
   /Gemfile.lock
   /README.md
+  /SECURITY.html
+  /SECURITY.md
   /scripts/validate_site.rb
 ]
 forbidden_outputs.each do |path|
