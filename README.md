@@ -95,4 +95,4 @@ Approved source changes are delivered through a ready pull request for review. P
 
 ## Maintainers
 
-Maintained by the [jamesonstone](https://github.com/jamesonstone) team.
+Maintained by [jamesonstone](https://github.com/jamesonstone).

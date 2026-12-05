@@ -12,3 +12,6 @@
 .kit/temp/
 .kit/*.tmp
 .kit/*.lock
+
+# Kit local environment, cache, scratch artifacts, and SOPs
+/docs/sops/local/
