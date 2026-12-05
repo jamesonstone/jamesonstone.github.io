@@ -25,4 +25,4 @@ What stays open is the budget and the log. What Serve latency is honest on a lap
 
 [1] Envoy, ["External Authorization (ext_authz) v3 API"](https://www.envoyproxy.io/docs/envoy/latest/api-v3/extensions/filters/http/ext_authz/v3/ext_authz.proto), Envoy documentation
 
-*[A philosophical exploration in memory systems](/blog/2026/11/08/memory-systems-introduction.html), part 28.* [Terms](/blog/2026/11/08/memory-systems-terms.html) · [Previous: Narrow Evals, Narrow Conclusions](/blog/2026/12/03/memory-systems-narrow-evals-narrow-conclusions.html)
+*[A philosophical exploration in memory systems](/blog/2026/11/08/memory-systems-introduction.html), part 28.* [Terms](/blog/2026/11/08/memory-systems-terms.html) · [Previous: Narrow Evals, Narrow Conclusions](/blog/2026/12/03/memory-systems-narrow-evals-narrow-conclusions.html) · [Next: Four Verbs as a Sidecar ABI](/blog/2026/12/05/memory-systems-four-verbs-as-a-sidecar-abi.html)
