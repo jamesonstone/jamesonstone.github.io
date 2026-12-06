@@ -23,4 +23,4 @@ One message is still unsettled. Evidence (served, applied, helped, contradicted)
 
 [1] Wikipedia, ["Application binary interface"](https://en.wikipedia.org/wiki/Application_binary_interface)
 
-*[A philosophical exploration in memory systems](/blog/2026/11/08/memory-systems-introduction.html), part 29.* [Terms](/blog/2026/11/08/memory-systems-terms.html) · [Previous: Fail-Open Memory](/blog/2026/12/04/memory-systems-fail-open-memory.html)
+*[A philosophical exploration in memory systems](/blog/2026/11/08/memory-systems-introduction.html), part 29.* [Terms](/blog/2026/11/08/memory-systems-terms.html) · [Previous: Fail-Open Memory](/blog/2026/12/04/memory-systems-fail-open-memory.html) · [Next: Hooks Without Capture](/blog/2026/12/06/memory-systems-hooks-without-capture.html)
