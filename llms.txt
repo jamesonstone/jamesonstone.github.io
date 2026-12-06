@@ -16,11 +16,11 @@ Put the AGI in the bag, bro.
 
 ## Latest Posts
 
+- [Memory Systems XXXI: Hooks Do Not Share a Lifecycle](https://jamesonstone.io/blog/2026/12/06/memory-systems-hooks-do-not-share-a-lifecycle.html): A hook takes the decision to ask for memory away from the model. It only does that on a setup that has one, and the setups that do don't share a lifecycle.
+- [Memory Systems XXX: Hooks Without Capture](https://jamesonstone.io/blog/2026/12/06/memory-systems-hooks-without-capture.html): Pre-step Serve wants a lifecycle hook, not a tool call. The model should not have to remember to ask for memory.
 - [Coding-Agent Harness Research V: Retiring an Agent Rule](https://jamesonstone.io/blog/2026/12/05/coding-agent-harness-research-retiring-an-agent-rule.html): Removing obsolete Work Ledger instructions and preserving project-owned guidance during Kit reconcile.
 - [Memory Systems XXIX: Four Verbs as a Sidecar ABI](https://jamesonstone.io/blog/2026/12/05/memory-systems-four-verbs-as-a-sidecar-abi.html): Serve, Propose, Reconcile, and Dream are not only memory theory. They are the sidecar's ABI.
 - [Progressive Overload, Progressive Underload](https://jamesonstone.io/blog/2026/12/04/progressive-overload-progressive-underload.html): Progressive overload sits under every lifting program, every technique, and every idea about training. Do a little more than last time, and keep doing that.
-- [Building Code and Recipes: Kit Beside Freehand](https://jamesonstone.io/blog/2026/12/04/building-code-and-recipes-kit-beside-freehand.html): Freehand removes recipes and keeps building code. Kit landed on almost the same split on its own, for different reasons.
-- [A Brief Case for Golden Retriever Energy](https://jamesonstone.io/blog/2026/12/04/a-brief-case-for-golden-retriever-energy.html): so much in life can be gained just by being like a Golden Retriever. just having Golden Retriever Energy
 
 ## Public Projects
 

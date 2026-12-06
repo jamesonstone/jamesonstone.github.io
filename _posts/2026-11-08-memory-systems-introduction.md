@@ -44,5 +44,7 @@ The notes, in the order they were written:
 27. [Narrow Evals, Narrow Conclusions](/blog/2026/12/03/memory-systems-narrow-evals-narrow-conclusions.html)
 28. [Fail-Open Memory](/blog/2026/12/04/memory-systems-fail-open-memory.html)
 29. [Four Verbs as a Sidecar ABI](/blog/2026/12/05/memory-systems-four-verbs-as-a-sidecar-abi.html)
+30. [Hooks Without Capture](/blog/2026/12/06/memory-systems-hooks-without-capture.html)
+31. [Hooks Do Not Share a Lifecycle](/blog/2026/12/06/memory-systems-hooks-do-not-share-a-lifecycle.html)
 
 *A philosophical exploration in memory systems.* [Next: Terms](/blog/2026/11/08/memory-systems-terms.html)
