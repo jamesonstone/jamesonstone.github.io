@@ -53,6 +53,7 @@ LLMS_REQUIRED_SITE_ROUTES = [
 ].freeze
 
 LLMS_LATEST_POST_LIMIT = 5
+HOME_LATEST_POST_LIMIT = 5
 POST_CATEGORIES = %w[
   ai
   engineering
@@ -137,21 +138,20 @@ def site_config
   @site_config ||= YAML.safe_load(File.read(File.join(ROOT, "_config.yml")), aliases: false) || {}
 end
 
+def relative_site_url(route)
+  baseurl = site_config["baseurl"].to_s
+  baseurl = "/#{baseurl}" unless baseurl.empty? || baseurl.start_with?("/")
+  "#{baseurl.delete_suffix("/")}#{route}"
+end
+
 def site_base_url
   url = site_config["url"].to_s.delete_suffix("/")
   fail_with("_config.yml missing url") if url.empty?
-
-  baseurl = site_config["baseurl"].to_s
-  baseurl = "/#{baseurl}" unless baseurl.empty? || baseurl.start_with?("/")
-
-  "#{url}#{baseurl}".delete_suffix("/")
+  "#{url}#{relative_site_url("")}"
 end
 
 def absolute_site_url(route)
   route = "/#{route}" unless route.start_with?("/")
-
-  return "#{site_base_url}/" if route == "/"
-
   "#{site_base_url}#{route}"
 end
 
@@ -160,11 +160,11 @@ def post_time(post_id, value)
 
   case value
   when Time
-    value
+    value.getlocal
   when Date
     Time.new(value.year, value.month, value.day)
   else
-    Time.parse(value.to_s)
+    Time.parse(value.to_s).getlocal
   end
 rescue ArgumentError
   fail_with("#{post_id} has invalid date front matter")
@@ -320,10 +320,6 @@ def assert_social_tags(html, label, type:, image:, title: nil)
   [og_title, description, og_url]
 end
 
-def post_date_path(post_id, value)
-  post_time(post_id, value).strftime("%Y/%m/%d")
-end
-
 def assert_post_category(post_id, metadata)
   category = metadata["category"]
   return if POST_CATEGORIES.include?(category)
@@ -343,17 +339,63 @@ def assert_post_front_matter(post_id, metadata)
   assert_post_category(post_id, metadata)
 end
 
-def latest_post_records
-  post_sources.map do |source_path|
+def post_records
+  @post_records ||= post_sources.map do |source_path|
     post_id = File.basename(source_path, ".md")
     metadata = front_matter(source_path)
+    assert_post_front_matter(post_id, metadata)
+    date = post_time(post_id, metadata["date"])
 
     {
+      id: post_id,
       path: source_path,
-      date: post_time(post_id, metadata["date"]),
-      route: "/blog/#{post_date_path(post_id, metadata["date"])}/#{post_slug(source_path)}.html"
+      metadata: metadata,
+      date: date,
+      route: "/blog/#{date.strftime("%Y/%m/%d")}/#{post_slug(source_path)}.html"
     }
-  end.sort_by { |post| [post[:date], post[:path]] }.reverse.first(LLMS_LATEST_POST_LIMIT)
+  end
+end
+
+def site_build_time
+  @site_build_time ||= begin
+    # Jekyll's feed reports site.time, including the clock used to exclude future posts.
+    feed_header = File.read(site_path("/feed.xml")).split("<item>", 2).first
+    Time.rfc2822(feed_header[%r{<lastBuildDate>([^<]+)</lastBuildDate>}, 1].to_s)
+  rescue ArgumentError
+    fail_with("feed.xml missing valid site build time")
+  end
+end
+
+def published_post_records
+  @published_post_records ||= post_records.select do |post|
+    post[:metadata].fetch("published", true) && post[:date].to_i <= site_build_time.to_i
+  end.sort_by { |post| [post[:date], post[:path]] }.reverse
+end
+
+def html_attribute(attributes, name)
+  value = attributes[/\s#{Regexp.escape(name)}="([^"]*)"/, 1]
+  CGI.unescapeHTML(value) if value
+end
+
+def class_regions(html, tag, class_name)
+  class_pattern = Regexp.escape(class_name)
+  html.scan(%r{<#{tag}\b([^>]*\bclass="(?:[^"]*\s)?#{class_pattern}(?:\s[^"]*)?"[^>]*)>(.*?)</#{tag}>}m)
+end
+
+def assert_post_summary(html, post, label)
+  time_tag = html[%r{<time\b([^>]*)>}, 1].to_s
+  timestamp = html_attribute(time_tag, "datetime")
+  begin
+    rendered_date = Time.iso8601(timestamp.to_s)
+  rescue ArgumentError
+    fail_with("#{label} missing a valid publication timestamp")
+  end
+  fail_with("#{label} has the wrong publication timestamp") unless rendered_date.to_i == post[:date].to_i
+
+  category = post[:metadata]["category"]
+  expected_label = category == "ai" ? "AI" : category.split("-").map(&:capitalize).join(" ")
+  topics = class_regions(html, "span", "category-label").map { |_attrs, body| CGI.unescapeHTML(body.strip) }
+  fail_with("#{label} must show the plain topic #{expected_label.inspect}") unless topics == [expected_label]
 end
 
 def project_urls
@@ -370,7 +412,7 @@ end
 
 def required_llms_urls
   site_urls = LLMS_REQUIRED_SITE_ROUTES.map { |route| absolute_site_url(route) }
-  post_urls = latest_post_records.map { |post| absolute_site_url(post[:route]) }
+  post_urls = published_post_records.first(LLMS_LATEST_POST_LIMIT).map { |post| absolute_site_url(post[:route]) }
 
   (site_urls + post_urls + project_urls).uniq
 end
@@ -403,13 +445,8 @@ end
 
 assert_social_card(social_default_path, site_config["title"].to_s)
 
-post_sources.each do |source_path|
-  post_id = File.basename(source_path, ".md")
-  metadata = front_matter(source_path)
-  assert_post_front_matter(post_id, metadata)
-
-  slug = post_slug(source_path)
-  route = "/blog/#{post_date_path(post_id, metadata["date"])}/#{slug}.html"
+published_post_records.each do |post|
+  post_id, metadata, route = post.values_at(:id, :metadata, :route)
   assert_post_permalink(post_id, route)
   assert_social_card(social_post_path(post_id), metadata["title"].to_s)
 
@@ -433,6 +470,10 @@ post_sources.each do |source_path|
   end
   expected_url = absolute_site_url(route)
   fail_with("#{post_id} og:url is #{og_url}, expected #{expected_url}") unless og_url == expected_url
+
+  header = class_regions(html, "header", "post-header").dig(0, 1)
+  fail_with("#{post_id} missing post header") unless header
+  assert_post_summary(header, post, post_id)
 end
 
 expected_cards = post_sources.map { |source_path| "#{File.basename(source_path, ".md")}.png" }
@@ -553,10 +594,8 @@ def assert_link_previews
     YAML.safe_load(File.read(x_path), permitted_classes: [Date, Time], aliases: false) || {}
   end
 
-  post_sources.each do |source_path|
-    post_id = File.basename(source_path, ".md")
-    metadata = front_matter(source_path)
-    route = "/blog/#{post_date_path(post_id, metadata["date"])}/#{post_slug(source_path)}.html"
+  published_post_records.each do |post|
+    route = post[:route]
     html = File.read(site_path(route))
     fail_with("#{route} missing link preview data") unless html.include?('id="link-preview-data"')
     fail_with("#{route} missing link preview script") unless html.include?("/assets/js/link-previews.js")
@@ -608,20 +647,6 @@ HOME_PAINTINGS = [
     "title" => "The Light That Beckons",
     "alt" => "The Light That Beckons"
   }
-].freeze
-
-BLOG_HERO_IMAGES = %w[
-  paper-boat.webp
-  writing-is-thinking.webp
-  memory-lake.webp
-  bitter-lesson-one-level-down.webp
-  progressive-overload.webp
-  golden-retriever-energy.webp
-  kit-beside-freehand.webp
-  superposition.webp
-  adjacent-problems.webp
-  score-is-part-of-the-result.webp
-  stop-saying-thank-you.webp
 ].freeze
 
 JPEG_SOF_MARKERS = [0xC0, 0xC1, 0xC2, 0xC3, 0xC5, 0xC6, 0xC7, 0xC9, 0xCA, 0xCB, 0xCD, 0xCE, 0xCF].freeze
@@ -689,6 +714,7 @@ def image_dimensions(path)
   data = File.binread(path)
   return jpeg_dimensions(data) if data.start_with?("\xFF\xD8".b)
   return webp_dimensions(data) if data.start_with?("RIFF".b) && data.bytesize >= 12 && data[8, 4] == "WEBP"
+  return png_dimensions(png_chunks(path)) if data.start_with?(PNG_SIGNATURE)
 
   nil
 end
@@ -743,36 +769,85 @@ def assert_home_hero(html)
   end
 end
 
-def assert_blog_hero(html)
-  fail_with("blog hero missing rotation key") unless html.include?("jamesonstone.blogHero")
-  fail_with("blog hero missing pageshow rotation") unless html.include?("pageshow") && html.include?("event.persisted")
-  assert_parser_blocking_script(html, "jamesonstone.blogHero", "blog hero")
-  header = hero_region(html, %r{<header class="blog-hero">.*?</header>}m, "blog hero")
-  write_at = header.index("document.write")
-  fallback_at = header.index("<noscript")
-  fail_with("blog hero script must run before the fallback image") unless write_at && fallback_at && write_at < fallback_at
-  fallback = hero_region(header, %r{<noscript\b[^>]*>.*?</noscript>}m, "blog hero fallback")
-  fail_with("blog hero fallback must keep the paper boat") unless fallback.include?("/assets/images/blog/paper-boat.webp") && fallback.include?('alt=""')
-  fail_with("blog hero has a static image outside noscript") if static_markup(header).include?("<img")
-  BLOG_HERO_IMAGES.each do |name|
-    url = "/assets/images/blog/#{name}"
-    fail_with("blog hero missing #{url}") unless html.include?(url)
-    assert_image_dimensions(url, 1050, 700)
+def assert_home_latest_posts(html, posts)
+  list = class_regions(html, "ol", "post-list--home").dig(0, 1)
+  fail_with("home missing latest posts list") unless list
+
+  rows = list.scan(%r{<li\b([^>]*)>(.*?)</li>}m)
+  expected = posts.first(HOME_LATEST_POST_LIMIT)
+  fail_with("home must show #{expected.size} recent posts") unless rows.size == expected.size
+
+  rows.zip(expected).each_with_index do |((attrs, body), post), index|
+    links = body.scan(%r{<h[23]\b[^>]*>\s*<a\b([^>]*)>}m).flatten
+    routes = links.map { |link| html_attribute(link, "href") }
+    unless routes == [relative_site_url(post[:route])]
+      fail_with("home recent post #{index + 1} must link to #{post[:route]}")
+    end
+
+    featured = html_attribute(attrs, "class").to_s.split.include?("home-featured")
+    fail_with("home must feature only its newest post") unless featured == index.zero?
+    assert_post_summary(body, post, "home recent post #{index + 1}")
   end
 end
 
-def assert_rotating_heroes
-  home_source = File.join(ROOT, "index.md")
-  if File.file?(home_source) && File.read(home_source).include?("jamesonstone.homePainting")
-    assert_home_hero(File.read(site_path("/index.html")))
+def assert_blog_feature(html, posts)
+  source = front_matter(File.join(ROOT, "blog", "index.md"))
+  route = source["featured_post"]
+  image = source["featured_image"]
+  fail_with("blog feature must select a published post") unless posts.any? { |post| post[:route] == route }
+  fail_with("blog feature must use a site image") unless image.to_s.start_with?("/assets/")
+
+  features = class_regions(html, "section", "blog-feature")
+  fail_with("blog must render one static illustrated feature") unless features.size == 1
+  links = features.first.last.scan(%r{<a\b([^>]*)>(.*?)</a>}m)
+  unless links.size == 1 && html_attribute(links.first.first, "href") == relative_site_url(route)
+    fail_with("blog feature must link to #{route}")
   end
 
-  blog_source = File.join(ROOT, "blog", "index.md")
-  return unless File.file?(blog_source) && File.read(blog_source).include?("jamesonstone.blogHero")
-
-  assert_blog_hero(File.read(site_path("/blog/index.html")))
+  image_tag = links.first.last[%r{<img\b([^>]*)>}, 1].to_s
+  unless html_attribute(image_tag, "src") == relative_site_url(image) && html_attribute(image_tag, "alt")
+    fail_with("blog feature must show #{image} with an alt attribute")
+  end
+  width = Integer(html_attribute(image_tag, "width"), exception: false)
+  height = Integer(html_attribute(image_tag, "height"), exception: false)
+  fail_with("blog feature image must declare its dimensions") unless width && height
+  assert_file(site_path(image))
+  assert_image_dimensions(image, width, height)
 end
 
-assert_rotating_heroes
+def assert_blog_archive(html, posts)
+  years = class_regions(html, "section", "blog-year")
+  expected_years = posts.group_by { |post| post[:date].strftime("%Y") }.to_a
+  fail_with("blog archive must show each publication year") unless years.size == expected_years.size
+
+  years.zip(expected_years).each do |((attrs, body), (year, expected_posts))|
+    unless html_attribute(attrs, "aria-labelledby") == "blog-year-#{year}" &&
+           body.match?(%r{<h2 id="blog-year-#{year}">#{year}</h2>})
+      fail_with("blog archive year must be #{year}")
+    end
+    rows = class_regions(body, "a", "blog-post")
+    actual_urls = rows.map { |row_attrs, _| html_attribute(row_attrs, "href") }
+    expected_urls = expected_posts.map { |post| relative_site_url(post[:route]) }
+    fail_with("blog archive #{year} must list every post in publication order") unless actual_urls == expected_urls
+
+    rows.zip(expected_posts).each do |((_row_attrs, row), post)|
+      assert_post_summary(row, post, "blog archive #{post[:route]}")
+      next unless post[:metadata]["archive"] == true
+
+      details = class_regions(row, "div", "blog-post__details").dig(0, 1)
+      fail_with("blog archive #{post[:route]} missing archive provenance") unless details&.match?(/\bArchive\b/)
+    end
+  end
+end
+
+assert_home_latest_posts(static_markup(home_html), published_post_records)
+home_source = File.join(ROOT, "index.md")
+if File.file?(home_source) && File.read(home_source).include?("jamesonstone.homePainting")
+  assert_home_hero(home_html)
+end
+
+blog_html = static_markup(File.read(site_path("/blog/index.html")))
+assert_blog_feature(blog_html, published_post_records)
+assert_blog_archive(blog_html, published_post_records)
 
 puts "validate_site: ok"

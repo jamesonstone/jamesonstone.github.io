@@ -17,16 +17,13 @@
     <a class="skip-link" href="#main-content">Skip to content</a>
     <header class="site-header">
       <div class="site-header__inner">
-        <a class="site-title" href="{{ '/' | relative_url }}">
-          <span class="site-title__emoji" data-random-header-emoji aria-hidden="true">✨</span>
-          <span>{{ site.title }}</span>
-        </a>
+        <a class="site-title" href="{{ '/' | relative_url }}"{% if page.home %} aria-current="page"{% endif %}>{{ site.title }}</a>
         <nav class="site-nav" aria-label="Primary navigation">
-          <a href="{{ '/blog/' | relative_url }}">Blog</a>
-          <a href="{{ '/paintings/' | relative_url }}">Paintings</a>
-          <a href="{{ '/projects/' | relative_url }}">Projects</a>
-          <a href="{{ '/reasoning-machines/' | relative_url }}">[reasoning machines]</a>
-          <a href="{{ '/about/' | relative_url }}">About</a>
+          <a href="{{ '/blog/' | relative_url }}"{% if page.blog_index %} aria-current="page"{% elsif page.collection == 'posts' %} aria-current="location"{% endif %}>Blog</a>
+          <a href="{{ '/paintings/' | relative_url }}"{% if page.url == '/paintings/' %} aria-current="page"{% endif %}>Paintings</a>
+          <a href="{{ '/projects/' | relative_url }}"{% if page.url == '/projects/' %} aria-current="page"{% endif %}>Projects</a>
+          <a href="{{ '/reasoning-machines/' | relative_url }}"{% if page.url == '/reasoning-machines/' %} aria-current="page"{% endif %}>[reasoning machines]</a>
+          <a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About</a>
         </nav>
       </div>
     </header>
@@ -44,6 +41,6 @@
         <a href="{{ '/full-llms.txt' | relative_url }}" aria-label="full-llms.txt: full public site content for language models">full-llms.txt</a>
       </nav>
     </footer>
-    <script src="{{ '/assets/js/site.js' | relative_url }}"></script>
+    {% if page.home %}<script src="{{ '/assets/js/site.js' | relative_url }}"></script>{% endif %}
   </body>
 </html>

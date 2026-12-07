@@ -56,7 +56,8 @@ If a change touches behavior covered by existing specs, update the relevant spec
 ## POST CATEGORIES
 
 - Every post sets exactly one `category` in front matter, chosen from: `ai`, `engineering`, `technology`, `human-performance`, `philosophy`, `teams`, `science`, `life`.
-- The category is a visual pill with an icon near the title on the post page, on the blog listing, and on the homepage latest posts.
+- Show the category as plain text on the post page, the blog archive, and the homepage latest posts.
+- The homepage automatically leads with the newest published post by full publication timestamp. The next most recent posts follow in descending order.
 - Do not put the category in the title.
 - When publishing a post, assign the category before opening the pull request. The site validator rejects a post with no category or an unknown category.
 
