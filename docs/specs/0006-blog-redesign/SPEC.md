@@ -22,7 +22,7 @@ Tracking issue [GH-188](https://github.com/jamesonstone/jamesonstone.github.io/i
 
 - The newest eligible post leads the homepage on every successful publish. The next newest posts follow by full publication timestamp. Same-day publication requires no homepage edit.
 - Keep paintings and projects visible on the homepage. The archive opens with a compact illustrated feature linking to a specific essay, then shows every published post in reverse chronology grouped by year with dates and plain topic labels.
-- Use warm white, dark ink, and vermilion with clear sans-serif headings. Articles retain a comfortable reading measure, metadata, and a way back to the archive. Shared navigation preserves destinations and shows the current section.
+- Use warm white, dark ink, and muted bronze with clear sans-serif headings. Articles retain a comfortable reading measure, metadata, and a way back to the archive. Shared navigation preserves destinations and shows the current section.
 - Keep existing post routes, article bodies and anchors, canonical links, social metadata, RSS, and link previews. Reading and browsing work with JavaScript disabled.
 
 ## ACCEPTED PLAN
@@ -34,7 +34,7 @@ Tracking issue [GH-188](https://github.com/jamesonstone/jamesonstone.github.io/i
 
 ## DECISIONS
 
-- Warm white and vermilion replace the previous paper and green visual direction.
+- The preview showed that vermilion overwhelmed large titles. The final palette uses ink for headlines and limits muted bronze to smaller links and interaction cues.
 - The homepage is generated from the newest published posts. The archive has its own illustrated essay feature so an image points to a specific article.
 - Topics and archive provenance stay visible as text. The shared header uses a plain site name.
 

@@ -61,17 +61,6 @@
   letter-spacing: -0.043em;
 }
 
-.home-featured h2 a {
-  color: var(--accent);
-  text-decoration-color: transparent;
-}
-
-.home-featured h2 a:hover,
-.home-featured h2 a:focus-visible {
-  color: var(--accent-2);
-  text-decoration-color: currentColor;
-}
-
 .home-post-meta {
   display: flex;
   flex-wrap: wrap;

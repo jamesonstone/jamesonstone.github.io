@@ -1,27 +1,27 @@
 ---
 version: alpha
 name: Jameson Stone
-description: Warm white, dark ink, and vermilion for a writing-led personal site.
+description: Warm white, dark ink, and muted bronze for a writing-led personal site.
 ---
 
 ## Design
 
-Use warm white for the reading surface, dark ink for type, and vermilion for links and emphasis. Use spacing, restrained type scale, and thin rules to structure the pages. The site's paintings and essay illustrations provide the visual detail.
+Use warm white for the reading surface and dark ink for type, including large linked headlines. Use muted bronze for smaller links, underlines, focus, and active navigation. Let spacing and thin rules establish hierarchy. The site's paintings and essay illustrations provide the color and texture.
 
 ## Colors
 
 ```yaml
 colors:
-  surface: "#FFF9F0"
-  on-surface: "#2A201B"
-  secondary: "#65544A"
-  accent: "#A73024"
-  accent-hover: "#792519"
-  outline: "#E3D5C8"
-  code-surface: "#F5ECE2"
+  surface: "#FCFAF6"
+  on-surface: "#2B2621"
+  secondary: "#62574E"
+  accent: "#745438"
+  accent-hover: "#503920"
+  outline: "#E3DBD0"
+  code-surface: "#F1ECE4"
 ```
 
-Thin rules separate related groups. Use a vermilion outline for keyboard focus and an underline for the active navigation item. Keep links and focus visible in high-contrast modes and with reduced motion.
+Thin rules separate related groups. Use a bronze outline for keyboard focus and an underline for the active navigation item. Keep links and focus visible in high-contrast modes and with reduced motion.
 
 ## Typography
 
