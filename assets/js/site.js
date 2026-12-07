@@ -1,5 +1,4 @@
 (function () {
-  var safeHeaderEmojis = ["✨", "📚", "📝", "💡", "🎨", "🧭", "🌿", "☕", "🪐", "💎"];
   var homeTaglines = ["Just put the AGI in the bag, bro.", "p(doom) = 0", "Let 👏 the 👏 RSI 👏 cook 👏", "model safety is an engineering problem", "model alignment to wat tho ????"];
 
   function getLastValue(storageKey) {
@@ -40,15 +39,14 @@
     setLastValue(storageKey, value);
   }
 
-  function rotateAll() {
-    rotateText("[data-random-header-emoji]", safeHeaderEmojis, "jamesonstone.headerEmoji");
+  function rotateTagline() {
     rotateText("[data-random-tagline]", homeTaglines, "jamesonstone.homeTagline");
   }
 
-  rotateAll();
+  rotateTagline();
   window.addEventListener("pageshow", function (event) {
     if (event.persisted) {
-      rotateAll();
+      rotateTagline();
     }
   });
 }());

@@ -1,0 +1,55 @@
+---
+kit_metadata_version: 1
+artifact: "spec"
+workflow_version: 3
+phase: "review"
+feature:
+  id: "0006"
+  slug: "blog-redesign"
+  dir: "0006-blog-redesign"
+---
+# Blog redesign
+
+## PURPOSE
+
+Make the newest writing immediately available while giving paintings and projects a visible place on the personal site. Make the full archive easy to scan and keep articles comfortable to read.
+
+## CONTEXT
+
+Tracking issue [GH-188](https://github.com/jamesonstone/jamesonstone.github.io/issues/188). The [design feedback](https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb) favors clear hierarchy and purposeful artwork, labels, and motion. The [previous homepage design](../0004-homepage-design/SPEC.md) introduced the five latest posts, rotating paintings, and a rotating blog illustration. The current site publishes from Jekyll through GitHub Pages.
+
+## REQUIREMENTS
+
+- The newest eligible post leads the homepage on every successful publish. The next newest posts follow by full publication timestamp. Same-day publication requires no homepage edit.
+- Keep paintings and projects visible on the homepage. The archive opens with a compact illustrated feature linking to a specific essay, then shows every published post in reverse chronology grouped by year with dates and plain topic labels.
+- Use warm white, dark ink, and vermilion with clear sans-serif headings. Articles retain a comfortable reading measure, metadata, and a way back to the archive. Shared navigation preserves destinations and shows the current section.
+- Keep existing post routes, article bodies and anchors, canonical links, social metadata, RSS, and link previews. Reading and browsing work with JavaScript disabled.
+
+## ACCEPTED PLAN
+
+1. Reuse Jekyll's published post collection for the homepage. Set its writing section ahead of secondary work in reading order.
+2. Introduce the new palette and shared navigation, then apply the same hierarchy to the illustrated archive feature, chronology, and article header.
+3. Update the site validator for the new presentation. Check a newer same-day post in an independent build, mobile and desktop rendering, keyboard navigation, and static links.
+4. Deliver the implementation in a ready pull request. Observe GitHub Pages and verify the live site after the authorized merge.
+
+## DECISIONS
+
+- Warm white and vermilion replace the previous paper and green visual direction.
+- The homepage is generated from the newest published posts. The archive has its own illustrated essay feature so an image points to a specific article.
+- Topics and archive provenance stay visible as text. The shared header uses a plain site name.
+
+## DISCOVERIES
+
+Recent posts already carry publication times with time-zone offsets. Jekyll exposes those times in its sorted post collection. The validator uses the RSS build time to check the eligible posts, so crossing a scheduled publication time after the build cannot invalidate an otherwise correct snapshot.
+
+## VALIDATION
+
+The site validator checks homepage order and timestamps, the linked archive illustration, complete yearly archive rows, and article metadata. An isolated build with two posts on the same date placed the later post first and excluded drafts and unpublished posts. A baseline comparison found 88 matching article bodies, routes, social and canonical tags, and archive entries, plus 20 matching RSS entries. Browser checks cover desktop and mobile navigation, focus, reduced motion, and static browsing.
+
+## OUTCOME
+
+The homepage leads with the latest published post and keeps paintings and projects in a secondary column. The archive features “Writing Is Thinking” alongside its existing illustration. The remaining article list is chronological. The new color and typography apply across the existing templates and shared navigation.
+
+## REPOSITORY MEMORY
+
+This specification captures the redesign rationale. The Constitution owns ongoing publication and category presentation requirements, and DESIGN.md owns the site palette and type guidance.
