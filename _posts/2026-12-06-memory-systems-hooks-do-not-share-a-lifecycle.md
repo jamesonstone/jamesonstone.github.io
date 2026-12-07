@@ -29,4 +29,4 @@ What the specs do not say yet is what counts as a step across hosts, and how to 
 [4] Z.ai, ["Claude Code"](https://docs.z.ai/devpack/tool/claude), GLM Coding Plan documentation<br>
 [5] MiniMax, ["Claude Code"](https://platform.minimax.io/docs/m-plan/claude-code), MiniMax platform documentation
 
-*[A philosophical exploration in memory systems](/blog/2026/11/08/memory-systems-introduction.html), part 31.* [Terms](/blog/2026/11/08/memory-systems-terms.html) · [Previous: Hooks Without Capture](/blog/2026/12/06/memory-systems-hooks-without-capture.html)
+*[A philosophical exploration in memory systems](/blog/2026/11/08/memory-systems-introduction.html), part 31.* [Terms](/blog/2026/11/08/memory-systems-terms.html) · [Previous: Hooks Without Capture](/blog/2026/12/06/memory-systems-hooks-without-capture.html) · [Next: Don't Undervalue the Classifier](/blog/2026/12/06/memory-systems-dont-undervalue-the-classifier.html)
