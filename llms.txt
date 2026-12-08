@@ -16,11 +16,11 @@ Put the AGI in the bag, bro.
 
 ## Latest Posts
 
+- [Memory Systems XXXIII: Polyglot Sidecars, One Dataplane](https://jamesonstone.io/blog/2026/12/07/memory-systems-polyglot-sidecars-one-dataplane.html): The dataplane is Go. The Nightingale memory sidecar is Python. Each process got the language its job wants.
 - [Memory Systems XXXII: Don't Undervalue the Classifier](https://jamesonstone.io/blog/2026/12/06/memory-systems-dont-undervalue-the-classifier.html): When you see a lamp, you know it's a lamp. You don't need to recall the one in your grandmother's living room, or the one on your desk, to know what to do with this one. You know roughly what a lamp looks like and what it does, and that's enough to turn it on.
 - [Memory Systems XXXI: Hooks Do Not Share a Lifecycle](https://jamesonstone.io/blog/2026/12/06/memory-systems-hooks-do-not-share-a-lifecycle.html): A hook takes the decision to ask for memory away from the model. It only does that on a setup that has one, and the setups that do don't share a lifecycle.
 - [Memory Systems XXX: Hooks Without Capture](https://jamesonstone.io/blog/2026/12/06/memory-systems-hooks-without-capture.html): Pre-step Serve wants a lifecycle hook, not a tool call. The model should not have to remember to ask for memory.
 - [Coding-Agent Harness Research V: Retiring an Agent Rule](https://jamesonstone.io/blog/2026/12/05/coding-agent-harness-research-retiring-an-agent-rule.html): Removing obsolete Work Ledger instructions and preserving project-owned guidance during Kit reconcile.
-- [Memory Systems XXIX: Four Verbs as a Sidecar ABI](https://jamesonstone.io/blog/2026/12/05/memory-systems-four-verbs-as-a-sidecar-abi.html): Serve, Propose, Reconcile, and Dream are not only memory theory. They are the sidecar's ABI.
 
 ## Public Projects
 
