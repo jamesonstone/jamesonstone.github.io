@@ -1,4 +1,5 @@
 (function () {
+  var safeHeaderEmojis = ["✨", "📚", "📝", "💡", "🎨", "🧭", "🌿", "☕", "🪐", "💎"];
   var homeTaglines = ["Just put the AGI in the bag, bro.", "p(doom) = 0", "Let 👏 the 👏 RSI 👏 cook 👏", "model safety is an engineering problem", "model alignment to wat tho ????"];
 
   function getLastValue(storageKey) {
@@ -17,9 +18,9 @@
     }
   }
 
-  function pickValue(values, lastValue) {
+  function pickValue(values, lastValue, displayedValue) {
     var choices = values.filter(function (value) {
-      return value !== lastValue;
+      return value !== lastValue && value !== displayedValue;
     });
     var pool = choices.length > 0 ? choices : values;
     var index = Math.floor(Math.random() * pool.length);
@@ -27,26 +28,28 @@
     return pool[index];
   }
 
-  function rotateText(selector, values, storageKey) {
+  function rotateText(selector, values, storageKey, restoring) {
     var target = document.querySelector(selector);
     if (!target) {
       return;
     }
 
-    var lastValue = getLastValue(storageKey) || target.textContent.trim();
-    var value = pickValue(values, lastValue);
+    var displayedValue = target.textContent.trim();
+    var lastValue = getLastValue(storageKey) || displayedValue;
+    var value = pickValue(values, lastValue, restoring ? displayedValue : null);
     target.textContent = value;
     setLastValue(storageKey, value);
   }
 
-  function rotateTagline() {
+  function rotatePageText(restoring) {
+    rotateText("[data-random-header-emoji]", safeHeaderEmojis, "jamesonstone.headerEmoji", restoring);
     rotateText("[data-random-tagline]", homeTaglines, "jamesonstone.homeTagline");
   }
 
-  rotateTagline();
+  rotatePageText(false);
   window.addEventListener("pageshow", function (event) {
     if (event.persisted) {
-      rotateTagline();
+      rotatePageText(true);
     }
   });
 }());

@@ -71,6 +71,12 @@ a:focus {
   white-space: nowrap;
 }
 
+.site-title__emoji {
+  display: inline-block;
+  min-width: 1.35em;
+  text-align: center;
+}
+
 .site-nav,
 .footer-links {
   display: flex;

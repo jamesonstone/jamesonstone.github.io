@@ -32,6 +32,6 @@ Use Manrope for headings, navigation, and metadata. Use Source Serif 4 for long-
 - Put the newest published post at the top of the homepage writing section. Make the following posts easy to scan. Give paintings and projects their own visible links.
 - Lead the archive with one illustrated essay and then the complete list by year. Show dates and topics in plain text.
 - Lead each article with its title, date, and topic. Keep the route to the archive visible and preserve the article body.
-- Use the shared links and current-section cues on all pages. Keep the site name plain and use an image only where it identifies a work or helps introduce an essay.
+- Use the shared links and current-section cues on all pages. Place a decorative, rotating emoji before the site name. Use an image only where it identifies a work or helps introduce an essay.
 
 [Blog redesign rationale](docs/specs/0006-blog-redesign/SPEC.md)

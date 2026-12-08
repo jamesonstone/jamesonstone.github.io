@@ -36,7 +36,8 @@ Tracking issue [GH-188](https://github.com/jamesonstone/jamesonstone.github.io/i
 
 - The preview showed that vermilion overwhelmed large titles. The final palette uses ink for headlines and limits muted bronze to smaller links and interaction cues.
 - The homepage is generated from the newest published posts. The archive has its own illustrated essay feature so an image points to a specific article.
-- Topics and archive provenance stay visible as text. The shared header uses a plain site name.
+- Topics and archive provenance stay visible as text. The redesign initially used a plain site name in the shared header.
+- [GH-195](https://github.com/jamesonstone/jamesonstone.github.io/issues/195) restores the decorative emoji that appeared before the site name. It changes on page entry and browser-history restoration, as it did before the redesign.
 
 ## DISCOVERIES
 
@@ -45,6 +46,8 @@ Recent posts already carry publication times with time-zone offsets. Jekyll expo
 ## VALIDATION
 
 The site validator checks homepage order and timestamps, the linked archive illustration, complete yearly archive rows, and article metadata. An isolated build with two posts on the same date placed the later post first and excluded drafts and unpublished posts. A baseline comparison found 88 matching article bodies, routes, social and canonical tags, and archive entries, plus 20 matching RSS entries. Browser checks cover desktop and mobile navigation, focus, reduced motion, and static browsing.
+
+The header emoji has a JavaScript regression test for page entry, browser-history restoration, and unavailable session storage. Browser checks cover the shared header and static fallback.
 
 ## OUTCOME
 
