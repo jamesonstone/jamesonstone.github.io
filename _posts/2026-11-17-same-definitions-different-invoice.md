@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Same Definitions, Different Invoice"
+category: engineering
 date: 2026-11-17 08:00:00 -0500
 ---
 

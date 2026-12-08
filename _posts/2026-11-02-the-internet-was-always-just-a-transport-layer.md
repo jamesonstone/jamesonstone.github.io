@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "The Internet was Always Just a Transport Layer"
+category: technology
 date: 2026-11-02 10:10:00 -0500
 ---
 

@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Context Above the Assistant"
+category: ai
 date: 2026-11-20 12:00:00 -0500
 ---
 

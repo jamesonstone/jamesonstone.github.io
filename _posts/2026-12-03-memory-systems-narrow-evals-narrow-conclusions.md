@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Memory Systems XXVII: Narrow Evals, Narrow Conclusions"
+category: ai
 date: 2026-12-03 14:50:00 -0500
 ---
 
@@ -22,4 +23,4 @@ The strongest objection I can see is that if the job is to answer a later questi
 
 [1] Arjun Kumar, ["The bitter lesson for agent memory"](https://hatchery.build/blog/the-bitter-lesson-for-agent-memory), Hatchery, Dec 2, 2026
 
-*[A philosophical exploration in memory systems](/blog/2026/11/08/memory-systems-introduction.html), part 27.* [Terms](/blog/2026/11/08/memory-systems-terms.html) · [Previous: The Mesh Metaphor](/blog/2026/12/03/memory-systems-the-mesh-metaphor.html)
+*[A philosophical exploration in memory systems](/blog/2026/11/08/memory-systems-introduction.html), part 27.* [Terms](/blog/2026/11/08/memory-systems-terms.html) · [Previous: The Mesh Metaphor](/blog/2026/12/03/memory-systems-the-mesh-metaphor.html) · [Next: Fail-Open Memory](/blog/2026/12/04/memory-systems-fail-open-memory.html)

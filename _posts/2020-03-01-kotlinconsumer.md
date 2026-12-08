@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Creating a Kafka Consumer with Kafka, Kotlin, PostgreSQL, and Debezium"
+category: engineering
 date: 2020-03-01 12:00:00 -0500
 archive: true
 date_source: legacy_git_first_commit

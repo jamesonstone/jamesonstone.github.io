@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Intelligence as a System of Beliefs"
+category: ai
 date: 2026-07-01 09:00:00 -0400
 ---
 

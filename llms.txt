@@ -16,11 +16,11 @@ Put the AGI in the bag, bro.
 
 ## Latest Posts
 
-- [Coding-Agent Harness Research V: An Assignee Is Part of Delivery](https://jamesonstone.io/blog/2026/12/03/coding-agent-harness-research-an-assignee-is-part-of-delivery.html): Kit assigns the human explicitly during PR delivery and gives maintainers an on-demand sweep for unassigned open PRs.
-- [If you only remember one thing...](https://jamesonstone.io/blog/2026/12/03/if-you-only-remember-one-thing.html): remember that CodeRed™ is quickly followed by BajaBlast™
-- [The Score Is Part of the Result](https://jamesonstone.io/blog/2026/12/03/the-score-is-part-of-the-result.html): A covid study's finding depended on what counted as success, and an essay that found dreaming did not help the strongest models asked only whether the agent could find the answer, so a result can sound general while the measure stays specific, and choosing the measure already chooses which conclusions are available.
-- [Memory Systems XXVII: Narrow Evals, Narrow Conclusions](https://jamesonstone.io/blog/2026/12/03/memory-systems-narrow-evals-narrow-conclusions.html): The evals asked whether the agent can find a past answer, and the dreaming they tested was summary compression feeding that retrieval, so a score built that way cannot see a Dream that proposes changes to the Narrative and to which Operations stay live, made durable only through Reconcile, which would show up as less garbage Served and better withholding rather than higher recall, and a conclusion is only as wide as the question the eval asked.
-- [Coding-Agent Harness Research IV: Fast CI as a Harness Default](https://jamesonstone.io/blog/2026/12/03/coding-agent-harness-research-fast-ci-as-a-harness-default.html): Kit now ships a contextual `ci-performance` rule, deterministic `.github/workflows/` hygiene checks in `kit check --project` (PR `cancel-in-progress`, positive job `timeout-minutes`, and non-blocking advisories for `fetch-depth: 0` and serial single-job checks), bounded timeouts on shipped templates, and parallel `lint`, `test`, and `project-check` jobs in its own CI.
+- [HexPad and the Work Before the Prompt](https://jamesonstone.io/blog/2026/12/08/hexpad-and-the-work-before-the-prompt.html): A local VS Code extension that puts the questions a coding-agent prompt needs to answer beside the code.
+- [Memory Systems XXXIII: Polyglot Sidecars, One Dataplane](https://jamesonstone.io/blog/2026/12/07/memory-systems-polyglot-sidecars-one-dataplane.html): The dataplane is Go. The Nightingale memory sidecar is Python. Each process got the language its job wants.
+- [Memory Systems XXXII: Don't Undervalue the Classifier](https://jamesonstone.io/blog/2026/12/06/memory-systems-dont-undervalue-the-classifier.html): When you see a lamp, you know it's a lamp. You don't need to recall the one in your grandmother's living room, or the one on your desk, to know what to do with this one. You know roughly what a lamp looks like and what it does, and that's enough to turn it on.
+- [Memory Systems XXXI: Hooks Do Not Share a Lifecycle](https://jamesonstone.io/blog/2026/12/06/memory-systems-hooks-do-not-share-a-lifecycle.html): A hook takes the decision to ask for memory away from the model. It only does that on a setup that has one, and the setups that do don't share a lifecycle.
+- [Memory Systems XXX: Hooks Without Capture](https://jamesonstone.io/blog/2026/12/06/memory-systems-hooks-without-capture.html): Pre-step Serve wants a lifecycle hook, not a tool call. The model should not have to remember to ask for memory.
 
 ## Public Projects
 
@@ -54,6 +54,7 @@ Put the AGI in the bag, bro.
 - [touchstone](https://github.com/jamesonstone/touchstone): Personal Benchmark of LLM Performance and Efficiency.
 - [alfred-mac-emoji-picker](https://github.com/jamesonstone/alfred-mac-emoji-picker): Type e or emoji in Alfred to open the built-in macOS emoji picker (Ctrl+Cmd+Space).
 - [pip](https://github.com/jamesonstone/pip): Pip: native macOS and iOS share extension that sends links, text, and images to pip&#39;s personal intake.
+- [hexpad](https://github.com/jamesonstone/hexpad): Inline Copilot Driven Prompt Refinement Loop as VScode Extension.
 ## Machine Indexes
 
 - [llms.txt](https://jamesonstone.io/llms.txt): Curated LLM entrypoint for this site.

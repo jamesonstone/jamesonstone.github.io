@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "On Team Chat Channels in Slack"
+category: teams
 date: 2020-02-01 12:00:00 -0500
 archive: true
 date_source: legacy_git_first_commit

@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Prediction Forces Understanding"
+category: ai
 date: 2026-11-21 15:00:00 -0500
 ---
 

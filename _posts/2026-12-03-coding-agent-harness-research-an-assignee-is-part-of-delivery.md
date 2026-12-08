@@ -2,6 +2,7 @@
 layout: post
 title: "Coding-Agent Harness Research V: An Assignee Is Part of Delivery"
 date: 2026-12-03 16:15:00 -0500
+category: engineering
 ---
 
 An agent opens a pull request. CI passes. Who owns the next decision? In Kit's public repository, the assignment workflow failed before its first job while the same PR's checks ran normally [1]. GitHub's default event policy blocks `pull_request_target` on affected public repositories. An assignee was still present because the delivery process set one explicitly [2].

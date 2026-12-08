@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "The Tyranny of the KV Cache"
+category: ai
 date: 2026-11-26 18:30:00 -0500
 ---
 

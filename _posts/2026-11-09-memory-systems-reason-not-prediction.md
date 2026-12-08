@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Memory Systems XVI: Reason, Not Prediction"
+category: ai
 date: 2026-11-09 16:16:00 -0500
 ---
 

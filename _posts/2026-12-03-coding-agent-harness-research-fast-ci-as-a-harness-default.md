@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Coding-Agent Harness Research IV: Fast CI as a Harness Default"
+category: engineering
 date: 2026-12-03 10:45:00 -0500
 ---
 

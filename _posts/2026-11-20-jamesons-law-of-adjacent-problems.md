@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Jameson's Law of Adjacent Problems"
+category: philosophy
 date: 2026-11-20 13:00:00 -0500
 ---
 

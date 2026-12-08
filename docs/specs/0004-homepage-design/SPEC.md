@@ -19,19 +19,21 @@ Give the personal blog a more visual, modern, readable homepage while retaining 
 
 Tracking issue: GH-86. The initial review was local only. The user subsequently approved shipping the reviewed design through the normal PR and deployment workflow.
 
+The [blog redesign](../0006-blog-redesign/SPEC.md) supersedes the green palette, homepage composition, and rotating blog archive illustration described here. The homepage painting rotation and its fallback continue.
+
 ## REQUIREMENTS
 
-Preserve the five newest posts, their chronological order, the rotating tagline and no-JavaScript fallback, archive and studio links, existing routes and published content. Show exactly “[reasoning machines]” as one unbroken primary navigation link. Modernize shared typography without widening article reading measures. Desktop and phone layouts must have visible keyboard focus and no horizontal overflow.
+Preserve the five newest posts, their chronological order, the rotating tagline and no-JavaScript fallback, archive and studio links, existing routes and published content. Show exactly “[reasoning machines]” as one unbroken primary navigation link. Modernize shared typography without widening article reading measures. Desktop and phone layouts must have visible keyboard focus and no horizontal overflow. Rotate the homepage painting on each load among the three 1100×825 gallery derivatives. Without JavaScript, keep Continuity of Complexity. Rotate the blog index hero the same way among the eleven paper-craft images. Without JavaScript, keep the paper boat.
 
 Do not add application infrastructure, marketing funnels, animation, theme controls, or unrelated content changes.
 
 ## ACCEPTED PLAN
 
-Use a wider homepage shell with an editorial hero pairing the existing title and tagline with Jameson's own painting. Keep reading prominent through one featured latest essay and four quieter entries. Retain the dedicated studio directory and old home anchor through a clear linked closing panel. Pair modern sans-serif interface/headings with a readable serif text face; reserve monospace for code. Keep the existing light color scheme, readable fallbacks, and responsive layouts.
+Use a wider homepage shell with an editorial hero pairing the existing title and tagline with one of Jameson's own paintings. Keep reading prominent through one featured latest essay and four quieter entries. Retain the dedicated studio directory and old home anchor through a clear linked closing panel. Pair modern sans-serif interface/headings with a readable serif text face; reserve monospace for code. Keep the existing light color scheme, readable fallbacks, and responsive layouts.
 
 ## DECISIONS
 
-Use existing artwork rather than generic decoration: the painting connects the visual identity to the author's actual work and links to the existing gallery. A wider home shell supplies composition without increasing article line lengths. No dark theme currently exists; preserve the light palette in both system preferences. Serve a 1100px, 438KB derivative on the homepage rather than the 1.7MB full painting; preserve the original gallery asset. Use the post opening text when the automatic excerpt is shorter than 30 characters, avoiding a featured card containing only “tl;dr:”.
+Use existing artwork rather than generic decoration: the painting connects the visual identity to the author's actual work and links to the existing gallery. A wider home shell supplies composition without increasing article line lengths. No dark theme currently exists; preserve the light palette in both system preferences. Serve 1100×825 homepage derivatives rather than the full paintings, and preserve the gallery originals. On each load, a parser-blocking inline script in the page chooses Continuity of Complexity, A Mote of Dust Suspended in a Sunbeam, or The Light That Beckons before the browser requests an image. The choice cannot wait for `assets/js/site.js`, because that script runs after the image request. `sessionStorage` key `jamesonstone.homePainting` blocks an immediate repeat. A back-forward restore rotates again. Without JavaScript the hero stays Continuity of Complexity. The blog index hero uses the same rule for eleven 1050×700 paper-craft images. The paper boat is the no-JavaScript fallback. Its `sessionStorage` key is `jamesonstone.blogHero`. Use the post opening text when the automatic excerpt is shorter than 30 characters, avoiding a featured card containing only “tl;dr:”.
 
 ## DISCOVERIES
 

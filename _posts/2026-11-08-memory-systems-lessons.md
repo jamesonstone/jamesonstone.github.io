@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Memory Systems XII: Lessons"
+category: ai
 date: 2026-11-08 16:12:00 -0500
 ---
 

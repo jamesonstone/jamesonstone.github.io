@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "The Score Is Part of the Result"
+category: science
 date: 2026-12-03 14:55:00 -0500
 ---
 

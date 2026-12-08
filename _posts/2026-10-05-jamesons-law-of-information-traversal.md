@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Jameson's Law of Information Traversal"
+category: ai
 date: 2026-10-05 09:00:00 -0400
 ---
 

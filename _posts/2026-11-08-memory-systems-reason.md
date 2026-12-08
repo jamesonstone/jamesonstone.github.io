@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Memory Systems VIII: Reason"
+category: ai
 date: 2026-11-08 16:08:00 -0500
 ---
 

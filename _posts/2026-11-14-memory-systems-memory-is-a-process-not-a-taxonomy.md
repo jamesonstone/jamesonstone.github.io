@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Memory Systems XIX: Memory Is a Process, Not a Taxonomy"
+category: ai
 date: 2026-11-14 15:40:00 -0500
 ---
 

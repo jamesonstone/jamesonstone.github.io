@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Memory Systems VII: Weather"
+category: ai
 date: 2026-11-08 16:07:00 -0500
 ---
 

@@ -1,0 +1,14 @@
+{%- case include.category -%}
+{%- when "ai" -%}{%- assign category_label = "AI" -%}
+{%- when "engineering" -%}{%- assign category_label = "Engineering" -%}
+{%- when "technology" -%}{%- assign category_label = "Technology" -%}
+{%- when "human-performance" -%}{%- assign category_label = "Human Performance" -%}
+{%- when "philosophy" -%}{%- assign category_label = "Philosophy" -%}
+{%- when "teams" -%}{%- assign category_label = "Teams" -%}
+{%- when "science" -%}{%- assign category_label = "Science" -%}
+{%- when "life" -%}{%- assign category_label = "Life" -%}
+{%- else -%}{%- assign category_label = nil -%}
+{%- endcase -%}
+{%- if category_label -%}
+<span class="category-label">{{ category_label }}</span>
+{%- endif -%}
