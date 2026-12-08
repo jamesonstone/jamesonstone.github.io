@@ -27,4 +27,4 @@ Abstraction does lose things. Sometimes the specific lamp matters, like the one 
 [2] Endel Tulving, "Episodic and Semantic Memory," in *Organization of Memory*, ed. E. Tulving and W. Donaldson (Academic Press, 1972)<br>
 [3] Eleanor Rosch, "Cognitive Representations of Semantic Categories," *Journal of Experimental Psychology: General* 104, no. 3 (1975)
 
-*[A philosophical exploration in memory systems](/blog/2026/11/08/memory-systems-introduction.html), part 32.* [Terms](/blog/2026/11/08/memory-systems-terms.html) · [Previous: Hooks Do Not Share a Lifecycle](/blog/2026/12/06/memory-systems-hooks-do-not-share-a-lifecycle.html)
+*[A philosophical exploration in memory systems](/blog/2026/11/08/memory-systems-introduction.html), part 32.* [Terms](/blog/2026/11/08/memory-systems-terms.html) · [Previous: Hooks Do Not Share a Lifecycle](/blog/2026/12/06/memory-systems-hooks-do-not-share-a-lifecycle.html) · [Next: Polyglot Sidecars, One Dataplane](/blog/2026/12/07/memory-systems-polyglot-sidecars-one-dataplane.html)
