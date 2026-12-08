@@ -25,9 +25,11 @@ exclude:
   - .kit.yaml
   - AGENTS.md
   - CLAUDE.md
+  - DESIGN.md
   - docs/
   - Gemfile
   - Gemfile.lock
   - README.md
   - scripts/
+  - SECURITY.md
   - vendor/

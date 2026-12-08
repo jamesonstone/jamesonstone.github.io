@@ -43,5 +43,10 @@ The notes, in the order they were written:
 26. [The Mesh Metaphor](/blog/2026/12/03/memory-systems-the-mesh-metaphor.html)
 27. [Narrow Evals, Narrow Conclusions](/blog/2026/12/03/memory-systems-narrow-evals-narrow-conclusions.html)
 28. [Fail-Open Memory](/blog/2026/12/04/memory-systems-fail-open-memory.html)
+29. [Four Verbs as a Sidecar ABI](/blog/2026/12/05/memory-systems-four-verbs-as-a-sidecar-abi.html)
+30. [Hooks Without Capture](/blog/2026/12/06/memory-systems-hooks-without-capture.html)
+31. [Hooks Do Not Share a Lifecycle](/blog/2026/12/06/memory-systems-hooks-do-not-share-a-lifecycle.html)
+32. [Don't Undervalue the Classifier](/blog/2026/12/06/memory-systems-dont-undervalue-the-classifier.html)
+33. [Polyglot Sidecars, One Dataplane](/blog/2026/12/07/memory-systems-polyglot-sidecars-one-dataplane.html)
 
 *A philosophical exploration in memory systems.* [Next: Terms](/blog/2026/11/08/memory-systems-terms.html)

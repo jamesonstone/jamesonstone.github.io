@@ -2,14 +2,21 @@
 # frozen_string_literal: true
 
 require "fileutils"
+require "cgi"
 require "json"
 require "minitest/autorun"
 require "open3"
+require "time"
 require "tmpdir"
+require "yaml"
 require "zlib"
 
 REPO_ROOT = File.expand_path("..", __dir__)
 VALIDATOR = File.join(REPO_ROOT, "scripts", "validate_site.rb")
+FIXTURE_BUILD_TIME = Time.iso8601("2026-06-08T00:00:00-04:00")
+FIXTURE_FEATURE_POST = "/blog/2026/06/07/new-post.html"
+FIXTURE_FEATURE_IMAGE = "/assets/images/social/posts/2026-06-07-new-post.png"
+FIXTURE_NEWEST_POST = "/blog/2026/06/07/another-post.html"
 
 LEGACY_POSTS = {
   "2019-12-28-i-hop" => "/blog/2019/12/28/i-hop.html",
@@ -303,6 +310,7 @@ class ValidateSiteTest < Minitest::Test
           date: 2019-01-01 12:00:00 -0500
         YAML
       )
+      write_editorial_pages(root)
 
       stdout, stderr, status = run_validator(root)
 
@@ -337,6 +345,7 @@ class ValidateSiteTest < Minitest::Test
         title,
         chunk: :itxt
       )
+      write_editorial_pages(root)
 
       stdout, stderr, status = run_validator(root)
 
@@ -352,7 +361,7 @@ class ValidateSiteTest < Minitest::Test
       _stdout, stderr, status = run_validator(root)
 
       refute status.success?
-      assert_includes stderr, "/blog/2019/12/28/i-hop.html missing link preview data"
+      assert_includes stderr, "#{FIXTURE_NEWEST_POST} missing link preview data"
     end
   end
 
@@ -441,12 +450,9 @@ class ValidateSiteTest < Minitest::Test
     end
   end
 
-  def test_rotating_heroes_accept_valid_assets
+  def test_rotating_home_hero_accepts_valid_assets
     with_site_fixture do |root|
-      install_rotating_hero_assets(root)
-      enable_rotating_hero_sources(root)
-      append_site_file(root, "index.html", home_hero_markup)
-      append_site_file(root, "blog/index.html", blog_hero_markup)
+      install_home_hero(root)
 
       stdout, stderr, status = run_validator(root)
 
@@ -457,9 +463,7 @@ class ValidateSiteTest < Minitest::Test
 
   def test_rotating_home_hero_rejects_wrong_dimensions
     with_site_fixture do |root|
-      install_rotating_hero_assets(root, home_size: [1, 1])
-      File.write(File.join(root, "index.md"), "jamesonstone.homePainting\n")
-      append_site_file(root, "index.html", home_hero_markup)
+      install_home_hero(root, width: 1, height: 1)
 
       _stdout, stderr, status = run_validator(root)
 
@@ -468,102 +472,123 @@ class ValidateSiteTest < Minitest::Test
     end
   end
 
+  def test_home_requires_later_same_day_post_first
+    with_site_fixture do |root|
+      path = File.join(root, "_site", "index.html")
+      html = File.read(path).sub(FIXTURE_NEWEST_POST, FIXTURE_FEATURE_POST)
+      File.write(path, html)
+
+      _stdout, stderr, status = run_validator(root)
+
+      refute status.success?
+      assert_includes stderr, "home recent post 1 must link to #{FIXTURE_NEWEST_POST}"
+    end
+  end
+
+  def test_public_lists_exclude_unpublished_posts_and_posts_scheduled_after_the_build
+    with_site_fixture do |root|
+      {
+        "2026-06-09-scheduled" => "date: 2026-06-09 12:00:00 -0400\n",
+        "2026-06-07-unpublished" => "date: 2026-06-07 23:00:00 -0400\npublished: false\n",
+        "2026-06-07-null-publication" => "date: 2026-06-07 23:30:00 -0400\npublished:\n"
+      }.each do |post_id, publication|
+        File.write(
+          File.join(root, "_posts", "#{post_id}.md"),
+          "---\nlayout: post\ntitle: #{post_id}\ncategory: engineering\n#{publication}---\n\nBody.\n"
+        )
+      end
+
+      stdout, stderr, status = run_validator(root)
+
+      assert status.success?, stderr
+      assert_includes stdout, "validate_site: ok"
+    end
+  end
+
+  def test_archive_uses_build_time_zone_for_calendar_year
+    previous_zone = ENV["TZ"]
+    ENV["TZ"] = "UTC"
+    with_site_fixture do |root|
+      write_post(root, "2025-12-31-midnight-boundary", <<~YAML)
+        layout: post
+        title: Midnight Boundary
+        category: engineering
+        date: 2025-12-31 23:30:00 -0500
+      YAML
+      write_editorial_pages(root)
+      route = "/blog/2026/01/01/midnight-boundary.html"
+      llms = File.read(File.join(root, "llms.txt"))
+      write_llms_text(root, "#{llms}\n- [Midnight Boundary](https://jamesonstone.github.io#{route})\n")
+
+      stdout, stderr, status = run_validator(root)
+
+      assert status.success?, stderr
+      assert_includes stdout, "validate_site: ok"
+    end
+  ensure
+    ENV["TZ"] = previous_zone
+  end
+
+  def test_blog_feature_requires_its_own_essay_link
+    with_site_fixture do |root|
+      path = File.join(root, "_site", "blog", "index.html")
+      html = File.read(path).sub(FIXTURE_FEATURE_POST, FIXTURE_NEWEST_POST)
+      File.write(path, html)
+
+      _stdout, stderr, status = run_validator(root)
+
+      refute status.success?
+      assert_includes stderr, "blog feature must link to #{FIXTURE_FEATURE_POST}"
+    end
+  end
+
+  def test_blog_archive_must_include_every_post
+    with_site_fixture do |root|
+      path = File.join(root, "_site", "blog", "index.html")
+      html = File.read(path).sub(%r{<li><a class="blog-post" href="#{Regexp.escape(FIXTURE_NEWEST_POST)}">.*?</li>}m, "")
+      File.write(path, html)
+
+      _stdout, stderr, status = run_validator(root)
+
+      refute status.success?
+      assert_includes stderr, "blog archive 2026 must list every post in publication order"
+    end
+  end
+
   private
 
-  HOME_HERO_IMAGES = {
-    "/assets/images/paintings/continuity-home.jpg" => "Blue, white, and charcoal brushstrokes in Continuity of Complexity",
-    "/assets/images/paintings/amoteofdust-home.jpg" => "A Mote of Dust Suspended in a Sunbeam",
-    "/assets/images/paintings/thelightthatbeckons-home.jpg" => "The Light That Beckons"
-  }.freeze
-
-  BLOG_HERO_FILES = %w[
-    paper-boat.webp
-    writing-is-thinking.webp
-    memory-lake.webp
-    bitter-lesson-one-level-down.webp
-    progressive-overload.webp
-    golden-retriever-energy.webp
-    kit-beside-freehand.webp
-    superposition.webp
-    adjacent-problems.webp
-    score-is-part-of-the-result.webp
-    stop-saying-thank-you.webp
-  ].freeze
-
-  def write_dimension_jpeg(path, width, height)
+  def install_home_hero(root, width: 1100, height: 825)
+    images = {
+      "continuity-home.jpg" => "Blue, white, and charcoal brushstrokes in Continuity of Complexity",
+      "amoteofdust-home.jpg" => "A Mote of Dust Suspended in a Sunbeam",
+      "thelightthatbeckons-home.jpg" => "The Light That Beckons"
+    }
+    image_dir = File.join(root, "assets/images/paintings")
+    FileUtils.mkdir_p(image_dir)
     payload = [8].pack("C") + [height, width].pack("n2") + [1, 1, 0x11, 0].pack("C*")
     segment = [payload.bytesize + 2].pack("n") + payload
-    FileUtils.mkdir_p(File.dirname(path))
-    File.binwrite(path, "\xFF\xD8".b + "\xFF\xC0".b + segment + "\xFF\xD9".b)
-  end
-
-  def write_dimension_webp(path, width, height)
-    payload = [0x9D, 0x01, 0x2A].pack("C*") + [width, height].pack("v2") + ("\x00".b * 3)
-    chunk = "VP8 ".b + [payload.bytesize].pack("V") + payload
-    body = "WEBP".b + chunk
-    FileUtils.mkdir_p(File.dirname(path))
-    File.binwrite(path, "RIFF".b + [body.bytesize].pack("V") + body)
-  end
-
-  def install_rotating_hero_assets(root, home_size: [1100, 825], blog_size: [1050, 700])
-    HOME_HERO_IMAGES.each_key do |url|
-      write_dimension_jpeg(File.join(root, url.delete_prefix("/")), *home_size)
+    images.each_key do |name|
+      File.binwrite(File.join(image_dir, name), "\xFF\xD8\xFF\xC0".b + segment + "\xFF\xD9".b)
     end
-    BLOG_HERO_FILES.each do |name|
-      write_dimension_webp(File.join(root, "assets/images/blog", name), *blog_size)
-    end
-  end
 
-  def enable_rotating_hero_sources(root)
     File.write(File.join(root, "index.md"), "jamesonstone.homePainting\n")
-    FileUtils.mkdir_p(File.join(root, "blog"))
-    File.write(File.join(root, "blog/index.md"), "jamesonstone.blogHero\n")
-  end
-
-  def append_site_file(root, route, extra)
-    path = File.join(root, "_site", route)
-    File.write(path, "#{File.read(path)}\n#{extra}")
-  end
-
-  def home_hero_markup
-    entries = HOME_HERO_IMAGES.map { |url, alt| "#{url} #{alt}" }.join(" ")
-    <<~HTML
-      <figure class="home-art">
-      <script>
-      (function () {
-      var storageKey = "jamesonstone.homePainting";
-      #{entries}
-      document.write("");
-      window.addEventListener("pageshow", function (event) { if (event.persisted) {} });
-      })();
-      </script>
-      <noscript>
-      <a href="/paintings/" aria-label="Explore paintings: Continuity of Complexity">
-      <img src="/assets/images/paintings/continuity-home.jpg" alt="Blue, white, and charcoal brushstrokes in Continuity of Complexity">
-      </a>
-      <figcaption><span>Continuity of Complexity</span></figcaption>
-      </noscript>
-      </figure>
-    HTML
-  end
-
-  def blog_hero_markup
-    entries = BLOG_HERO_FILES.map { |name| "/assets/images/blog/#{name}" }.join(" ")
-    <<~HTML
-      <header class="blog-hero">
-      <script>
-      (function () {
-      var storageKey = "jamesonstone.blogHero";
-      #{entries}
-      document.write("");
-      window.addEventListener("pageshow", function (event) { if (event.persisted) {} });
-      })();
-      </script>
-      <noscript>
-      <img src="/assets/images/blog/paper-boat.webp" alt="">
-      </noscript>
-      </header>
-    HTML
+    index = File.join(root, "_site/index.html")
+    File.open(index, "a") do |file|
+      file.puts <<~HTML
+        <figure class="home-art">
+          <script>
+            var storageKey = "jamesonstone.homePainting";
+            var paintings = #{images.transform_keys { |name| "/assets/images/paintings/#{name}" }.to_json};
+            document.write("");
+            window.addEventListener("pageshow", function (event) { if (event.persisted) {} });
+          </script>
+          <noscript>
+            <img src="/assets/images/paintings/continuity-home.jpg" alt="#{images.fetch("continuity-home.jpg")}">
+            <figcaption><a href="/paintings/" aria-label="Explore paintings: Continuity of Complexity">Continuity of Complexity</a></figcaption>
+          </noscript>
+        </figure>
+      HTML
+    end
   end
 
   def with_site_fixture
@@ -602,13 +627,14 @@ class ValidateSiteTest < Minitest::Test
     end
     write_card_png(File.join(root, "assets", "images", "social", "default.png"), "Jameson Stone")
 
-    %w[
-      llms-full.txt
-      full-llms.txt
-      feed.xml
-    ].each do |route|
+    %w[llms-full.txt full-llms.txt].each do |route|
       write_site_file(root, route)
     end
+    write_site_file(
+      root,
+      "feed.xml",
+      "<rss><channel><lastBuildDate>#{FIXTURE_BUILD_TIME.rfc2822}</lastBuildDate></channel></rss>\n"
+    )
 
     LEGACY_POSTS.each do |post_id, _route|
       write_post(
@@ -635,6 +661,17 @@ class ValidateSiteTest < Minitest::Test
         date: 2026-06-07 12:00:00 -0400
       YAML
     )
+    write_post(
+      root,
+      "2026-06-07-another-post",
+      <<~YAML
+        layout: post
+        title: Another Post
+        category: ai
+        date: 2026-06-07 21:00:00 +0000
+      YAML
+    )
+    write_editorial_pages(root)
     write_llms_file(root)
   end
 
@@ -647,13 +684,77 @@ class ValidateSiteTest < Minitest::Test
     return unless post_id.match?(/\A\d{4}-\d{2}-\d{2}-.+\z/)
 
     slug = post_id.sub(/\A\d{4}-\d{2}-\d{2}-/, "")
-    date = post_id[0, 10]
+    timestamp = Time.parse(metadata[/^date:\s*(.+)$/, 1]).getlocal
+    date = timestamp.strftime("%Y-%m-%d")
     route = "/blog/#{date.tr("-", "/")}/#{slug}.html"
+    category = metadata[/^category:\s*(.+)$/, 1].to_s.strip
     write_card_png(File.join(root, "assets", "images", "social", "posts", "#{post_id}.png"), title)
-    write_site_file(root, route.delete_prefix("/"), article_html(title, route, date, post_id))
+    write_site_file(
+      root,
+      route.delete_prefix("/"),
+      article_html(title, route, date, post_id, published_at: timestamp.iso8601, category: category)
+    )
   end
 
-  def website_html(title)
+  def write_editorial_pages(root)
+    posts = Dir.glob(File.join(root, "_posts", "*.md")).map do |path|
+      data = YAML.safe_load(File.read(path).split("---", 3)[1], permitted_classes: [Date, Time])
+      slug = File.basename(path, ".md").sub(/\A\d{4}-\d{2}-\d{2}-/, "")
+      date = data.fetch("date").getlocal
+      [
+        date,
+        "/blog/#{date.strftime("%Y/%m/%d")}/#{slug}.html",
+        CGI.escapeHTML(data.fetch("title")),
+        data.fetch("category"),
+        data["archive"]
+      ]
+    end.sort_by { |date, route, *| [date, route] }.reverse
+
+    home_rows = posts.first(5).each_with_index.map do |(date, route, title, category, _archive), index|
+      featured = index.zero? ? ' class="home-featured"' : ""
+      %(<li#{featured}><h2><a href="#{route}">#{title}</a></h2>#{post_summary(date.iso8601, category)}</li>)
+    end.join
+    write_site_file(root, "index.html", website_html("Jameson Stone", body: %(<ol class="post-list--home">#{home_rows}</ol>)))
+
+    archive = posts.group_by { |date, *| date.year }.map do |year, entries|
+      rows = entries.map do |date, route, title, category, legacy|
+        summary = post_summary(date.iso8601, category)
+        provenance = legacy ? " Archive" : ""
+        <<~HTML
+          <li><a class="blog-post" href="#{route}">#{title}
+          <div class="blog-post__details">#{summary}#{provenance}</div></a></li>
+        HTML
+      end.join
+      <<~HTML
+        <section class="blog-year" aria-labelledby="blog-year-#{year}">
+        <h2 id="blog-year-#{year}">#{year}</h2><ul>#{rows}</ul></section>
+      HTML
+    end.join
+
+    blog_source = File.join(root, "blog", "index.md")
+    FileUtils.mkdir_p(File.dirname(blog_source))
+    File.write(blog_source, <<~MARKDOWN)
+      ---
+      featured_post: #{FIXTURE_FEATURE_POST}
+      featured_image: #{FIXTURE_FEATURE_IMAGE}
+      ---
+      Blog.
+    MARKDOWN
+    image_path = FIXTURE_FEATURE_IMAGE.delete_prefix("/")
+    write_site_file(root, image_path, File.binread(File.join(root, image_path)))
+    feature = <<~HTML
+      <section class="blog-feature"><a href="#{FIXTURE_FEATURE_POST}">New Post
+      <img src="#{FIXTURE_FEATURE_IMAGE}" alt="" width="1200" height="630"></a></section>
+    HTML
+    write_site_file(root, "blog/index.html", website_html("Blog", body: "#{feature}#{archive}"))
+  end
+
+  def post_summary(timestamp, category)
+    label = category == "ai" ? "AI" : category.split("-").map(&:capitalize).join(" ")
+    %(<time datetime="#{timestamp}">#{timestamp[0, 10]}</time><span class="category-label">#{label}</span>)
+  end
+
+  def website_html(title, body: "")
     url = "https://jamesonstone.github.io/"
     image = "https://jamesonstone.github.io/assets/images/social/default.png"
     <<~HTML
@@ -669,11 +770,11 @@ class ValidateSiteTest < Minitest::Test
       <meta property="og:image:height" content="630">
       <meta name="twitter:card" content="summary_large_image">
       <meta name="twitter:image" content="#{image}">
-      </head></html>
+      </head><body>#{body}</body></html>
     HTML
   end
 
-  def article_html(title, route, date, post_id)
+  def article_html(title, route, date, post_id, published_at: "#{date}T12:00:00-05:00", category: "engineering")
     url = "https://jamesonstone.github.io#{route}"
     image = "https://jamesonstone.github.io/assets/images/social/posts/#{post_id}.png"
     <<~HTML
@@ -687,10 +788,10 @@ class ValidateSiteTest < Minitest::Test
       <meta property="og:image" content="#{image}">
       <meta property="og:image:width" content="1200">
       <meta property="og:image:height" content="630">
-      <meta property="article:published_time" content="#{date}T12:00:00-05:00">
+      <meta property="article:published_time" content="#{published_at}">
       <meta name="twitter:card" content="summary_large_image">
       <meta name="twitter:image" content="#{image}">
-      </head></html>
+      </head><body><header class="post-header">#{post_summary(published_at, category)}</header></body></html>
     HTML
   end
 
@@ -740,6 +841,7 @@ class ValidateSiteTest < Minitest::Test
 
         ## Latest Posts
 
+        - [Another Post](https://jamesonstone.github.io#{FIXTURE_NEWEST_POST}): Fixture post.
         - [New Post](https://jamesonstone.github.io/blog/2026/06/07/new-post.html): Fixture post.
         - [Avro Schema](https://jamesonstone.github.io/blog/2020/03/04/avro-schema.html): Fixture post.
         - [Kotlin Consumer](https://jamesonstone.github.io/blog/2020/03/01/kotlinconsumer.html): Fixture post.
@@ -766,7 +868,7 @@ class ValidateSiteTest < Minitest::Test
   end
 
   def fixture_post_routes
-    LEGACY_POSTS.values + ["/blog/2026/06/07/new-post.html"]
+    LEGACY_POSTS.values + [FIXTURE_FEATURE_POST, FIXTURE_NEWEST_POST]
   end
 
   def preview_index(x_posts:)
