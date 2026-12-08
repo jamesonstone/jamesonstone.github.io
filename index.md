@@ -76,9 +76,23 @@ home: true
               }
             }
 
-            function pickPainting(lastSrc) {
+            function pathOf(value) {
+              if (!value) {
+                return "";
+              }
+              try {
+                return new URL(value, window.location.href).pathname;
+              } catch (_error) {
+                return value;
+              }
+            }
+
+            function pickPainting(lastSrc, shownSrc) {
+              var lastPath = pathOf(lastSrc);
+              var shownPath = pathOf(shownSrc);
               var choices = paintings.filter(function (painting) {
-                return painting.src !== lastSrc;
+                var path = pathOf(painting.src);
+                return path !== lastPath && path !== shownPath;
               });
               var pool = choices.length > 0 ? choices : paintings;
               return pool[Math.floor(Math.random() * pool.length)];
@@ -121,7 +135,8 @@ home: true
             applyPainting(pickPainting(readLast()), true);
             window.addEventListener("pageshow", function (event) {
               if (event.persisted) {
-                applyPainting(pickPainting(readLast()), false);
+                var image = document.querySelector(".home-art img");
+                applyPainting(pickPainting(readLast(), image && image.getAttribute("src")), false);
               }
             });
           }());

@@ -450,6 +450,28 @@ class ValidateSiteTest < Minitest::Test
     end
   end
 
+  def test_rotating_home_hero_accepts_valid_assets
+    with_site_fixture do |root|
+      install_home_hero(root)
+
+      stdout, stderr, status = run_validator(root)
+
+      assert status.success?, stderr
+      assert_includes stdout, "validate_site: ok"
+    end
+  end
+
+  def test_rotating_home_hero_rejects_wrong_dimensions
+    with_site_fixture do |root|
+      install_home_hero(root, width: 1, height: 1)
+
+      _stdout, stderr, status = run_validator(root)
+
+      refute status.success?
+      assert_includes stderr, "/assets/images/paintings/continuity-home.jpg is [1, 1], expected 1100x825"
+    end
+  end
+
   def test_home_requires_later_same_day_post_first
     with_site_fixture do |root|
       path = File.join(root, "_site", "index.html")
@@ -534,6 +556,40 @@ class ValidateSiteTest < Minitest::Test
   end
 
   private
+
+  def install_home_hero(root, width: 1100, height: 825)
+    images = {
+      "continuity-home.jpg" => "Blue, white, and charcoal brushstrokes in Continuity of Complexity",
+      "amoteofdust-home.jpg" => "A Mote of Dust Suspended in a Sunbeam",
+      "thelightthatbeckons-home.jpg" => "The Light That Beckons"
+    }
+    image_dir = File.join(root, "assets/images/paintings")
+    FileUtils.mkdir_p(image_dir)
+    payload = [8].pack("C") + [height, width].pack("n2") + [1, 1, 0x11, 0].pack("C*")
+    segment = [payload.bytesize + 2].pack("n") + payload
+    images.each_key do |name|
+      File.binwrite(File.join(image_dir, name), "\xFF\xD8\xFF\xC0".b + segment + "\xFF\xD9".b)
+    end
+
+    File.write(File.join(root, "index.md"), "jamesonstone.homePainting\n")
+    index = File.join(root, "_site/index.html")
+    File.open(index, "a") do |file|
+      file.puts <<~HTML
+        <figure class="home-art">
+          <script>
+            var storageKey = "jamesonstone.homePainting";
+            var paintings = #{images.transform_keys { |name| "/assets/images/paintings/#{name}" }.to_json};
+            document.write("");
+            window.addEventListener("pageshow", function (event) { if (event.persisted) {} });
+          </script>
+          <noscript>
+            <img src="/assets/images/paintings/continuity-home.jpg" alt="#{images.fetch("continuity-home.jpg")}">
+            <figcaption><a href="/paintings/" aria-label="Explore paintings: Continuity of Complexity">Continuity of Complexity</a></figcaption>
+          </noscript>
+        </figure>
+      HTML
+    end
+  end
 
   def with_site_fixture
     Dir.mktmpdir("validate-site-test") do |root|
