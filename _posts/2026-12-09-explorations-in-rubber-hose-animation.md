@@ -15,3 +15,5 @@ art_images:
 ---
 
 He’s not frightening. He’s not depressed. He&#39;s contemplative. He thinks too much. He feels everything. He is in a state of perpetual reconciliation of facts, and sense making of the world.
+
+<p><small><em>Inspired by Oceans Ate Alaska. <a href="https://www.oceansatealaska.co.uk/">Buy merch.</a></em></small></p>
