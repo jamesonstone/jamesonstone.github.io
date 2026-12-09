@@ -618,6 +618,7 @@ class ValidateSiteTest < Minitest::Test
     {
       "index.html" => "Jameson Stone",
       "blog/index.html" => "Blog",
+      "art/index.html" => "Art",
       "paintings/index.html" => "Paintings",
       "projects/index.html" => "Projects",
       "about/index.html" => "About",
@@ -831,6 +832,7 @@ class ValidateSiteTest < Minitest::Test
 
         - [Home](https://jamesonstone.github.io/): Site index.
         - [Blog](https://jamesonstone.github.io/blog/): Writing archive.
+        - [Art](https://jamesonstone.github.io/art/): Art index.
         - [Paintings](https://jamesonstone.github.io/paintings/): Painting archive.
         - [Projects](https://jamesonstone.github.io/projects/): Project notes.
         - [About](https://jamesonstone.github.io/about/): Profile and contact.

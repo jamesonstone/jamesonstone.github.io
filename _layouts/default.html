@@ -23,7 +23,7 @@
         </a>
         <nav class="site-nav" aria-label="Primary navigation">
           <a href="{{ '/blog/' | relative_url }}"{% if page.blog_index %} aria-current="page"{% elsif page.collection == 'posts' %} aria-current="location"{% endif %}>Blog</a>
-          <a href="{{ '/paintings/' | relative_url }}"{% if page.url == '/paintings/' %} aria-current="page"{% endif %}>Paintings</a>
+          <a href="{{ '/art/' | relative_url }}"{% if page.url == '/art/' %} aria-current="page"{% elsif page.url == '/paintings/' %} aria-current="location"{% endif %}>Art</a>
           <a href="{{ '/projects/' | relative_url }}"{% if page.url == '/projects/' %} aria-current="page"{% endif %}>Projects</a>
           <a href="{{ '/reasoning-machines/' | relative_url }}"{% if page.url == '/reasoning-machines/' %} aria-current="page"{% endif %}>[reasoning machines]</a>
           <a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About</a>

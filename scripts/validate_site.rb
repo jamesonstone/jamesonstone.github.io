@@ -31,6 +31,7 @@ REQUIRED_ROUTES = [
   "/index.html",
   "/llms.txt",
   "/blog/index.html",
+  "/art/index.html",
   "/paintings/index.html",
   "/projects/index.html",
   "/about/index.html",
@@ -43,6 +44,7 @@ REQUIRED_ROUTES = [
 LLMS_REQUIRED_SITE_ROUTES = [
   "/",
   "/blog/",
+  "/art/",
   "/paintings/",
   "/projects/",
   "/about/",
@@ -500,6 +502,7 @@ fail_with("home must not use article:published_time") if home_html.include?("art
 
 %w[
   /blog/index.html
+  /art/index.html
   /paintings/index.html
   /projects/index.html
   /about/index.html

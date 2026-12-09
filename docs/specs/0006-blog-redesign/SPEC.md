@@ -39,6 +39,8 @@ Tracking issue [GH-188](https://github.com/jamesonstone/jamesonstone.github.io/i
 - Topics and archive provenance stay visible as text. The redesign initially used a plain site name in the shared header.
 - [GH-195](https://github.com/jamesonstone/jamesonstone.github.io/issues/195) restores the decorative emoji that appeared before the site name. It changes on page entry and browser-history restoration, as it did before the redesign.
 
+- [Art posts](../0007-art-posts/SPEC.md) extends the homepage rotation and replaces the Paintings navigation link with a shared Art entry point.
+
 ## DISCOVERIES
 
 Recent posts already carry publication times with time-zone offsets. Jekyll exposes those times in its sorted post collection. The validator uses the RSS build time to check the eligible posts, so crossing a scheduled publication time after the build cannot invalidate an otherwise correct snapshot.
