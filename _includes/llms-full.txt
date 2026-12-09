@@ -1,6 +1,6 @@
 # Jameson Stone
 
-> Public writing, paintings, projects, and studio directory by Jameson Stone.
+> Public writing, art, projects, and studio directory by Jameson Stone.
 
 Canonical site: {{ '/' | absolute_url }}
 Curated index: {{ '/llms.txt' | absolute_url }}
@@ -14,6 +14,10 @@ Just put the AGI in the bag, bro.
 ## Blog
 
 [Writing archive]({{ '/blog/' | absolute_url }})
+
+## Art
+
+[Art index]({{ '/art/' | absolute_url }})
 {% assign public_paths = 'about.md|reasoning-machines.md|projects.md|paintings/index.md' | split: '|' %}
 {% for public_path in public_paths %}
 {% assign document = site.pages | where: 'path', public_path | first %}
@@ -33,6 +37,9 @@ Source: {{ document.url | absolute_url }}
 
 Source: {{ post.url | absolute_url }}
 Date: {{ post.date | date_to_xmlschema }}
+{% for image in post.art_images %}
+![{{ image.alt }}]({{ image.src | absolute_url }})
+{% endfor %}
 {% include machine-page.txt body=post.content %}
 {% endif %}
 {% endfor %}

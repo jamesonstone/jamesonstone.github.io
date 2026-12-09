@@ -33,16 +33,17 @@ home: true
     </ol>
   </section>
 
-  <aside class="home-other" aria-label="Paintings and projects">
+  <aside class="home-other" aria-label="Art and projects">
     <p class="home-tagline" data-random-tagline>Just put the AGI in the bag, bro.</p>
-    <section aria-labelledby="home-paintings">
-      <h2 id="home-paintings">Paintings</h2>
+    <section aria-labelledby="home-art">
+      <h2 id="home-art"><a href="{{ '/art/' | relative_url }}">Art</a></h2>
+      {% assign art_posts = site.posts | where_exp: 'post', 'post.art_images.size > 0' %}
       <figure class="home-art">
         <script>
           (function () {
             var storageKey = "jamesonstone.homePainting";
             var gallery = "{{ '/paintings/' | relative_url }}";
-            var paintings = [
+            var artworks = [
               {
                 src: "{{ '/assets/images/paintings/continuity-home.jpg' | relative_url }}",
                 title: "Continuity of Complexity",
@@ -57,7 +58,19 @@ home: true
                 src: "{{ '/assets/images/paintings/thelightthatbeckons-home.jpg' | relative_url }}",
                 title: "The Light That Beckons",
                 alt: "The Light That Beckons"
-              }
+              },
+              {%- for post in art_posts %}
+                {%- for image in post.art_images %}
+              {
+                src: {{ image.src | relative_url | jsonify | replace: '<', '\u003c' }},
+                title: {{ post.title | jsonify | replace: '<', '\u003c' }},
+                alt: {{ image.alt | jsonify | replace: '<', '\u003c' }},
+                width: {{ image.width | jsonify }},
+                height: {{ image.height | jsonify }},
+                url: {{ post.url | relative_url | jsonify | replace: '<', '\u003c' }}
+              },
+                {%- endfor %}
+              {%- endfor %}
             ];
 
             function readLast() {
@@ -87,14 +100,14 @@ home: true
               }
             }
 
-            function pickPainting(lastSrc, shownSrc) {
+            function pickArtwork(lastSrc, shownSrc) {
               var lastPath = pathOf(lastSrc);
               var shownPath = pathOf(shownSrc);
-              var choices = paintings.filter(function (painting) {
-                var path = pathOf(painting.src);
+              var choices = artworks.filter(function (artwork) {
+                var path = pathOf(artwork.src);
                 return path !== lastPath && path !== shownPath;
               });
-              var pool = choices.length > 0 ? choices : paintings;
+              var pool = choices.length > 0 ? choices : artworks;
               return pool[Math.floor(Math.random() * pool.length)];
             }
 
@@ -106,37 +119,37 @@ home: true
               return String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;");
             }
 
-            function applyPainting(painting, insert) {
+            function applyArtwork(artwork, insert) {
+              var width = artwork.width || 1100;
+              var height = artwork.height || 825;
+              var url = artwork.url || gallery;
+              var label = (artwork.url ? "Read art post: " : "Explore paintings: ") + artwork.title;
               if (insert) {
                 document.write(
-                  '<img src="' + escapeAttr(painting.src) + '" alt="' + escapeAttr(painting.alt) + '" width="1100" height="825">' +
-                  '<figcaption><a href="' + escapeAttr(gallery) + '" aria-label="Explore paintings: ' + escapeAttr(painting.title) + '">' +
-                    escapeText(painting.title) + '</a></figcaption>'
+                  '<img src="' + escapeAttr(artwork.src) + '" alt="' + escapeAttr(artwork.alt) + '" width="' + width + '" height="' + height + '">' +
+                  '<figcaption><a href="' + escapeAttr(url) + '" aria-label="' + escapeAttr(label) + '">' +
+                    escapeText(artwork.title) + '</a></figcaption>'
                 );
               } else {
                 var figure = document.querySelector(".home-art");
-                if (!figure) {
-                  return;
-                }
                 var image = figure.querySelector("img");
                 var link = figure.querySelector("figcaption a");
-                if (image) {
-                  image.setAttribute("src", painting.src);
-                  image.setAttribute("alt", painting.alt);
-                }
-                if (link) {
-                  link.textContent = painting.title;
-                  link.setAttribute("aria-label", "Explore paintings: " + painting.title);
-                }
+                image.setAttribute("width", width);
+                image.setAttribute("height", height);
+                image.setAttribute("alt", artwork.alt);
+                image.setAttribute("src", artwork.src);
+                link.setAttribute("href", url);
+                link.setAttribute("aria-label", label);
+                link.textContent = artwork.title;
               }
-              writeLast(painting.src);
+              writeLast(artwork.src);
             }
 
-            applyPainting(pickPainting(readLast()), true);
+            applyArtwork(pickArtwork(readLast()), true);
             window.addEventListener("pageshow", function (event) {
               if (event.persisted) {
                 var image = document.querySelector(".home-art img");
-                applyPainting(pickPainting(readLast(), image && image.getAttribute("src")), false);
+                applyArtwork(pickArtwork(readLast(), image && image.getAttribute("src")), false);
               }
             });
           }());

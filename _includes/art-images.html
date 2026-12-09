@@ -1,0 +1,5 @@
+<div class="art-images">
+  {% for image in include.images %}
+    <img src="{{ image.src | relative_url | escape }}" alt="{{ image.alt | escape }}" width="{{ image.width }}" height="{{ image.height }}"{% if include.lazy %} loading="lazy"{% endif %}>
+  {% endfor %}
+</div>

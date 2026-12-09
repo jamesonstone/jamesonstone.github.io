@@ -13,7 +13,7 @@ class MachineContentTest < Minitest::Test
     Dir.mktmpdir("machine-content") do |temporary_root|
       root = File.realpath(temporary_root)
       %w[_config.yml _layouts _includes _posts assets index.md about.md projects.md
-         reasoning-machines.md paintings blog feed.xml llms.txt llms-full.txt full-llms.txt].each do |path|
+         reasoning-machines.md paintings art blog feed.xml llms.txt llms-full.txt full-llms.txt].each do |path|
         FileUtils.cp_r(File.join(ROOT, path), root)
       end
       FileUtils.mkdir_p(File.join(root, "docs"))
@@ -53,6 +53,10 @@ class MachineContentTest < Minitest::Test
         assert_includes full, "https://jamesonstone.io/assets/images/paintings/#{painting}.jpg"
       end
       assert_includes full, "![A Mote of Dust Suspended in a Sunbeam]"
+      assert_includes full, "[Art index](https://jamesonstone.io/art/)"
+      %w[ghost cat].each do |subject|
+        assert_includes full, "https://jamesonstone.io/assets/images/art/rubber-hose-#{subject}.webp"
+      end
       %w[reasoningmachines.co github.com/appliedsymbolics ambientos.dev opencarrier.dev
          openvital.co limina-dev.github.io github.com/spectral7-ltd
          scout.jamesonstone.io narrowband.jamesonstone.io].each do |host|

@@ -15,6 +15,9 @@ layout: default
   </header>
 
   <div class="post-content">
+    {% if page.art_images %}
+      {% include art-images.html images=page.art_images %}
+    {% endif %}
     {{ content }}
   </div>
 

@@ -298,6 +298,22 @@ blockquote {
   margin-bottom: 0.8rem;
 }
 
+.art-images {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(0.4rem, 2vw, 1rem);
+  margin-bottom: 1.35rem;
+}
+
+.art-images img {
+  width: 100%;
+}
+
+.art-images img:only-child {
+  grid-column: 1 / -1;
+}
+
 @media (max-width: 720px) {
   body {
     font-size: 17px;
