@@ -45,6 +45,10 @@ ruby scripts/validate_site.rb
 
 Generated output is written to `_site/` and should stay untracked.
 
+## Art Posts
+
+Follow the [Art post workflow](docs/references/rules/art-post-workflow.md) to develop an image brief, select artwork, and publish it with a short reflection.
+
 ## New Post Workflow
 
 To start a post from a Codex thread, send `new_post` as its own line with one triple-quoted draft block:

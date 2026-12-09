@@ -53,4 +53,4 @@ Visitors reach Paintings and generated-art posts through Art. The first post sho
 
 ## REPOSITORY MEMORY
 
-This spec records how to author an Art post and how its images reach all three views. The blog redesign spec links here for the follow-on navigation and rotation decisions.
+This spec records the publishing contract for Art posts and how their images reach all three views. The [Art post workflow](../../references/rules/art-post-workflow.md) covers generation, selection, and source credits for future studies. The blog redesign spec links here for the follow-on navigation and rotation decisions.
