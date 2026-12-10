@@ -12,7 +12,7 @@ class MachineContentTest < Minitest::Test
   def test_normal_pages_build_generates_only_public_content_and_matching_alias
     Dir.mktmpdir("machine-content") do |temporary_root|
       root = File.realpath(temporary_root)
-      %w[_config.yml _layouts _includes _posts assets index.md about.md projects.md
+      %w[_config.yml _data _layouts _includes _posts assets index.md about.md projects.md
          reasoning-machines.md paintings art blog feed.xml llms.txt llms-full.txt full-llms.txt].each do |path|
         FileUtils.cp_r(File.join(ROOT, path), root)
       end
@@ -50,13 +50,14 @@ class MachineContentTest < Minitest::Test
       generated = full.gsub(/^(`{3})[^\n]*\n.*?^\1[ \t]*$/m, "")
       refute_match(/<\/?(?:html|body|nav|footer|header|ul|li)\b|^layout:|^permalink:|\{%/, generated)
       %w[amoteofdust continuity thelightthatbeckons].each do |painting|
-        assert_includes full, "https://jamesonstone.io/assets/images/paintings/#{painting}.jpg"
+        assert_match(%r{^ {0,3}- !\[[^\]]+\]\(https://jamesonstone\.io/assets/images/paintings/#{painting}\.jpg\)$}, full)
       end
       assert_includes full, "![A Mote of Dust Suspended in a Sunbeam]"
       assert_includes full, "[Art index](https://jamesonstone.io/art/)"
       %w[ghost cat].each do |subject|
         assert_includes full, "https://jamesonstone.io/assets/images/art/rubber-hose-#{subject}.webp"
       end
+      assert_painting_previews(File.join(root, "_site"))
       %w[reasoningmachines.co github.com/appliedsymbolics ambientos.dev opencarrier.dev
          openvital.co limina-dev.github.io github.com/spectral7-ltd
          scout.jamesonstone.io narrowband.jamesonstone.io].each do |host|
@@ -123,6 +124,28 @@ class MachineContentTest < Minitest::Test
   end
 
   private
+
+  def assert_painting_previews(site)
+    art = File.read(File.join(site, "art", "index.html"))
+    gallery = File.read(File.join(site, "paintings", "index.html"))
+    section = art[%r{<section aria-labelledby="art-paintings">(.*?)</section>}m, 1]
+    assert section, "expected a Paintings section"
+    previews = section.scan(%r{<article>(.*?)</article>}m).flatten
+    entries = gallery.scan(%r{<li>\s*<img id="([^"]+)" src="([^"]+)"[^>]*>\s*<h2>(.*?)</h2>}m)
+    assert_equal 3, entries.size
+    assert_equal entries.size, previews.size
+
+    entries.zip(previews).each do |(id, original, title), preview|
+      assert_includes preview, %(<h3><a href="/paintings/##{id}">#{title}</a></h3>)
+      images = preview.scan(%r{<img\b[^>]*>})
+      assert_equal 1, images.size
+      assert_includes preview, '<div class="art-images">'
+      source = original.sub(/\.jpg\z/, "-home.jpg")
+      assert_includes images.first, %(src="#{source}")
+      assert_includes images.first, 'loading="lazy"'
+      assert File.file?(File.join(site, source))
+    end
+  end
 
   def write_post(root, name, extra, body)
     File.write(File.join(root, "_posts", name),
