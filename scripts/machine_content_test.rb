@@ -128,7 +128,10 @@ class MachineContentTest < Minitest::Test
   def assert_painting_previews(site)
     art = File.read(File.join(site, "art", "index.html"))
     gallery = File.read(File.join(site, "paintings", "index.html"))
-    section = art[%r{<section aria-labelledby="art-paintings">(.*?)</section>}m, 1]
+    %w[art-paintings art-posts].each do |label|
+      assert_includes art, %(<div class="art-strip" role="group" aria-labelledby="#{label}" tabindex="0">)
+    end
+    section = art[%r{<section\b[^>]*\baria-labelledby="art-paintings">(.*?)</section>}m, 1]
     assert section, "expected a Paintings section"
     previews = section.scan(%r{<article>(.*?)</article>}m).flatten
     entries = gallery.scan(%r{<li>\s*<img id="([^"]+)" src="([^"]+)"[^>]*>\s*<h2>(.*?)</h2>}m)
