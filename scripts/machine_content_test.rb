@@ -50,7 +50,7 @@ class MachineContentTest < Minitest::Test
       generated = full.gsub(/^(`{3})[^\n]*\n.*?^\1[ \t]*$/m, "")
       refute_match(/<\/?(?:html|body|nav|footer|header|ul|li)\b|^layout:|^permalink:|\{%/, generated)
       %w[amoteofdust continuity thelightthatbeckons].each do |painting|
-        assert_includes full, "https://jamesonstone.io/assets/images/paintings/#{painting}.jpg"
+        assert_match(%r{^ {0,3}- !\[[^\]]+\]\(https://jamesonstone\.io/assets/images/paintings/#{painting}\.jpg\)$}, full)
       end
       assert_includes full, "![A Mote of Dust Suspended in a Sunbeam]"
       assert_includes full, "[Art index](https://jamesonstone.io/art/)"
@@ -131,7 +131,7 @@ class MachineContentTest < Minitest::Test
     section = art[%r{<section aria-labelledby="art-paintings">(.*?)</section>}m, 1]
     assert section, "expected a Paintings section"
     previews = section.scan(%r{<article>(.*?)</article>}m).flatten
-    entries = gallery.scan(%r{<li id="([^"]+)">\s*<img src="([^"]+)"[^>]*>\s*<h2>(.*?)</h2>}m)
+    entries = gallery.scan(%r{<li>\s*<img id="([^"]+)" src="([^"]+)"[^>]*>\s*<h2>(.*?)</h2>}m)
     assert_equal 3, entries.size
     assert_equal entries.size, previews.size
 
