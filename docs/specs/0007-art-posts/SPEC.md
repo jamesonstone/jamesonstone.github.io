@@ -22,6 +22,7 @@ Give paintings and prompt-generated artwork a shared entry point. Publish genera
 
 - Use Art in the header. Give visitors direct access to Paintings and to the Art posts. Keep the existing paintings gallery and its URL.
 - Show each painting on the Art index with the same linked-title and image layout as Art posts. Link each title to its entry in the paintings gallery.
+- Show Paintings and Art as separate horizontal strips. At their starting positions, show two full cards and half of the third so visitors can see that more content is available.
 - Publish one post titled “explorations in rubber-hose animation” with the author's text. Center the two images at equal size in a single row above the text, including on phones.
 - List the post in Art, Blog, the homepage's latest posts, and the feed. Give each image its own entry in the homepage rotation, where all three existing paintings remain eligible.
 - Keep the Jekyll publication workflow and keyboard and no-JavaScript browsing. Deliver through a pull request for review.
@@ -32,6 +33,7 @@ Give paintings and prompt-generated artwork a shared entry point. Publish genera
 2. Add an Art page and extend the existing homepage rotation. Both images link to the same post, and the existing paintings remain individually eligible.
 3. Update the public machine indexes and cover the routes, responsive layout, and rotation with the site validator and a browser preview.
 4. Add painting previews to the Art index using the shared image template and the existing smaller painting images. Render both painting views from the same entries.
+5. Arrange the previews in horizontal strips so the painting previews leave room for Art on the first screen. Use native overflow for touch, trackpad, and keyboard navigation. Turn a vertical mouse-wheel gesture into sideways movement only while the hovered strip can scroll in that direction.
 
 ## DECISIONS
 
@@ -53,11 +55,15 @@ A controlled browser run selected each of the five homepage rotation entries ind
 
 The [painting preview follow-up](https://github.com/jamesonstone/jamesonstone.github.io/issues/207) adds a build regression for preview assets and gallery links. Chromium at 390 and 1440 pixels showed three uncropped painting previews and retained the side-by-side Art images. Following painting titles opened the corresponding gallery entries with the original images.
 
+For the [scrolling follow-up](https://github.com/jamesonstone/jamesonstone.github.io/issues/209), Chromium showed two and a half cards in both sections at 390 × 844 and 1440 × 768, with the Art heading and the start of its image row visible. Wheel, arrow-key, and touch input moved the selected strip. Wheel input at both ends continued scrolling the page. The Jekyll build and Ruby and JavaScript regression tests passed.
+
 ## OUTCOME
 
 Visitors reach Paintings and generated-art posts through Art. The first post shows the ghost and cat illustrations as a pair. The homepage shows either illustration alone when it is selected and links to the post for its reflection.
 
 The Paintings section previews each of the three paintings and links its title to the matching gallery entry.
+
+Visitors browse Paintings and Art in independent side-scrolling strips. The partially visible third card cues scrolling in both sections.
 
 ## REPOSITORY MEMORY
 

@@ -46,6 +46,35 @@
     rotateText("[data-random-tagline]", homeTaglines, "jamesonstone.homeTagline");
   }
 
+  function scrollArtStrip(event) {
+    if (!event.cancelable || event.defaultPrevented || event.ctrlKey || event.shiftKey) {
+      return;
+    }
+
+    var mode = event.deltaMode;
+    if (event.deltaX || !event.deltaY) {
+      return;
+    }
+
+    var strip = event.currentTarget;
+    var distance = event.deltaY;
+    if (mode === 1) {
+      distance *= 16;
+    } else if (mode === 2) {
+      distance *= strip.clientWidth;
+    }
+
+    var before = strip.scrollLeft;
+    strip.scrollLeft += distance;
+    if (strip.scrollLeft !== before) {
+      event.preventDefault();
+    }
+  }
+
+  document.querySelectorAll(".art-strip").forEach(function (strip) {
+    strip.addEventListener("wheel", scrollArtStrip, { passive: false });
+  });
+
   rotatePageText(false);
   window.addEventListener("pageshow", function (event) {
     if (event.persisted) {
