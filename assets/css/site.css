@@ -314,19 +314,46 @@ blockquote {
   grid-column: 1 / -1;
 }
 
-.art-strip-section h2 {
-  margin-block: 1.5rem 0.75rem;
+.is-art-index {
+  --wide: 112rem;
+  --measure: var(--wide);
 }
 
-.art-strip-section > p {
-  margin-bottom: 0.75rem;
+.is-art-index .site-main {
+  padding-top: 1rem;
+}
+
+.is-art-index h1 {
+  margin-bottom: 0.7rem;
+  font-size: clamp(2.75rem, 5vw, 3.25rem);
+}
+
+.art-strip-section + .art-strip-section {
+  margin-top: 1rem;
+}
+
+.art-strip-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1rem;
+  margin-bottom: 0.65rem;
+}
+
+.art-strip-heading h2,
+.art-strip-heading p {
+  margin: 0;
 }
 
 .art-strip {
   --art-strip-gap: clamp(0.5rem, 2vw, 1rem);
   display: grid;
   grid-auto-flow: column;
-  grid-auto-columns: calc((100% - 2 * var(--art-strip-gap)) / 2.5);
+  grid-auto-columns: clamp(
+    calc((100% - 2 * var(--art-strip-gap)) / 2.5),
+    22rem,
+    calc((100% - var(--art-strip-gap)) / 1.25)
+  );
   gap: var(--art-strip-gap);
   overflow-x: auto;
   overscroll-behavior-x: contain;
@@ -339,13 +366,13 @@ blockquote {
 }
 
 .art-strip .art-images {
-  gap: 0.25rem;
+  gap: clamp(0.35rem, 0.75vw, 0.75rem);
   margin-bottom: 0;
 }
 
 .art-strip h3 {
   margin: 0.55rem 0 0;
-  font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+  font-size: clamp(1rem, 2.5vw, 1.25rem);
   overflow-wrap: anywhere;
 }
 
