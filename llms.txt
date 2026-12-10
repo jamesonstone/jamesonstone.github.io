@@ -17,11 +17,11 @@ Put the AGI in the bag, bro.
 
 ## Latest Posts
 
+- [keep it lit](https://jamesonstone.io/blog/2026/12/10/keep-it-lit.html): Two indigo ghost illustrations and a reflection on keeping a flame alive in the wind.
 - [explorations in rubber-hose animation](https://jamesonstone.io/blog/2026/12/09/explorations-in-rubber-hose-animation.html): Two AI-generated illustrations and a short reflection on contemplation.
 - [HexPad and the Work Before the Prompt](https://jamesonstone.io/blog/2026/12/08/hexpad-and-the-work-before-the-prompt.html): A local VS Code extension that puts the questions a coding-agent prompt needs to answer beside the code.
 - [Memory Systems XXXIII: Polyglot Sidecars, One Dataplane](https://jamesonstone.io/blog/2026/12/07/memory-systems-polyglot-sidecars-one-dataplane.html): The dataplane is Go. The Nightingale memory sidecar is Python. Each process got the language its job wants.
 - [Memory Systems XXXII: Don't Undervalue the Classifier](https://jamesonstone.io/blog/2026/12/06/memory-systems-dont-undervalue-the-classifier.html): When you see a lamp, you know it's a lamp. You don't need to recall the one in your grandmother's living room, or the one on your desk, to know what to do with this one. You know roughly what a lamp looks like and what it does, and that's enough to turn it on.
-- [Memory Systems XXXI: Hooks Do Not Share a Lifecycle](https://jamesonstone.io/blog/2026/12/06/memory-systems-hooks-do-not-share-a-lifecycle.html): A hook takes the decision to ask for memory away from the model. It only does that on a setup that has one, and the setups that do don't share a lifecycle.
 
 ## Public Projects
 
