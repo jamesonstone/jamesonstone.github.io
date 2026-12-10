@@ -10,6 +10,12 @@ permalink: /art/
 <section aria-labelledby="art-paintings">
   <h2 id="art-paintings">Paintings</h2>
   <p><a href="{{ '/paintings/' | relative_url }}">View the paintings gallery</a></p>
+  {% for painting in site.data.paintings %}
+    <article>
+      <h3><a href="{{ '/paintings/' | relative_url }}#{{ painting.id }}">{{ painting.title | escape }}</a></h3>
+      {% include art-images.html images=painting.previews lazy=true %}
+    </article>
+  {% endfor %}
 </section>
 
 <section aria-labelledby="art-posts">

@@ -1,0 +1,29 @@
+- id: a-mote-of-dust
+  title: A Mote of Dust Suspended in a Sunbeam
+  description: The vastness of space against a tiny blue dot, drawn from Carl Sagan's pale blue dot reflection.
+  original: /assets/images/paintings/amoteofdust.jpg
+  previews:
+    - src: /assets/images/paintings/amoteofdust-home.jpg
+      alt: A Mote of Dust Suspended in a Sunbeam
+      width: 1100
+      height: 825
+
+- id: continuity-of-complexity
+  title: Continuity of Complexity
+  description: A painting about how every subject grows more complex the closer you look at it.
+  original: /assets/images/paintings/continuity.jpg
+  previews:
+    - src: /assets/images/paintings/continuity-home.jpg
+      alt: Blue, white, and charcoal brushstrokes in Continuity of Complexity
+      width: 1100
+      height: 825
+
+- id: the-light-that-beckons
+  title: The Light That Beckons
+  description: A first painting about decisions, divergence, and finding humor in the course of life.
+  original: /assets/images/paintings/thelightthatbeckons.jpg
+  previews:
+    - src: /assets/images/paintings/thelightthatbeckons-home.jpg
+      alt: The Light That Beckons
+      width: 1100
+      height: 825

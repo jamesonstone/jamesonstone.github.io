@@ -21,6 +21,7 @@ Give paintings and prompt-generated artwork a shared entry point. Publish genera
 ## REQUIREMENTS
 
 - Use Art in the header. Give visitors direct access to Paintings and to the Art posts. Keep the existing paintings gallery and its URL.
+- Show each painting on the Art index with the same linked-title and image layout as Art posts. Link each title to its entry in the paintings gallery.
 - Publish one post titled “explorations in rubber-hose animation” with the author's text. Center the two images at equal size in a single row above the text, including on phones.
 - List the post in Art, Blog, the homepage's latest posts, and the feed. Give each image its own entry in the homepage rotation, where all three existing paintings remain eligible.
 - Keep the Jekyll publication workflow and keyboard and no-JavaScript browsing. Deliver through a pull request for review.
@@ -30,10 +31,13 @@ Give paintings and prompt-generated artwork a shared entry point. Publish genera
 1. Put the artwork list in post front matter and render it above the normal Markdown body. Discover Art posts by the presence of that list.
 2. Add an Art page and extend the existing homepage rotation. Both images link to the same post, and the existing paintings remain individually eligible.
 3. Update the public machine indexes and cover the routes, responsive layout, and rotation with the site validator and a browser preview.
+4. Add painting previews to the Art index using the shared image template and the existing smaller painting images. Render both painting views from the same entries.
 
 ## DECISIONS
 
 An Art post is a regular published Jekyll post with an `art_images` list. Store each image's path, alt text, and intrinsic dimensions in the list. The list determines the order within the post. The animation study uses the existing AI topic.
+
+The Art index uses the smaller painting images already prepared for the homepage, while the dedicated gallery serves the originals with their descriptions. A shared painting list keeps the title, gallery anchor, preview, and original together.
 
 ## DISCOVERIES
 
@@ -47,9 +51,13 @@ The GitHub Pages-compatible Jekyll build, site invariants, Ruby suites, JavaScri
 
 A controlled browser run selected each of the five homepage rotation entries individually. The run verified no immediate repeat on reload, correct image and destination updates on the history-restoration event, and the static fallback with JavaScript disabled.
 
+The [painting preview follow-up](https://github.com/jamesonstone/jamesonstone.github.io/issues/207) adds a build regression for preview assets and gallery links. Chromium at 390 and 1440 pixels showed three uncropped painting previews and retained the side-by-side Art images. Following painting titles opened the corresponding gallery entries with the original images.
+
 ## OUTCOME
 
 Visitors reach Paintings and generated-art posts through Art. The first post shows the ghost and cat illustrations as a pair. The homepage shows either illustration alone when it is selected and links to the post for its reflection.
+
+The Paintings section previews each of the three paintings and links its title to the matching gallery entry.
 
 ## REPOSITORY MEMORY
 
