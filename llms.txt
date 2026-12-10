@@ -18,10 +18,10 @@ Put the AGI in the bag, bro.
 ## Latest Posts
 
 - [recompose against the horizon](https://jamesonstone.io/blog/2026/12/10/recompose-against-the-horizon.html): Two sunset illustrations of a cowboy ghost pausing to look toward the horizon.
+- [A Small Toolbox, a Huge Workshop](https://jamesonstone.io/blog/2026/12/10/a-small-toolbox-a-huge-workshop.html): A looped 3B model stores a small toolbox and rents a huge workshop; the KV cache is where the cost shows up.
 - [keep it lit](https://jamesonstone.io/blog/2026/12/10/keep-it-lit.html): Two indigo ghost illustrations and a reflection on keeping a flame alive in the wind.
 - [explorations in rubber-hose animation](https://jamesonstone.io/blog/2026/12/09/explorations-in-rubber-hose-animation.html): Two AI-generated illustrations and a short reflection on contemplation.
 - [HexPad and the Work Before the Prompt](https://jamesonstone.io/blog/2026/12/08/hexpad-and-the-work-before-the-prompt.html): A local VS Code extension that puts the questions a coding-agent prompt needs to answer beside the code.
-- [Memory Systems XXXIII: Polyglot Sidecars, One Dataplane](https://jamesonstone.io/blog/2026/12/07/memory-systems-polyglot-sidecars-one-dataplane.html): The dataplane is Go. The Nightingale memory sidecar is Python. Each process got the language its job wants.
 
 ## Public Projects
 
