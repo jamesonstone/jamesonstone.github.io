@@ -376,6 +376,11 @@ blockquote {
   overflow-wrap: anywhere;
 }
 
+.art-strip[aria-labelledby="art-posts"] h3 {
+  text-align: center;
+  text-wrap: balance;
+}
+
 @media (max-width: 720px) {
   body {
     font-size: 17px;
