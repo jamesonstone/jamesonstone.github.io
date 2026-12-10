@@ -3,13 +3,16 @@ layout: default
 title: Art
 description: Paintings and prompt-generated art by Jameson Stone.
 permalink: /art/
+art_index: true
 ---
 
 <h1>Art</h1>
 
 <section class="art-strip-section" aria-labelledby="art-paintings">
-  <h2 id="art-paintings">Paintings</h2>
-  <p><a href="{{ '/paintings/' | relative_url }}">View the paintings gallery</a></p>
+  <header class="art-strip-heading">
+    <h2 id="art-paintings">Paintings</h2>
+    <p><a href="{{ '/paintings/' | relative_url }}">View the paintings gallery</a></p>
+  </header>
   <div class="art-strip" role="group" aria-labelledby="art-paintings" tabindex="0">
     {% for painting in site.data.paintings %}
       <article>
@@ -21,8 +24,10 @@ permalink: /art/
 </section>
 
 <section class="art-strip-section" aria-labelledby="art-posts">
-  <h2 id="art-posts">Art</h2>
-  <p>AI-generated images with short reflections.</p>
+  <header class="art-strip-heading">
+    <h2 id="art-posts">Art</h2>
+    <p>AI-generated images with short reflections.</p>
+  </header>
   {% assign art_posts = site.posts | where_exp: 'post', 'post.art_images.size > 0' %}
   <div class="art-strip" role="group" aria-labelledby="art-posts" tabindex="0">
     {% for post in art_posts %}

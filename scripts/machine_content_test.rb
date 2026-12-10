@@ -128,6 +128,8 @@ class MachineContentTest < Minitest::Test
   def assert_painting_previews(site)
     art = File.read(File.join(site, "art", "index.html"))
     gallery = File.read(File.join(site, "paintings", "index.html"))
+    assert_includes art, '<body class="is-art-index">'
+    refute_includes gallery, "is-art-index"
     %w[art-paintings art-posts].each do |label|
       assert_includes art, %(<div class="art-strip" role="group" aria-labelledby="#{label}" tabindex="0">)
     end
