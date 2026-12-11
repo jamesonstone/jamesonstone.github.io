@@ -56,6 +56,7 @@ Put the AGI in the bag, bro.
 - [alfred-mac-emoji-picker](https://github.com/jamesonstone/alfred-mac-emoji-picker): Type e or emoji in Alfred to open the built-in macOS emoji picker (Ctrl+Cmd+Space).
 - [pip](https://github.com/jamesonstone/pip): Pip: native macOS and iOS share extension that sends links, text, and images to pip&#39;s personal intake.
 - [hexpad](https://github.com/jamesonstone/hexpad): Inline Copilot Driven Prompt Refinement Loop as VScode Extension.
+- [reppad](https://github.com/jamesonstone/reppad): Digital Whiteboard for Weight Training and Crossfit.
 ## Machine Indexes
 
 - [llms.txt](https://jamesonstone.io/llms.txt): Curated LLM entrypoint for this site.
