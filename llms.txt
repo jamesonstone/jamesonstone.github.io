@@ -17,11 +17,11 @@ Put the AGI in the bag, bro.
 
 ## Latest Posts
 
+- [Memory Systems XXXIV: A Map That Included Everything](https://jamesonstone.io/blog/2026/12/12/memory-systems-a-map-that-included-everything.html): I keep everything, and I serve almost nothing. A map that included everything would become the territory, and it would be unusable as a map.
 - [No New Ideas](https://jamesonstone.io/blog/2026/12/11/no-new-ideas.html): An exploration of the idea that new AI vocabulary rests on questions that are already old.
 - [recompose against the horizon](https://jamesonstone.io/blog/2026/12/10/recompose-against-the-horizon.html): Two sunset illustrations of a cowboy ghost pausing to look toward the horizon.
 - [A Small Toolbox, a Huge Workshop](https://jamesonstone.io/blog/2026/12/10/a-small-toolbox-a-huge-workshop.html): A looped 3B model stores a small toolbox and rents a huge workshop; the KV cache is where the cost shows up.
 - [keep it lit](https://jamesonstone.io/blog/2026/12/10/keep-it-lit.html): Two indigo ghost illustrations and a reflection on keeping a flame alive in the wind.
-- [explorations in rubber-hose animation](https://jamesonstone.io/blog/2026/12/09/explorations-in-rubber-hose-animation.html): Two AI-generated illustrations and a short reflection on contemplation.
 
 ## Public Projects
 
