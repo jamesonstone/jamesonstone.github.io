@@ -25,4 +25,4 @@ What stays open is when a second sidecar appears for real, and what the first no
 
 [1] M. D. McIlroy, E. N. Pinson, and B. A. Tague, "UNIX Time-Sharing System: Foreword," *The Bell System Technical Journal* 57, no. 6 (July–August 1978)
 
-*[A philosophical exploration in memory systems](/blog/2026/11/08/memory-systems-introduction.html), part 33.* [Terms](/blog/2026/11/08/memory-systems-terms.html) · [Previous: Don't Undervalue the Classifier](/blog/2026/12/06/memory-systems-dont-undervalue-the-classifier.html)
+*[A philosophical exploration in memory systems](/blog/2026/11/08/memory-systems-introduction.html), part 33.* [Terms](/blog/2026/11/08/memory-systems-terms.html) · [Previous: Don't Undervalue the Classifier](/blog/2026/12/06/memory-systems-dont-undervalue-the-classifier.html) · [Next: A Map That Included Everything](/blog/2026/12/12/memory-systems-a-map-that-included-everything.html)
