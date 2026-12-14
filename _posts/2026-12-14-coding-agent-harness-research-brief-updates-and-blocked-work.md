@@ -9,7 +9,9 @@ A project can require a rigorous completion report and still waste the reader's 
 
 Kit's writing rule now gives short status replies and routine progress updates room to use concise plain prose. A significant finding, a change of direction, or a blocker warrants an update. When the user or host has set a cadence, that cadence applies. Plans, review findings, and completion reports still use the existing Simplified Technical English default. Evidence and required output formats still apply to a brief reply.
 
-The other change concerns completion. Suppose an agent can verify an internal acceptance run, but the authoritative source for the public status URL is offline. The run result belongs in the draft handoff, and the URL should be marked unverified with the cause. If the agent wants to substitute a different deliverable, it needs approval. This preserves the value of partial work while leaving the choice to change the outcome with the requester.
+The other change concerns completion. Suppose an audit portal is offline and the requester needs a signed report. The agent can still deliver the verified rollup from an independent log and explain why the signed report is unavailable.
+
+Asking for approval can leave a usable substitute waiting while the requester is away. A team that can accept an unsigned export can authorize that fallback when it assigns the task. If the signature is part of acceptance, the agent can deliver the verified results immediately and hold the unsigned export until the requester approves the substitution.
 
 The initial samples showed how much of this an agent may do already. In fresh sessions on synthetic cases without tools, both the original and revised instructions produced a one-line status, skipped an unchanged wait, and returned the partial handoff with its blocker. A separate pair presented a blocked signed PDF and an available unsigned alternative. Both agents delivered the verified results from the independent log. The agent with the revised wording also asked for approval to provide the unsigned file.
 
