@@ -26,4 +26,4 @@ What I don't know yet is how small a Serve can get before a good map turns into 
 [1] Stephen West, "Episode #254 ... The Philosophy of Alan Watts - What is reality?," *Philosophize This!*, December 2, 2026. Quotations are from my own transcript of the episode audio, which is unofficial; no official transcript had been posted.<br>
 [2] Alfred Korzybski, *Science and Sanity: An Introduction to Non-Aristotelian Systems and General Semantics* (1933)
 
-*[A philosophical exploration in memory systems](/blog/2026/11/08/memory-systems-introduction.html), part 34.* [Terms](/blog/2026/11/08/memory-systems-terms.html) · [Previous: Polyglot Sidecars, One Dataplane](/blog/2026/12/07/memory-systems-polyglot-sidecars-one-dataplane.html)
+*[A philosophical exploration in memory systems](/blog/2026/11/08/memory-systems-introduction.html), part 34.* [Terms](/blog/2026/11/08/memory-systems-terms.html) · [Previous: Polyglot Sidecars, One Dataplane](/blog/2026/12/07/memory-systems-polyglot-sidecars-one-dataplane.html) · [Next: The Usefulness of Emptiness](/blog/2026/12/13/memory-systems-the-usefulness-of-emptiness.html)
