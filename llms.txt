@@ -18,10 +18,10 @@ Put the AGI in the bag, bro.
 ## Latest Posts
 
 - [Coding-Agent Harness Research VI: Brief Updates and Blocked Work](https://jamesonstone.io/blog/2026/12/14/coding-agent-harness-research-brief-updates-and-blocked-work.html): Two instruction changes in Kit and what a small native-agent comparison showed.
+- [Theory of Mind Across Time and Place](https://jamesonstone.io/blog/2026/12/14/theory-of-mind-across-time-and-place.html): The skill of modeling what another time and place knew, before judging it by what we know now.
 - [Memory Systems XXXV: The Usefulness of Emptiness](https://jamesonstone.io/blog/2026/12/13/memory-systems-the-usefulness-of-emptiness.html): The space left empty is doing work. An empty Serve is not an error, and pruning keeps the store usable.
 - [JUST LET ME LIVE THE LIE](https://jamesonstone.io/blog/2026/12/12/just-let-me-live-the-lie.html): A refusal to let a wearable overrule how you already feel, with a t-shirt mockup of the line.
 - [Memory Systems XXXIV: A Map That Included Everything](https://jamesonstone.io/blog/2026/12/12/memory-systems-a-map-that-included-everything.html): I keep everything, and I serve almost nothing. A map that included everything would become the territory, and it would be unusable as a map.
-- [No New Ideas](https://jamesonstone.io/blog/2026/12/11/no-new-ideas.html): An exploration of the idea that new AI vocabulary rests on questions that are already old.
 
 ## Public Projects
 
