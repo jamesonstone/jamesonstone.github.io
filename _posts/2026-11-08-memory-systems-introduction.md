@@ -49,5 +49,6 @@ The notes, in the order they were written:
 32. [Don't Undervalue the Classifier](/blog/2026/12/06/memory-systems-dont-undervalue-the-classifier.html)
 33. [Polyglot Sidecars, One Dataplane](/blog/2026/12/07/memory-systems-polyglot-sidecars-one-dataplane.html)
 34. [A Map That Included Everything](/blog/2026/12/12/memory-systems-a-map-that-included-everything.html)
+35. [The Usefulness of Emptiness](/blog/2026/12/13/memory-systems-the-usefulness-of-emptiness.html)
 
 *A philosophical exploration in memory systems.* [Next: Terms](/blog/2026/11/08/memory-systems-terms.html)
