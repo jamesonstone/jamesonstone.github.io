@@ -22,7 +22,7 @@ Give paintings and prompt-generated artwork a shared entry point. Publish genera
 
 - Use Art in the header. Give visitors direct access to Paintings and to the Art posts. Keep the existing paintings gallery and its URL.
 - Show each painting on the Art index with the same linked-title and image layout as Art posts. Link each title to its entry in the paintings gallery.
-- Show Paintings and Art as separate horizontal strips with oversized, uncropped artwork. Show about two and a half artwork previews on wide screens. Enlarge previews on narrow screens and keep a portion of the next image visible. Each image in the Art strip uses the same preview size, and images from the same post share a centered linked title.
+- Show Paintings and Art as separate horizontal strips with large, consistently filled preview frames. Show about two and a half artwork previews on wide screens. Enlarge previews on narrow screens and keep a portion of the next image visible. Each image in the Art strip uses the same preview size, and images from the same post share a centered linked title.
 - Publish one post titled “explorations in rubber-hose animation” with the author's text. Center the two images at equal size in a single row above the text, including on phones.
 - List the post in Art, Blog, the homepage's latest posts, and the feed. Give each image its own entry in the homepage rotation, where all three existing paintings remain eligible.
 - Keep the Jekyll publication workflow and keyboard and no-JavaScript browsing. Deliver through a pull request for review.
@@ -36,6 +36,7 @@ Give paintings and prompt-generated artwork a shared entry point. Publish genera
 5. Arrange the previews in horizontal strips so the painting previews leave room for Art on the first screen. Use native overflow for touch, trackpad, and keyboard navigation. Turn a vertical mouse-wheel gesture into sideways movement only while the hovered strip can scroll in that direction.
 6. Give the Art index a wider layout and compact section headings so visitors can see larger images without horizontal page overflow. On narrow screens, let each preview occupy more of the strip while keeping the next image partly visible.
 7. Size the Art strip by image count so a paired post has the same preview size per image as a single-image post. Keep each post grouped under one title.
+8. Fill each carousel frame with a centered crop when the artwork ratio differs from its preview ratio. Keep the full composition available at the linked destination.
 
 ## DECISIONS
 
@@ -45,7 +46,7 @@ The Art index uses the smaller painting images already prepared for the homepage
 
 The Art index uses the available window width up to a gallery-specific maximum. Preview sizing favors larger artwork when the window is too narrow for two and a half well-sized previews.
 
-The Art strip assigns one column to each image and spans all of a post’s columns with its linked title. Images fit inside 3:2 preview boxes to preserve their proportions and align the titles. The individual post layout continues to group images within the reading column.
+The Art strip assigns one column to each image and spans all of a post’s columns with its linked title. The Paintings strip uses 4:3 frames and the Art strip uses 3:2 frames. Centered crops fill these frames while preserving the image proportions. The earlier fit-inside layout left empty space around wide or tall images. Linked posts and the paintings gallery show the full compositions.
 
 ## DISCOVERIES
 
@@ -66,6 +67,8 @@ For the [scrolling follow-up](https://github.com/jamesonstone/jamesonstone.githu
 The [gallery scale follow-up](https://github.com/jamesonstone/jamesonstone.github.io/issues/211) roughly doubled preview widths at 1440 and 390 pixels without adding horizontal page overflow or distorting the images. Chromium confirmed the wide-screen two-and-a-half-card layout, the next-card peek on phones, and wheel, keyboard, touch, and destination behavior. The Art image row began within the first viewport at 1440 × 768 and 390 × 844. At 320 × 568, the Art heading was visible and its images began below the fold.
 
 For the [equal-size preview follow-up](https://github.com/jamesonstone/jamesonstone.github.io/issues/232), Chromium confirmed equal preview dimensions from 320 to 1724 pixels, one centered title per post, and independent strip scrolling. Painting previews and paired images within the post retained their prior layout. The Jekyll build test verifies that each rendered Art group declares its actual image count.
+
+For the [filled preview follow-up](https://github.com/jamesonstone/jamesonstone.github.io/issues/236), Chromium pixel sampling confirmed that the wide orbital image fills the top and bottom of its frame. Portrait and panoramic fixtures filled both strips at phone and desktop widths. Keyboard scrolling and linked destinations retained their behavior, and the linked artwork retained its natural proportions.
 
 ## OUTCOME
 
