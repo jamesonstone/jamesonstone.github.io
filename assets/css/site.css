@@ -370,6 +370,11 @@ blockquote {
   margin-bottom: 0;
 }
 
+.art-strip .art-images img {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
 .art-strip h3 {
   margin: 0.55rem 0 0;
   font-size: clamp(1rem, 2.5vw, 1.25rem);
@@ -385,9 +390,8 @@ blockquote {
   gap: var(--art-strip-gap);
 }
 
-.art-strip[aria-labelledby="art-posts"] img {
+.art-strip[aria-labelledby="art-posts"] .art-images img {
   aspect-ratio: 3 / 2;
-  object-fit: contain;
 }
 
 .art-strip[aria-labelledby="art-posts"] h3 {
