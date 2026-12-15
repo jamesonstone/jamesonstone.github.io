@@ -376,6 +376,20 @@ blockquote {
   overflow-wrap: anywhere;
 }
 
+.art-strip[aria-labelledby="art-posts"] > article {
+  grid-column: span var(--art-image-count);
+}
+
+.art-strip[aria-labelledby="art-posts"] .art-images {
+  grid-template-columns: repeat(var(--art-image-count), minmax(0, 1fr));
+  gap: var(--art-strip-gap);
+}
+
+.art-strip[aria-labelledby="art-posts"] img {
+  aspect-ratio: 3 / 2;
+  object-fit: contain;
+}
+
 .art-strip[aria-labelledby="art-posts"] h3 {
   text-align: center;
   text-wrap: balance;
