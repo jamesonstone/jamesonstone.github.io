@@ -22,7 +22,7 @@ Give paintings and prompt-generated artwork a shared entry point. Publish genera
 
 - Use Art in the header. Give visitors direct access to Paintings and to the Art posts. Keep the existing paintings gallery and its URL.
 - Show each painting on the Art index with the same linked-title and image layout as Art posts. Link each title to its entry in the paintings gallery.
-- Show Paintings and Art as separate horizontal strips with oversized, uncropped artwork. Show two full cards and half of the third on wide screens. Enlarge the cards on narrow screens and keep a portion of the next card visible.
+- Show Paintings and Art as separate horizontal strips with oversized, uncropped artwork. Show about two and a half artwork previews on wide screens. Enlarge previews on narrow screens and keep a portion of the next image visible. Each image in the Art strip uses the same preview size, and images from the same post share a centered linked title.
 - Publish one post titled “explorations in rubber-hose animation” with the author's text. Center the two images at equal size in a single row above the text, including on phones.
 - List the post in Art, Blog, the homepage's latest posts, and the feed. Give each image its own entry in the homepage rotation, where all three existing paintings remain eligible.
 - Keep the Jekyll publication workflow and keyboard and no-JavaScript browsing. Deliver through a pull request for review.
@@ -34,7 +34,8 @@ Give paintings and prompt-generated artwork a shared entry point. Publish genera
 3. Update the public machine indexes and cover the routes, responsive layout, and rotation with the site validator and a browser preview.
 4. Add painting previews to the Art index using the shared image template and the existing smaller painting images. Render both painting views from the same entries.
 5. Arrange the previews in horizontal strips so the painting previews leave room for Art on the first screen. Use native overflow for touch, trackpad, and keyboard navigation. Turn a vertical mouse-wheel gesture into sideways movement only while the hovered strip can scroll in that direction.
-6. Give the Art index a wider layout and compact section headings so visitors can see larger images without horizontal page overflow. On narrow screens, let each card occupy more of the strip while keeping the next card partly visible.
+6. Give the Art index a wider layout and compact section headings so visitors can see larger images without horizontal page overflow. On narrow screens, let each preview occupy more of the strip while keeping the next image partly visible.
+7. Size the Art strip by image count so a paired post has the same preview size per image as a single-image post. Keep each post grouped under one title.
 
 ## DECISIONS
 
@@ -42,7 +43,9 @@ An Art post is a regular published Jekyll post with an `art_images` list. Store 
 
 The Art index uses the smaller painting images already prepared for the homepage, while the dedicated gallery serves the originals with their descriptions. A shared painting list keeps the title, gallery anchor, preview, and original together.
 
-The Art index uses the available window width up to a gallery-specific maximum. Card sizing favors larger artwork when the window is too narrow for two and a half well-sized previews.
+The Art index uses the available window width up to a gallery-specific maximum. Preview sizing favors larger artwork when the window is too narrow for two and a half well-sized previews.
+
+The Art strip assigns one column to each image and spans all of a post’s columns with its linked title. Images fit inside 3:2 preview boxes to preserve their proportions and align the titles. The individual post layout continues to group images within the reading column.
 
 ## DISCOVERIES
 
@@ -61,6 +64,8 @@ The [painting preview follow-up](https://github.com/jamesonstone/jamesonstone.gi
 For the [scrolling follow-up](https://github.com/jamesonstone/jamesonstone.github.io/issues/209), Chromium showed two and a half cards in both sections at 390 × 844 and 1440 × 768, with the Art heading and the start of its image row visible. Wheel, arrow-key, and touch input moved the selected strip. Wheel input at both ends continued scrolling the page. The Jekyll build and Ruby and JavaScript regression tests passed.
 
 The [gallery scale follow-up](https://github.com/jamesonstone/jamesonstone.github.io/issues/211) roughly doubled preview widths at 1440 and 390 pixels without adding horizontal page overflow or distorting the images. Chromium confirmed the wide-screen two-and-a-half-card layout, the next-card peek on phones, and wheel, keyboard, touch, and destination behavior. The Art image row began within the first viewport at 1440 × 768 and 390 × 844. At 320 × 568, the Art heading was visible and its images began below the fold.
+
+For the [equal-size preview follow-up](https://github.com/jamesonstone/jamesonstone.github.io/issues/232), Chromium confirmed equal preview dimensions from 320 to 1724 pixels, one centered title per post, and independent strip scrolling. Painting previews and paired images within the post retained their prior layout. The Jekyll build test verifies that each rendered Art group declares its actual image count.
 
 ## OUTCOME
 

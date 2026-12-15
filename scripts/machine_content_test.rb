@@ -57,7 +57,7 @@ class MachineContentTest < Minitest::Test
       %w[ghost cat].each do |subject|
         assert_includes full, "https://jamesonstone.io/assets/images/art/rubber-hose-#{subject}.webp"
       end
-      assert_painting_previews(File.join(root, "_site"))
+      assert_art_previews(File.join(root, "_site"))
       %w[reasoningmachines.co github.com/appliedsymbolics ambientos.dev opencarrier.dev
          openvital.co limina-dev.github.io github.com/spectral7-ltd
          scout.jamesonstone.io narrowband.jamesonstone.io].each do |host|
@@ -125,7 +125,7 @@ class MachineContentTest < Minitest::Test
 
   private
 
-  def assert_painting_previews(site)
+  def assert_art_previews(site)
     art = File.read(File.join(site, "art", "index.html"))
     gallery = File.read(File.join(site, "paintings", "index.html"))
     assert_includes art, '<body class="is-art-index">'
@@ -133,6 +133,7 @@ class MachineContentTest < Minitest::Test
     %w[art-paintings art-posts].each do |label|
       assert_includes art, %(<div class="art-strip" role="group" aria-labelledby="#{label}" tabindex="0">)
     end
+    assert_art_preview_columns(art)
     section = art[%r{<section\b[^>]*\baria-labelledby="art-paintings">(.*?)</section>}m, 1]
     assert section, "expected a Paintings section"
     previews = section.scan(%r{<article>(.*?)</article>}m).flatten
@@ -150,6 +151,19 @@ class MachineContentTest < Minitest::Test
       assert_includes images.first, 'loading="lazy"'
       assert File.file?(File.join(site, source))
     end
+  end
+
+  def assert_art_preview_columns(art)
+    strip = art[%r{<div class="art-strip"[^>]*aria-labelledby="art-posts"[^>]*>(.*?)</section>}m, 1]
+    assert strip, "expected an Art strip"
+    counts = strip.scan(%r{<article style="--art-image-count: (\d+)">(.*?)</article>}m).map do |count, preview|
+      assert_equal count.to_i, preview.scan(/<img\b/).size
+      assert_equal 1, preview.scan(%r{<h3><a href="/blog/}).size
+      count.to_i
+    end
+    assert_equal strip.scan(/<article\b/).size, counts.size
+    assert_includes counts, 1
+    assert_includes counts, 2
   end
 
   def write_post(root, name, extra, body)
