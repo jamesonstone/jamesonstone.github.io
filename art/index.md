@@ -31,7 +31,7 @@ art_index: true
   {% assign art_posts = site.posts | where_exp: 'post', 'post.art_images.size > 0' %}
   <div class="art-strip" role="group" aria-labelledby="art-posts" tabindex="0">
     {% for post in art_posts %}
-      <article>
+      <article style="--art-image-count: {{ post.art_images.size }}">
         {% include art-images.html images=post.art_images lazy=true %}
         <h3><a href="{{ post.url | relative_url }}">{{ post.title | escape_once }}</a></h3>
       </article>
