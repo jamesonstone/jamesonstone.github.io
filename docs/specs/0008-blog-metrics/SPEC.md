@@ -48,7 +48,7 @@ Give the site owner a private dashboard to see whether the blog is being visited
 
 ## OUTCOME
 
-The dashboard and deployment instructions are ready for review. Production still requires an approved Worker and D1 deployment, Worker secrets, and the public Worker origin in the Jekyll config. Collection starts after activation.
+The dashboard shipped in [PR #243](https://github.com/jamesonstone/jamesonstone.github.io/pull/243). [GH-244](https://github.com/jamesonstone/jamesonstone.github.io/issues/244) provisions the production Worker and D1 database and enables collection through the Worker origin in the GitHub Pages config. Runtime login credentials live in Worker secrets. The public build uses the Worker origin and the list of published post paths. The dashboard and its counts are served by the Worker.
 
 ## REPOSITORY MEMORY
 
