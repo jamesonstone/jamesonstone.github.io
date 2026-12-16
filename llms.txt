@@ -18,6 +18,7 @@ Put the AGI in the bag, bro.
 ## Latest Posts
 
 - [A Screw, Not a Nail](https://jamesonstone.io/blog/2026/12/16/a-screw-not-a-nail.html): Handling nuance means recognizing that a situation looks like a nail but is better suited to a screw.
+- [The Surgery Was a Success](https://jamesonstone.io/blog/2026/12/16/the-surgery-was-a-success.html): A documents control team can get the format, timing, and storage right while the work those documents were supposed to support never ships.
 - [the length of the tether](https://jamesonstone.io/blog/2026/12/15/the-length-of-the-tether.html): A salvage crew crosses a derelict station above a gas giant in a study inspired by Children of Time.
 - [a thousand years in the dark](https://jamesonstone.io/blog/2026/12/15/a-thousand-years-in-the-dark.html): A lunar astronaut study inspired by Adrian Tchaikovsky’s Children of Time.
 - [The Question Was Wrong](https://jamesonstone.io/blog/2026/12/15/the-question-was-wrong.html): A real-time safety loop has to act during the drive, and an LLM is the wrong tool for that decision.
