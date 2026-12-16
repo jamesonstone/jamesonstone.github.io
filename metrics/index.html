@@ -1,0 +1,31 @@
+---
+layout: null
+permalink: /metrics/
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="referrer" content="no-referrer">
+    <title>Blog metrics | {{ site.title | escape }}</title>
+    {% if site.metrics_worker_origin and site.metrics_worker_origin != '' %}
+      {% assign dashboard = site.metrics_worker_origin | append: '/metrics/' %}
+      <meta http-equiv="refresh" content="0; url={{ dashboard | escape }}">
+    {% endif %}
+    <link rel="icon" href="{{ '/assets/favicon.png' | relative_url }}" type="image/png">
+    <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+  </head>
+  <body>
+    <main class="site-main">
+      <h1>Blog metrics</h1>
+      {% if dashboard %}
+        <p><a href="{{ dashboard | escape }}">Open the private dashboard</a></p>
+      {% else %}
+        <p>The dashboard is unavailable.</p>
+      {% endif %}
+      <p><a href="{{ '/blog/' | relative_url }}">Back to blog</a></p>
+    </main>
+  </body>
+</html>
