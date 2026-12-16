@@ -50,6 +50,8 @@ Give the site owner a private dashboard to see whether the blog is being visited
 
 The dashboard shipped in [PR #243](https://github.com/jamesonstone/jamesonstone.github.io/pull/243). [GH-244](https://github.com/jamesonstone/jamesonstone.github.io/issues/244) provisions the production Worker and D1 database and enables collection through the Worker origin in the GitHub Pages config. Runtime login credentials live in Worker secrets. The public build uses the Worker origin and the list of published post paths. The dashboard and its counts are served by the Worker.
 
+[GH-246](https://github.com/jamesonstone/jamesonstone.github.io/issues/246) moves the account's Workers address to `reading-stats-24.workers.dev` after Chrome flagged the original hostname as resembling `jamesonstone.io`. The same Worker, D1 database, and login serve the new origin.
+
 ## REPOSITORY MEMORY
 
 This specification records the hosting boundary, collection scope, and meaning of the metrics. The Worker README documents activation, and the testing reference describes the regression checks.
