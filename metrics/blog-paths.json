@@ -1,0 +1,12 @@
+---
+layout: null
+permalink: /metrics/blog-paths.json
+---
+{%- assign paths = '' | split: ',' -%}
+{%- for post in site.posts -%}
+  {%- assign directory = post.path | split: '/' | first -%}
+  {%- if directory == '_posts' and post.published != false and post.date <= site.time -%}
+    {%- assign paths = paths | push: post.url -%}
+  {%- endif -%}
+{%- endfor -%}
+{{ paths | jsonify }}

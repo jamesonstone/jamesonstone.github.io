@@ -45,5 +45,17 @@
       </nav>
     </footer>
     <script src="{{ '/assets/js/site.js' | relative_url }}"></script>
+    {% if site.metrics_worker_origin and site.metrics_worker_origin != '' %}
+      {% assign track_blog_view = page.blog_index %}
+      {% if page.collection == 'posts' %}
+        {% assign post_directory = page.path | split: '/' | first %}
+        {% if post_directory == '_posts' and page.published != false and page.date <= site.time %}
+          {% assign track_blog_view = true %}
+        {% endif %}
+      {% endif %}
+      {% if track_blog_view %}
+        <script src="{{ '/assets/js/blog-metrics.js' | relative_url }}" data-collector="{{ site.metrics_worker_origin | escape }}" data-blog-path="{{ page.url | escape }}" defer></script>
+      {% endif %}
+    {% endif %}
   </body>
 </html>
