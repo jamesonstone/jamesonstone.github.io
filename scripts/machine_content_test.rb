@@ -2,6 +2,7 @@
 # frozen_string_literal: true
 
 require "fileutils"
+require "json"
 require "minitest/autorun"
 require "open3"
 require "tmpdir"
@@ -13,11 +14,14 @@ class MachineContentTest < Minitest::Test
     Dir.mktmpdir("machine-content") do |temporary_root|
       root = File.realpath(temporary_root)
       %w[_config.yml _data _layouts _includes _posts assets index.md about.md projects.md
-         reasoning-machines.md paintings art blog feed.xml llms.txt llms-full.txt full-llms.txt].each do |path|
+         reasoning-machines.md paintings art blog feed.xml llms.txt llms-full.txt full-llms.txt
+         metrics].each do |path|
         FileUtils.cp_r(File.join(ROOT, path), root)
       end
       FileUtils.mkdir_p(File.join(root, "docs"))
       FileUtils.mkdir_p(File.join(root, "_drafts"))
+      FileUtils.mkdir_p(File.join(root, "metrics-worker"))
+      File.write(File.join(root, "metrics-worker", "index.mjs"), "WORKER_SENTINEL")
       File.write(File.join(root, "docs", "internal.md"), "INTERNAL_SENTINEL")
       File.write(File.join(root, "_drafts", "draft.md"), "---\nlayout: post\ntitle: Draft\n---\nDRAFT_SENTINEL")
       File.write(File.join(root, "unlisted.md"), "---\nlayout: default\n---\nUNLISTED_SENTINEL")
@@ -28,8 +32,11 @@ class MachineContentTest < Minitest::Test
       File.write(File.join(root, "_posts", "fixture-snippet.txt"), "RELATIVE_SNIPPET_SENTINEL")
       write_post(root, "2000-01-02-public.md", "", "PUBLIC_SENTINEL Research & development.\n\n{{ page.title }}\n\n{% include_relative fixture-snippet.txt %}\n\n{% raw %}#{code}{% endraw %}\n\n[Home](/)")
       write_post(root, "2000-01-03-explicit.md", "excerpt: \"<p>Explicit social excerpt.</p>\"", "BODY_SHOULD_NOT_WIN")
+      override = File.join(root, "_metrics-test.yml")
+      config = "#{root}/_config.yml,#{override}"
+      File.write(override, "metrics_worker_origin: ''\n")
       stdout, stderr, status = Open3.capture3(
-        "bundle", "exec", "jekyll", "build", "--safe", "--source", root,
+        "bundle", "exec", "jekyll", "build", "--safe", "--source", root, "--config", config,
         "--destination", File.join(root, "_site"), chdir: ROOT
       )
       assert status.success?, "#{stdout}\n#{stderr}"
@@ -111,12 +118,34 @@ class MachineContentTest < Minitest::Test
       assert_includes page, 'rel="describedby"'
       refute_includes page, '<pre'
       assert_includes page, '<a href="https://reasoningmachines.co/">Reasoning Machines</a>'
+      metrics = File.read(File.join(root, "_site", "metrics", "index.html"))
+      assert_includes metrics, 'name="robots" content="noindex, nofollow"'
+      refute_includes metrics, 'http-equiv="refresh"'
+      refute_includes archive, 'data-collector='
+      refute_includes fallback, 'data-collector='
+      refute File.exist?(File.join(root, "_site", "metrics-worker"))
+      paths = JSON.parse(File.read(File.join(root, "_site", "metrics", "blog-paths.json")))
+      assert_includes paths, "/blog/2000/01/02/public.html"
+      refute_includes paths, "/blog/2000/01/01/private.html"
+      refute_includes paths, "/blog/2999/01/01/future.html"
+
       # Preview flags must not expand the machine-readable publication boundary.
+      File.write(override, "metrics_worker_origin: https://metrics.example.test\n")
       stdout, stderr, status = Open3.capture3(
         "bundle", "exec", "jekyll", "build", "--safe", "--drafts", "--unpublished", "--future",
-        "--source", root, "--destination", File.join(root, "_site"), chdir: ROOT
+        "--source", root, "--config", config, "--destination", File.join(root, "_site"), chdir: ROOT
       )
       assert status.success?, "#{stdout}\n#{stderr}"
+      metrics = File.read(File.join(root, "_site", "metrics", "index.html"))
+      assert_includes metrics, 'url=https://metrics.example.test/metrics/'
+      assert_includes File.read(File.join(root, "_site", "blog", "index.html")), 'data-blog-path="/blog/"'
+      assert_includes File.read(File.join(root, "_site", "blog", "2000", "01", "02", "public.html")),
+                      'data-collector="https://metrics.example.test" data-blog-path="/blog/2000/01/02/public.html"'
+      %w[index.html blog/2000/01/01/private.html blog/2999/01/01/future.html].each do |route|
+        refute_includes File.read(File.join(root, "_site", route)), 'data-collector='
+      end
+      assert_equal paths, JSON.parse(File.read(File.join(root, "_site", "metrics", "blog-paths.json")))
+      refute File.exist?(File.join(root, "_site", "metrics-worker"))
       preview_full = File.read(File.join(root, "_site", "llms-full.txt"))
       assert_equal full.gsub(/\n{3,}/, "\n\n").strip, preview_full.gsub(/\n{3,}/, "\n\n").strip
 

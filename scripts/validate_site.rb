@@ -546,6 +546,7 @@ forbidden_outputs = %w[
   /DESIGN.md
   /Gemfile
   /Gemfile.lock
+  /metrics-worker
   /README.md
   /SECURITY.html
   /SECURITY.md
