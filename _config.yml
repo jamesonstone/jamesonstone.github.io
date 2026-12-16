@@ -2,7 +2,7 @@ title: Jameson Stone
 description: Notes, archive posts, paintings, and projects by Jameson Stone.
 url: "https://jamesonstone.io"
 baseurl: ""
-metrics_worker_origin: "https://jamesonstone-blog-metrics.jamesonstone-io.workers.dev"
+metrics_worker_origin: "https://jamesonstone-blog-metrics.reading-stats-24.workers.dev"
 
 markdown: kramdown
 highlighter: rouge
