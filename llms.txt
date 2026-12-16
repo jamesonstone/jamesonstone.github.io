@@ -17,6 +17,7 @@ Put the AGI in the bag, bro.
 
 ## Latest Posts
 
+- [Evolutionary Programming: A New Take](https://jamesonstone.io/blog/2026/12/18/evolutionary-programming-a-new-take.html): Write an SOP, let a scheduled agent run it, and turn each artifact it produces into code until the model only keeps the judgment.
 - [A Screw, Not a Nail](https://jamesonstone.io/blog/2026/12/16/a-screw-not-a-nail.html): Handling nuance means recognizing that a situation looks like a nail but is better suited to a screw.
 - [The Surgery Was a Success](https://jamesonstone.io/blog/2026/12/16/the-surgery-was-a-success.html): A documents control team can get the format, timing, and storage right while the work those documents were supposed to support never ships.
 - [the length of the tether](https://jamesonstone.io/blog/2026/12/15/the-length-of-the-tether.html): A salvage crew crosses a derelict station above a gas giant in a study inspired by Children of Time.
