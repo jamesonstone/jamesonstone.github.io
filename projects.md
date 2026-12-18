@@ -64,6 +64,7 @@ stays easy to scan.
   <li><strong><a href="https://github.com/jamesonstone/alfred-mac-emoji-picker">alfred-mac-emoji-picker</a></strong>: Type e or emoji in Alfred to open the built-in macOS emoji picker (Ctrl+Cmd+Space).</li>
   <li><strong><a href="https://github.com/jamesonstone/pip">pip</a></strong>: Pip: native macOS and iOS share extension that sends links, text, and images to pip&#39;s personal intake.</li>
   <li><strong><a href="https://github.com/jamesonstone/hexpad">hexpad</a></strong>: Inline Copilot Driven Prompt Refinement Loop as VScode Extension.</li>
+  <li><strong><a href="https://github.com/jamesonstone/reppad">reppad</a></strong>: Digital Whiteboard for Weight Training and Crossfit.</li>
 </ul>
 
 ## Archive
