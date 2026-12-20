@@ -36,7 +36,7 @@ Give paintings and prompt-generated artwork a shared entry point. Publish genera
 5. Arrange the previews in horizontal strips so the painting previews leave room for Art on the first screen. Use native overflow for touch, trackpad, and keyboard navigation. Turn a vertical mouse-wheel gesture into sideways movement only while the hovered strip can scroll in that direction.
 6. Give the Art index a wider layout and compact section headings so visitors can see larger images without horizontal page overflow. On narrow screens, let each preview occupy more of the strip while keeping the next image partly visible.
 7. Size the Art strip by image count so a paired post has the same preview size per image as a single-image post. Keep each post grouped under one title.
-8. Fill each carousel frame with a centered crop when the artwork ratio differs from its preview ratio. Keep the full composition available at the linked destination.
+8. Fill each carousel frame with a crop when the artwork ratio differs from its preview ratio. Center the crop by default and allow a horizontal position when the subject falls outside it. Keep the full composition available at the linked destination.
 
 ## DECISIONS
 
@@ -46,7 +46,7 @@ The Art index uses the smaller painting images already prepared for the homepage
 
 The Art index uses the available window width up to a gallery-specific maximum. Preview sizing favors larger artwork when the window is too narrow for two and a half well-sized previews.
 
-The Art strip assigns one column to each image and spans all of a post’s columns with its linked title. The Paintings strip uses 4:3 frames and the Art strip uses 3:2 frames. Centered crops fill these frames while preserving the image proportions. The earlier fit-inside layout left empty space around wide or tall images. Linked posts and the paintings gallery show the full compositions.
+The Art strip assigns one column to each image and spans all of a post’s columns with its linked title. The Paintings strip uses 4:3 frames and the Art strip uses 3:2 frames. Crops fill these frames while preserving the image proportions. An Art image may set `preview_x` from 0 (left) to 100 (right) when the default center crop would hide the subject. The earlier fit-inside layout left empty space around wide or tall images. Linked posts and the paintings gallery show the full compositions.
 
 ## DISCOVERIES
 
@@ -69,6 +69,8 @@ The [gallery scale follow-up](https://github.com/jamesonstone/jamesonstone.githu
 For the [equal-size preview follow-up](https://github.com/jamesonstone/jamesonstone.github.io/issues/232), Chromium confirmed equal preview dimensions from 320 to 1724 pixels, one centered title per post, and independent strip scrolling. Painting previews and paired images within the post retained their prior layout. The Jekyll build test verifies that each rendered Art group declares its actual image count.
 
 For the [filled preview follow-up](https://github.com/jamesonstone/jamesonstone.github.io/issues/236), Chromium pixel sampling confirmed that the wide orbital image fills the top and bottom of its frame. Portrait and panoramic fixtures filled both strips at phone and desktop widths. Keyboard scrolling and linked destinations retained their behavior, and the linked artwork retained its natural proportions.
+
+The [Western Art studies](https://github.com/jamesonstone/jamesonstone.github.io/issues/264) exercise a right-aligned crop for the Texas watercolor. The Jekyll regression checks that the crop position reaches the Art preview only. Chromium confirms that the preview fills the same frame as adjacent images and the post renders the full panorama.
 
 ## OUTCOME
 
