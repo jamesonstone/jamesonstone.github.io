@@ -39,7 +39,7 @@ The [rubber-hose study](../../../_posts/2026-12-09-explorations-in-rubber-hose-a
 
 1. Hand off the selected image files, their intended order, the post title and copy, and any reference credits.
 2. Save optimized WebP copies under `assets/images/art/`. Preserve the compositions and use matching aspect ratios where images are meant to appear side by side. Give every image descriptive alt text.
-3. Use the existing Jekyll [Art post contract](../../specs/0007-art-posts/SPEC.md). List each image in `art_images` with `src`, `alt`, `width`, and `height`. The site uses this list for the post, the Art index, and individual entries in the homepage rotation. Check the Art index crop for wide artwork. Use `preview_x` from 0 to 100 in an image entry if the subject falls outside the default centered crop.
+3. Use the existing Jekyll [Art post contract](../../specs/0007-art-posts/SPEC.md). List each image in `art_images` with `src`, `alt`, `width`, and `height`. The site uses this list for the post, the Art index, and individual entries in the homepage rotation. Check the Art index crop for wide or tall artwork. Set `preview_x` or `preview_y` in the image entry from 0 to 100 to keep a subject in frame when the default centered crop would hide it.
 4. Put source credits after the reflection. Keep a simple credit brief and link to the creator’s official destination when appropriate.
 5. Follow the [post publishing workflow](../../../README.md#new-post-workflow) for metadata and the public index. Generate the [social card](../../specs/0005-social-previews/SPEC.md) for a new post.
 
