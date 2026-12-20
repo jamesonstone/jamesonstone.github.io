@@ -6,17 +6,15 @@ date: 2026-12-20 06:07:00 -0500
 published: false
 ---
 
-A new Git worktree gives an agent a place to work without changing the primary checkout. It also gives the same environment loader a new path. Direnv is right not to trust that path just because Git registered it. But a new path and new executable code are different events. The question is whether the operator already approved the code that would run.
+A worktree is supposed to make it cheap to try something. Open a branch, start the service, and find out whether the change works. If a second worktree uses the same environment loader, repeating setup adds another stop, even though there is no new decision to make.
 
-Kit's checksum policy lets an operator pin the reviewed loader for one local clone [1]. The pin makes the decision precise, but maintaining it asks the operator to record the same decision twice: once when reviewing the loader, and again when updating the digest. The proposed follow-up keeps checksum pins working and gives operators an opt-in alternative [2]. After reviewing a revision, run native `direnv allow` once in the primary checkout. Kit can then reuse that explicit approval as each worktree is prepared. It does not visit existing worktrees in advance.
+Kit already let operators reuse that decision by pinning the loader's checksum [1]. The pin worked, but it was one more thing to maintain. With the follow-up, you can opt in for a clone, review the primary checkout's `.envrc`, and run `direnv allow` there once [2]. When Kit prepares a worktree linked to that same loader, it reuses the approval for those exact bytes. There's no second approval and no hash to copy. A changed loader calls for a new decision, not a new decision for every worktree.
 
-That reuse is deliberately asymmetric. A registered worktree on a branch must link directly to the primary checkout's `.envrc`, and native direnv must have explicitly approved the exact bytes. A directory whitelist is not evidence that anyone reviewed those bytes. A separate loader is ineligible even if it happens to match today; the operator can approve it manually outside this policy.
+That matters most when you switch between branches while a service is running. Rungrid asks Kit to check the selected checkout before startup hooks run or an override changes [3]. If the loader needs attention, you hear about it before Rungrid stops the old service.
 
-Changing the primary loader requires explicit approval of the new revision. A denial on either path blocks preparation. Denying the source later stops future reuse; it does not revoke a native approval already recorded for a worktree's own path.
+In one disposable workspace, the preflight refused a changed loader before the startup hook ran. A separate local test with direnv 2.37.1 confirmed that one source approval activated two linked worktrees, and that one fresh approval at the source was enough after the loader changed.
 
-The strongest objection is that even the exact same loader can behave differently in another checkout. It runs there, and it may source scripts that differ between branches. Neither an explicit approval nor a checksum makes those scripts equivalent. Reuse makes sense only when the code the loader delegates to is independently reviewed and controlled. Otherwise the loader is the wrong unit of trust.
-
-Rungrid asks Kit to check a checkout override before startup hooks run or a live override changes [3]. That placement matters: by the time a service wrapper refuses a changed loader, the old service may already have stopped. In a disposable workspace, the earlier checksum-based integration blocked startup before the hook ran. Restoring the reviewed loader let the fixture service start in the selected worktree with the expected environment variable. A separate local test with direnv 2.37.1 exercised source approval in two linked worktrees. Both loaded the reviewed revision after a single approval. Changing the loader blocked preparation until the new bytes were explicitly approved at the source. These were disposable fixtures, not a live workspace.
+This is deliberately a small convenience: it applies only to direct links to the reviewed loader, leaves separate loaders and native denials alone, and doesn't replace review of code the loader sources. Denying the source stops future reuse; revoke existing worktree approvals at their own paths.
 
 ---
 
