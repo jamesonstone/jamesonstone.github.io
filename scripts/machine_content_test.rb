@@ -163,6 +163,11 @@ class MachineContentTest < Minitest::Test
       assert_includes art, %(<div class="art-strip" role="group" aria-labelledby="#{label}" tabindex="0">)
     end
     assert_art_preview_columns(art)
+    texas_art = art[%r{<img src="/assets/images/art/talk-in-a-world-of-action.webp"[^>]*>}]
+    assert texas_art, "expected the Texas study in the Art carousel"
+    assert_includes texas_art, 'style="object-position: 100% center"'
+    texas_post = File.read(File.join(site, "blog", "2026", "12", "20", "talk-in-a-world-of-action.html"))
+    refute_includes texas_post, "object-position:"
     section = art[%r{<section\b[^>]*\baria-labelledby="art-paintings">(.*?)</section>}m, 1]
     assert section, "expected a Paintings section"
     previews = section.scan(%r{<article>(.*?)</article>}m).flatten

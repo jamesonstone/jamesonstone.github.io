@@ -32,7 +32,7 @@ art_index: true
   <div class="art-strip" role="group" aria-labelledby="art-posts" tabindex="0">
     {% for post in art_posts %}
       <article style="--art-image-count: {{ post.art_images.size }}">
-        {% include art-images.html images=post.art_images lazy=true %}
+        {% include art-images.html images=post.art_images lazy=true carousel=true %}
         <h3><a href="{{ post.url | relative_url }}">{{ post.title | escape_once }}</a></h3>
       </article>
     {% endfor %}
