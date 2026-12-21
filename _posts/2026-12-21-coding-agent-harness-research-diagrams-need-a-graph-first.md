@@ -109,9 +109,15 @@ The motion stays on the connectors. Nodes and base lines do not move. Direction 
   <text class="oi-legend" x="572" y="368" fill="#525252" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="500">external integration</text>
 </svg>
 
+![Order intake golden diagram in normal animated mode.](/assets/images/blog/2026-12-21-coding-agent-harness-research-diagrams-need-a-graph-first-order-intake.png)
+
+![Order intake golden diagram with prefers-reduced-motion enabled.](/assets/images/blog/2026-12-21-coding-agent-harness-research-diagrams-need-a-graph-first-order-intake-reduced-motion.png)
+
+![Incident triage golden diagram with reverse, bidirectional, and labeled edges across all four flow types.](/assets/images/blog/2026-12-21-coding-agent-harness-research-diagrams-need-a-graph-first-incident-triage.png)
+
 The tradeoff is deliberate. A standalone spec-to-SVG renderer would make the pictures more uniform, but it would freeze a visual grammar before agents had used it on real systems. The rule keeps the graph tool-neutral so a later renderer can consume the same model. Until then, consistency and factual accuracy both depend on agents following the rule, not on a compiler that checks the graph against the repository.
 
-Local checks on the Kit branch passed: formatting, vet, lint, `go test ./...`, build, and `kit check --project`. Distribution tests cover fresh init and reconcile. A headless Chrome screenshot confirmed the golden layout after connectors were rerouted around nodes. Hosted Kit CI jobs `lint`, `test`, and `project-check` passed on the pull request head. Live `prefers-reduced-motion` behavior and running the rule on a real architecture task (AmbientOS) have been verified. What remains untested is downstream `kit reconcile` in a consumer repository.
+Local checks on the Kit branch passed: formatting, vet, lint, `go test ./...`, build, and `kit check --project`. Distribution tests cover fresh init and reconcile. A headless Chrome screenshot confirmed the golden layout after connectors were rerouted around nodes. Hosted Kit CI jobs `lint`, `test`, and `project-check` passed on the pull request head. Live `prefers-reduced-motion` behavior and running the rule on multi-group architecture tasks have been verified. What remains untested is downstream `kit reconcile` in a consumer repository.
 
 ---
 
