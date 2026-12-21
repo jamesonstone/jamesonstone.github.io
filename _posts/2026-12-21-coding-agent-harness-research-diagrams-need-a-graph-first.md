@@ -65,22 +65,22 @@ The motion stays on the connectors. Nodes and base lines do not move. Direction 
   <text class="oi-group-label" x="696" y="42" fill="#525252" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="600">DATA AND PARTNERS</text>
   <path id="oi-path-request-base" class="oi-edge-base oi-sync" d="M 185 184 H 214 V 90 H 255" fill="none" stroke="#1D4ED8" stroke-width="2" opacity="0.28"/>
   <path id="oi-path-request" class="oi-edge oi-flow oi-sync" d="M 185 184 H 214 V 90 H 255" fill="none" stroke="#1D4ED8" stroke-width="2" marker-end="url(#oi-arrow-sync)"/>
-  <circle class="oi-packet oi-packet-sync" cx="214" cy="90" r="4" fill="#1D4ED8" opacity="0" aria-hidden="true" style="offset-path: path('M 185 184 H 214 V 90 H 255')"/>
+  <circle class="oi-packet oi-packet-sync" cx="0" cy="0" r="4" fill="#1D4ED8" opacity="0" aria-hidden="true" style="offset-path: path('M 185 184 H 214 V 90 H 255')"/>
   <path id="oi-path-response-base" class="oi-edge-base oi-sync" d="M 255 106 H 222 V 212 H 185" fill="none" stroke="#1D4ED8" stroke-width="2" opacity="0.28"/>
   <path id="oi-path-response" class="oi-edge oi-flow oi-sync" d="M 255 106 H 222 V 212 H 185" fill="none" stroke="#1D4ED8" stroke-width="2" marker-end="url(#oi-arrow-sync)" style="animation-delay: 1.75s"/>
-  <circle class="oi-packet oi-packet-sync" cx="222" cy="212" r="4" fill="#1D4ED8" opacity="0" aria-hidden="true" style="offset-path: path('M 255 106 H 222 V 212 H 185'); animation-delay: 1.75s"/>
+  <circle class="oi-packet oi-packet-sync" cx="0" cy="0" r="4" fill="#1D4ED8" opacity="0" aria-hidden="true" style="offset-path: path('M 255 106 H 222 V 212 H 185'); animation-delay: 1.75s"/>
   <path id="oi-path-persist-base" class="oi-edge-base oi-storage" d="M 405 98 H 715" fill="none" stroke="#047857" stroke-width="2" opacity="0.28"/>
   <path id="oi-path-persist" class="oi-edge oi-flow oi-storage" d="M 405 98 H 715" fill="none" stroke="#047857" stroke-width="2" marker-end="url(#oi-arrow-storage)" style="animation-delay: 0.35s"/>
-  <circle class="oi-packet oi-packet-storage" cx="560" cy="98" r="4" fill="#047857" opacity="0" aria-hidden="true" style="offset-path: path('M 405 98 H 715'); animation-delay: 0.35s"/>
+  <circle class="oi-packet oi-packet-storage" cx="0" cy="0" r="4" fill="#047857" opacity="0" aria-hidden="true" style="offset-path: path('M 405 98 H 715'); animation-delay: 0.35s"/>
   <path id="oi-path-publish-base" class="oi-edge-base oi-async" d="M 330 126 V 188 H 530 V 250" fill="none" stroke="#B45309" stroke-width="2" opacity="0.28"/>
   <path id="oi-path-publish" class="oi-edge oi-flow oi-async" d="M 330 126 V 188 H 530 V 250" fill="none" stroke="#B45309" stroke-width="2" marker-end="url(#oi-arrow-async)" style="animation-delay: 0.7s"/>
-  <circle class="oi-packet oi-packet-async" cx="530" cy="188" r="4" fill="#B45309" opacity="0" aria-hidden="true" style="offset-path: path('M 330 126 V 188 H 530 V 250'); animation-delay: 0.7s"/>
+  <circle class="oi-packet oi-packet-async" cx="0" cy="0" r="4" fill="#B45309" opacity="0" aria-hidden="true" style="offset-path: path('M 330 126 V 188 H 530 V 250'); animation-delay: 0.7s"/>
   <path id="oi-path-consume-base" class="oi-edge-base oi-async" d="M 455 278 H 405" fill="none" stroke="#B45309" stroke-width="2" opacity="0.28"/>
   <path id="oi-path-consume" class="oi-edge oi-flow oi-async" d="M 455 278 H 405" fill="none" stroke="#B45309" stroke-width="2" marker-end="url(#oi-arrow-async)" style="animation-delay: 1.05s"/>
-  <circle class="oi-packet oi-packet-async" cx="430" cy="278" r="4" fill="#B45309" opacity="0" aria-hidden="true" style="offset-path: path('M 455 278 H 405'); animation-delay: 1.05s"/>
-  <path id="oi-path-partner-base" class="oi-edge-base oi-external" d="M 330 306 C 330 328, 790 328, 790 306" fill="none" stroke="#6D28D9" stroke-width="2" opacity="0.28"/>
-  <path id="oi-path-partner" class="oi-edge oi-flow oi-external" d="M 330 306 C 330 328, 790 328, 790 306" fill="none" stroke="#6D28D9" stroke-width="2" marker-end="url(#oi-arrow-external)" style="animation-delay: 1.4s"/>
-  <circle class="oi-packet oi-packet-external" cx="560" cy="328" r="4" fill="#6D28D9" opacity="0" aria-hidden="true" style="offset-path: path('M 330 306 C 330 328, 790 328, 790 306'); animation-delay: 1.4s"/>
+  <circle class="oi-packet oi-packet-async" cx="0" cy="0" r="4" fill="#B45309" opacity="0" aria-hidden="true" style="offset-path: path('M 455 278 H 405'); animation-delay: 1.05s"/>
+  <path id="oi-path-partner-call-base" class="oi-edge-base oi-external" d="M 330 306 C 330 328, 790 328, 790 306" fill="none" stroke="#6D28D9" stroke-width="2" opacity="0.28"/>
+  <path id="oi-path-partner-call" class="oi-edge oi-flow oi-external" d="M 330 306 C 330 328, 790 328, 790 306" fill="none" stroke="#6D28D9" stroke-width="2" marker-end="url(#oi-arrow-external)" style="animation-delay: 1.4s"/>
+  <circle class="oi-packet oi-packet-external" cx="0" cy="0" r="4" fill="#6D28D9" opacity="0" aria-hidden="true" style="offset-path: path('M 330 306 C 330 328, 790 328, 790 306'); animation-delay: 1.4s"/>
   <rect class="oi-node" x="45" y="168" width="140" height="56" rx="10" fill="#FFFFFF" stroke="#171717" stroke-width="1.25"/>
   <text class="oi-node-label" x="115" y="192" text-anchor="middle" fill="#171717" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600">Browser</text>
   <text class="oi-node-kind" x="115" y="208" text-anchor="middle" fill="#525252" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="500">client</text>
