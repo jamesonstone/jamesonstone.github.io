@@ -1,6 +1,9 @@
 (function () {
   var safeHeaderEmojis = ["✨", "📚", "📝", "💡", "🎨", "🧭", "🌿", "☕", "🪐", "💎"];
   var homeTaglines = ["Just put the AGI in the bag, bro.", "p(doom) = 0", "Let 👏 the 👏 RSI 👏 cook 👏", "model safety is an engineering problem", "model alignment to wat tho ????"];
+  var homeSkies = ["cirrus", "mint", "blush"];
+  var homeSkyKey = "jamesonstone.homeSky";
+  var homeSky = document.querySelector("[data-home-sky]");
 
   function getLastValue(storageKey) {
     try {
@@ -46,6 +49,63 @@
     rotateText("[data-random-tagline]", homeTaglines, "jamesonstone.homeTagline");
   }
 
+  function rotateHomeSky() {
+    if (!homeSky) {
+      return;
+    }
+
+    var sky = pickValue(homeSkies, getLastValue(homeSkyKey), homeSky.dataset.homeSky);
+    homeSky.dataset.homeSky = sky;
+    setLastValue(homeSkyKey, sky);
+  }
+
+  function enableCloudDrift() {
+    var canDrift = window.matchMedia("(prefers-reduced-motion: no-preference) and (any-hover: hover) and (any-pointer: fine)");
+    var cloudProperties = ["--cloud-x", "--cloud-y", "--cloud-focus-x", "--cloud-focus-y"];
+    var frame = null;
+    var cursorX = 0;
+    var cursorY = 0;
+
+    function settleClouds() {
+      if (frame !== null) {
+        window.cancelAnimationFrame(frame);
+        frame = null;
+      }
+
+      cloudProperties.forEach(function (property) {
+        homeSky.style.removeProperty(property);
+      });
+    }
+
+    function moveClouds() {
+      frame = null;
+      if (!canDrift.matches) {
+        return;
+      }
+
+      homeSky.style.setProperty("--cloud-x", ((cursorX / window.innerWidth - 0.5) * 104) + "px");
+      homeSky.style.setProperty("--cloud-y", ((cursorY / window.innerHeight - 0.5) * 72) + "px");
+      homeSky.style.setProperty("--cloud-focus-x", cursorX + "px");
+      homeSky.style.setProperty("--cloud-focus-y", cursorY + "px");
+    }
+
+    window.addEventListener("pointermove", function (event) {
+      if (!canDrift.matches || event.pointerType === "touch") {
+        return;
+      }
+
+      cursorX = event.clientX;
+      cursorY = event.clientY;
+      if (frame === null) {
+        frame = window.requestAnimationFrame(moveClouds);
+      }
+    }, { passive: true });
+
+    document.documentElement.addEventListener("pointerleave", settleClouds);
+    window.addEventListener("blur", settleClouds);
+    canDrift.addEventListener("change", settleClouds);
+  }
+
   function scrollArtStrip(event) {
     if (!event.cancelable || event.defaultPrevented || event.ctrlKey || event.shiftKey) {
       return;
@@ -76,9 +136,14 @@
   });
 
   rotatePageText(false);
+  if (homeSky) {
+    rotateHomeSky();
+    enableCloudDrift();
+  }
   window.addEventListener("pageshow", function (event) {
     if (event.persisted) {
       rotatePageText(true);
+      rotateHomeSky();
     }
   });
 }());

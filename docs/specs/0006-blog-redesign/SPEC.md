@@ -42,6 +42,8 @@ Tracking issue [GH-188](https://github.com/jamesonstone/jamesonstone.github.io/i
 - [Art posts](../0007-art-posts/SPEC.md) extends the homepage rotation and replaces the Paintings navigation link with a shared Art entry point.
 - [The Print Shop](https://github.com/jamesonstone/jamesonstone.github.io/issues/287) puts the rotating artwork on a mounted print beside the lead essay. Use the existing artwork so returning readers see different work from the collection. Put the print immediately after the lead essay on smaller screens so art gets a visible place before the rest of the reading list. Keep five posts in publication order and keep the newest title visually dominant.
 - Use a full-print link so the image and caption open the same work. Lift and straighten the print on pointer hover and keyboard focus. Keep the mounted presentation and visible focus indication when the reader prefers reduced motion.
+- [Future Index](https://github.com/jamesonstone/jamesonstone.github.io/issues/289) replaces the mounted print with an angular art frame and moves the other recent posts into a full-width index with a dedicated date and topic column. Keep the newest essay as the largest type, lead with it on every screen, and keep the art directly after it in reading order.
+- Pair each cloud image with its own homepage colors. Select one local image per page entry and use tab storage to avoid immediate repeats. Let fine pointers move the background softly across the entire homepage. Keep the background static on touch and with reduced motion. Keep text contrast and all navigation independent of the cloud layer.
 
 ## DISCOVERIES
 
@@ -54,6 +56,8 @@ The site validator checks homepage order and timestamps, the linked archive illu
 The header emoji has a JavaScript regression test for page entry, browser-history restoration, and unavailable session storage. Browser checks cover the shared header and static fallback.
 
 For The Print Shop, the normal Jekyll build and site validator confirm that all five posts remain in publication order across the two groups. Chromium confirmed the desktop hierarchy, the lead–art–recent posts order on phones, stable pointer hover, visible keyboard focus and activation, reduced motion, art rotation on reload and history restoration, and the linked no-JavaScript fallback.
+
+For Future Index, the Jekyll build and validator confirmed the five-post feed and preserved artwork fallback. Chromium verified that reloads and history restoration change the sky, each new page requests one cloud image, pointer movement shifts the clouds across content sections, and the scene stays still with reduced motion and touch. Layout checks covered widths from 320 to 1440 pixels. The three local WebP backgrounds are ImageGen studies of blue cirrus, sea-glass wisps, and lilac altocumulus, with optimized files under `assets/images/home/`.
 
 ## OUTCOME
 

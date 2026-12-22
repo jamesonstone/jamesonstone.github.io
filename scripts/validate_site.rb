@@ -782,7 +782,7 @@ def assert_home_latest_posts(html, posts)
   fail_with("home must show #{expected.size} recent posts") unless rows.size == expected.size
 
   rows.zip(expected).each_with_index do |((attrs, body), post), index|
-    links = body.scan(%r{<h[23]\b[^>]*>\s*<a\b([^>]*)>}m).flatten
+    links = body.scan(%r{<h[13]\b[^>]*>\s*<a\b([^>]*)>}m).flatten
     routes = links.map { |link| html_attribute(link, "href") }
     unless routes == [relative_site_url(post[:route])]
       fail_with("home recent post #{index + 1} must link to #{post[:route]}")
