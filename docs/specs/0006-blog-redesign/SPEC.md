@@ -40,6 +40,8 @@ Tracking issue [GH-188](https://github.com/jamesonstone/jamesonstone.github.io/i
 - [GH-195](https://github.com/jamesonstone/jamesonstone.github.io/issues/195) restores the decorative emoji that appeared before the site name. It changes on page entry and browser-history restoration, as it did before the redesign.
 
 - [Art posts](../0007-art-posts/SPEC.md) extends the homepage rotation and replaces the Paintings navigation link with a shared Art entry point.
+- [The Print Shop](https://github.com/jamesonstone/jamesonstone.github.io/issues/287) puts the rotating artwork on a mounted print beside the lead essay. Use the existing artwork so returning readers see different work from the collection. Put the print immediately after the lead essay on smaller screens so art gets a visible place before the rest of the reading list. Keep five posts in publication order and keep the newest title visually dominant.
+- Use a full-print link so the image and caption open the same work. Lift and straighten the print on pointer hover and keyboard focus. Keep the mounted presentation and visible focus indication when the reader prefers reduced motion.
 
 ## DISCOVERIES
 
@@ -50,6 +52,8 @@ Recent posts already carry publication times with time-zone offsets. Jekyll expo
 The site validator checks homepage order and timestamps, the linked archive illustration, complete yearly archive rows, and article metadata. An isolated build with two posts on the same date placed the later post first and excluded drafts and unpublished posts. A baseline comparison found 88 matching article bodies, routes, social and canonical tags, and archive entries, plus 20 matching RSS entries. Browser checks cover desktop and mobile navigation, focus, reduced motion, and static browsing.
 
 The header emoji has a JavaScript regression test for page entry, browser-history restoration, and unavailable session storage. Browser checks cover the shared header and static fallback.
+
+For The Print Shop, the normal Jekyll build and site validator confirm that all five posts remain in publication order across the two groups. Chromium confirmed the desktop hierarchy, the lead–art–recent posts order on phones, stable pointer hover, visible keyboard focus and activation, reduced motion, art rotation on reload and history restoration, and the linked no-JavaScript fallback.
 
 ## OUTCOME
 
