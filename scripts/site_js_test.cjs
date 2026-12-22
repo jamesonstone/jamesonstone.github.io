@@ -141,21 +141,26 @@ test("the homepage selects a sky when session storage is unavailable", () => {
 });
 
 test("fine pointer moves coalesce and use the latest coordinates", () => {
-  const first = loadPage({}, [], { homepage: true });
-  const resting = new Map(first.properties);
-  first.move(100, 100);
-  first.move(800, 600);
-  assert.deepEqual(first.properties, resting);
-  assert.equal(first.flushFrames(), 1);
-  assert.notDeepEqual(first.properties, resting);
+  const page = loadPage({}, [], { homepage: true });
+  page.move(100, 100);
+  page.move(750, 600);
+  assert.equal(page.properties.size, 0);
+  assert.equal(page.flushFrames(), 1);
+  assert.deepEqual(Object.fromEntries(page.properties), {
+    "--cloud-x": "26px",
+    "--cloud-y": "18px",
+    "--cloud-focus-x": "750px",
+    "--cloud-focus-y": "600px",
+  });
 
-  const second = loadPage({}, [], { homepage: true });
-  second.move(800, 600);
-  assert.equal(second.flushFrames(), 1);
-  assert.deepEqual(first.properties, second.properties);
-  for (const property of ["--cloud-x", "--cloud-y", "--cloud-focus-x", "--cloud-focus-y"]) {
-    assert.ok(first.properties.get(property));
-  }
+  page.move(250, 200);
+  assert.equal(page.flushFrames(), 1);
+  assert.deepEqual(Object.fromEntries(page.properties), {
+    "--cloud-x": "-26px",
+    "--cloud-y": "-18px",
+    "--cloud-focus-x": "250px",
+    "--cloud-focus-y": "200px",
+  });
 });
 
 test("touch events and disabled motion keep the sky still", () => {
