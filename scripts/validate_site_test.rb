@@ -713,7 +713,8 @@ class ValidateSiteTest < Minitest::Test
 
     home_rows = posts.first(5).each_with_index.map do |(date, route, title, category, _archive), index|
       featured = index.zero? ? ' class="home-featured"' : ""
-      %(<li#{featured}><h2><a href="#{route}">#{title}</a></h2>#{post_summary(date.iso8601, category)}</li>)
+      heading = index.zero? ? "h1" : "h3"
+      %(<li#{featured}><#{heading}><a href="#{route}">#{title}</a></#{heading}>#{post_summary(date.iso8601, category)}</li>)
     end
     home_lists = %(<ol class="post-list--home">#{home_rows.first}</ol>)
     if home_rows.size > 1

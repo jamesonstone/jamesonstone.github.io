@@ -5,26 +5,22 @@ permalink: /
 home: true
 ---
 
+<div class="home-clouds" aria-hidden="true"></div>
 <div class="home-page">
-  <section class="home-writing" aria-labelledby="latest-posts">
-    <div class="home-section-heading">
-      <h1 id="latest-posts">Latest posts</h1>
-      <a href="{{ '/blog/' | relative_url }}">All posts</a>
-    </div>
+  <section class="home-writing" aria-labelledby="latest-post">
+    {% if site.posts.size == 0 %}
+    <h1 id="latest-post">Latest posts</h1>
+    {% endif %}
     <ol class="post-list post-list--home" role="list">
       {% if site.posts.size > 0 %}
       <li class="home-featured">
-        {% include home-post.html post=site.posts.first %}
+        {% include home-post.html post=site.posts.first featured=true %}
       </li>
       {% endif %}
     </ol>
   </section>
 
-  <section class="home-gallery" aria-labelledby="home-art">
-    <div class="home-section-heading">
-      <h2 id="home-art">Art</h2>
-      <a href="{{ '/art/' | relative_url }}">All art</a>
-    </div>
+  <section class="home-gallery" aria-label="Art">
     {% assign art_posts = site.posts | where_exp: 'post', 'post.art_images.size > 0' %}
     <figure class="home-art">
       <script>
@@ -115,10 +111,10 @@ home: true
             if (insert) {
               document.write(
                 '<a class="home-art-link" href="' + escapeAttr(url) + '" aria-label="' + escapeAttr(label) + '">' +
-                  '<span class="home-art-paper">' +
+                  '<span class="home-art-frame">' +
                     '<img src="' + escapeAttr(artwork.src) + '" alt="' + escapeAttr(artwork.alt) + '" width="' + width + '" height="' + height + '">' +
-                    '<span class="home-art-caption">' + escapeText(artwork.title) + '</span>' +
                   '</span>' +
+                  '<span class="home-art-caption">' + escapeText(artwork.title) + '</span>' +
                 '</a>'
               );
             } else {
@@ -147,24 +143,31 @@ home: true
       </script>
       <noscript>
         <a class="home-art-link" href="{{ '/paintings/' | relative_url }}" aria-label="Explore paintings: Continuity of Complexity">
-          <span class="home-art-paper">
+          <span class="home-art-frame">
             <img src="{{ '/assets/images/paintings/continuity-home.jpg' | relative_url }}" alt="Blue, white, and charcoal brushstrokes in Continuity of Complexity" width="1100" height="825">
-            <span class="home-art-caption">Continuity of Complexity</span>
           </span>
+          <span class="home-art-caption">Continuity of Complexity</span>
         </a>
       </noscript>
     </figure>
+    <a class="home-art-index-link" href="{{ '/art/' | relative_url }}">All art <span aria-hidden="true">↗</span></a>
   </section>
 
-  {% if site.posts.size > 1 %}
-  <ol class="post-list post-list--home home-more-posts" start="2" role="list" aria-label="More recent posts">
-    {% for post in site.posts offset: 1 limit: 4 %}
-    <li>
-      {% include home-post.html post=post %}
-    </li>
-    {% endfor %}
-  </ol>
-  {% endif %}
+  <section class="home-post-index" aria-labelledby="latest-posts">
+    <div class="home-section-heading">
+      <h2 id="latest-posts">Latest posts</h2>
+      <a href="{{ '/blog/' | relative_url }}">All posts <span aria-hidden="true">↗</span></a>
+    </div>
+    {% if site.posts.size > 1 %}
+    <ol class="post-list post-list--home home-more-posts" start="2" role="list">
+      {% for post in site.posts offset: 1 limit: 4 %}
+      <li>
+        {% include home-post.html post=post %}
+      </li>
+      {% endfor %}
+    </ol>
+    {% endif %}
+  </section>
 
   <aside class="home-projects" id="site-family" aria-labelledby="home-projects">
     <h2 id="home-projects">Projects</h2>
