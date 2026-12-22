@@ -714,8 +714,12 @@ class ValidateSiteTest < Minitest::Test
     home_rows = posts.first(5).each_with_index.map do |(date, route, title, category, _archive), index|
       featured = index.zero? ? ' class="home-featured"' : ""
       %(<li#{featured}><h2><a href="#{route}">#{title}</a></h2>#{post_summary(date.iso8601, category)}</li>)
-    end.join
-    write_site_file(root, "index.html", website_html("Jameson Stone", body: %(<ol class="post-list--home">#{home_rows}</ol>)))
+    end
+    home_lists = %(<ol class="post-list--home">#{home_rows.first}</ol>)
+    if home_rows.size > 1
+      home_lists += %(<ol class="post-list--home home-more-posts" start="2">#{home_rows.drop(1).join}</ol>)
+    end
+    write_site_file(root, "index.html", website_html("Jameson Stone", body: home_lists))
 
     archive = posts.group_by { |date, *| date.year }.map do |year, entries|
       rows = entries.map do |date, route, title, category, legacy|
