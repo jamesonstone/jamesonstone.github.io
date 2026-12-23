@@ -17,6 +17,7 @@ Put the AGI in the bag, bro.
 
 ## Latest Posts
 
+- [Don't Let Someone Else Make It Scary](https://jamesonstone.io/blog/2026/12/23/dont-let-someone-else-make-it-scary.html): Fear of AI often arrives as a retelling. Understand the thing yourself, and decide what you actually fear.
 - [The Hammer in the Hand of a Master Builder](https://jamesonstone.io/blog/2026/12/23/the-hammer-in-the-hand-of-a-master-builder.html): Plain-English agents changed who can swing the tool. They did not flatten the difference between swinging it and knowing what you are building.
 - [A Camel is a Horse By Committee](https://jamesonstone.io/blog/2026/12/22/a-camel-is-a-horse-by-committee.html): The best software systems have one owner, one deep thinker, and one implementer, often the same person.
 - [Visual Agent Memory IV: Measured Economics and Honest Limits](https://jamesonstone.io/blog/2026/12/22/visual-agent-memory-measured-economics-and-honest-limits.html): Disk benchmarks, two-stage vision token economics, and honest limits of a 512x512 layered trajectory surface against SQLite and TSV.
