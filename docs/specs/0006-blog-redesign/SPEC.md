@@ -66,7 +66,7 @@ For GH-293, the original cirrus and lilac scenes take on the mockup's violet-pin
 
 The site validator checks the lead story and recent posts in rendered document order. Chromium verified the original mockup width, art overlap on desktop, the stacked phone layout, and a white post index from 320 to 1440 pixels. Rotation and the static art and sky fallbacks work, and cursor movement stops moving the clouds when it reaches the white area or reduced motion is enabled.
 
-For GH-297, the Jekyll build, site validator, and project tests passed. Chromium verified the four pages from 320 to 1440 pixels, the Art gallery at 1920 pixels, blog year links, native gallery scrolling with keyboard, mouse, touch, and JavaScript disabled, and About footnote navigation and return links. The machine-content test verifies that the About illustration renders as Markdown and that the bio links to its published art post.
+For GH-297, the Jekyll build, site validator, and project tests passed. Chromium verified the four pages from 320 to 1440 pixels, the Art gallery at 1920 pixels, blog year links, native gallery scrolling with keyboard, mouse, touch, and JavaScript disabled, and About footnote navigation and return links. The machine-content test verifies that the styled About illustration retains its own link to the published art post in both exports and that the Projects masthead preserves its existing fragment URL.
 
 ## OUTCOME
 

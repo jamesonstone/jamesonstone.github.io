@@ -5,14 +5,20 @@
 {%- capture frontmatter -%}---{{ metadata }}---{%- endcapture -%}
 {%- assign body = include.source | remove_first: frontmatter -%}
 {%- endif -%}
-{%- assign pieces = body | split: '<a href="' -%}
+{%- assign pieces = body | split: '<a ' -%}
 {%- capture linked_body -%}
 {{- pieces | first -}}
 {%- for piece in pieces offset: 1 -%}
-{%- assign url = piece | split: '"' | first -%}
-{%- assign rest = piece | remove_first: url | remove_first: '">' -%}
+{%- assign tag = piece | split: '>' | first -%}
+{%- assign attributes = tag | prepend: ' ' -%}
+{%- assign rest = piece | remove_first: tag | remove_first: '>' -%}
+{%- if attributes contains ' href="' and rest contains '</a>' -%}
+{%- assign url = attributes | split: ' href="' | last | split: '"' | first -%}
 {%- assign label = rest | split: '</a>' | first -%}
-[{{ label }}]({{ url }}) {{ rest | remove_first: label | remove_first: '</a>' }}
+[{{ label | normalize_whitespace }}]({{ url }}) {{ rest | remove_first: label | remove_first: '</a>' }}
+{%- else -%}
+<a {{ piece }}
+{%- endif -%}
 {%- endfor -%}
 {%- endcapture -%}
 {%- assign pieces = linked_body | split: '<img' -%}

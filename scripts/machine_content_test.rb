@@ -63,8 +63,12 @@ class MachineContentTest < Minitest::Test
       assert_includes full, "[Art index](https://jamesonstone.io/art/)"
       about = full[/Source: https:\/\/jamesonstone\.io\/about\/\n(.*?)\n## Reasoning Machines\n/m, 1]
       assert about, "expected a public About section"
-      assert_match(%r{^ {0,3}!\[[^\]]+\]\(https://jamesonstone\.io/assets/images/art/keep-it-lit-shelter-the-flame\.webp\)$}, about)
-      assert_includes about, "[keep it lit](https://jamesonstone.io/blog/2026/12/10/keep-it-lit.html)"
+      image_url = "https://jamesonstone.io/assets/images/art/keep-it-lit-shelter-the-flame.webp"
+      art_post_url = "https://jamesonstone.io/blog/2026/12/10/keep-it-lit.html"
+      assert_match(/^ {0,3}\[\s*!\[[^\]]+\]\(#{Regexp.escape(image_url)}\)\s*keep it lit\s*\]\(#{Regexp.escape(art_post_url)}\)\s*$/, about)
+      assert_includes about, "[keep it lit](#{art_post_url})"
+      projects = File.read(File.join(root, "_site", "projects", "index.html"))
+      assert_match(/<header[^>]*\bid="projects"[^>]*>\s*<h1>Projects<\/h1>/, projects)
       %w[ghost cat].each do |subject|
         assert_includes full, "https://jamesonstone.io/assets/images/art/rubber-hose-#{subject}.webp"
       end

@@ -5,7 +5,7 @@ permalink: /projects/
 projects_index: true
 ---
 
-<header class="section-masthead">
+<header class="section-masthead" id="projects">
   <h1>Projects</h1>
   <p>Public projects are things you can open and use. Code projects are source repositories, CLIs, and workflow tools. I keep them separate here so each list stays easy to scan.</p>
 </header>
