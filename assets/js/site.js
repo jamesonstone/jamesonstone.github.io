@@ -1,7 +1,7 @@
 (function () {
   var safeHeaderEmojis = ["✨", "📚", "📝", "💡", "🎨", "🧭", "🌿", "☕", "🪐", "💎"];
   var homeTaglines = ["Just put the AGI in the bag, bro.", "p(doom) = 0", "Let 👏 the 👏 RSI 👏 cook 👏", "model safety is an engineering problem", "model alignment to wat tho ????"];
-  var homeSkies = ["cirrus", "mint", "blush"];
+  var homeSkies = ["cirrus", "blush", "sunset"];
   var homeSkyKey = "jamesonstone.homeSky";
   var homeSky = document.querySelector("[data-home-sky]");
 
@@ -83,13 +83,21 @@
         return;
       }
 
-      homeSky.style.setProperty("--cloud-x", ((cursorX / window.innerWidth - 0.5) * 104) + "px");
-      homeSky.style.setProperty("--cloud-y", ((cursorY / window.innerHeight - 0.5) * 72) + "px");
-      homeSky.style.setProperty("--cloud-focus-x", cursorX + "px");
-      homeSky.style.setProperty("--cloud-focus-y", cursorY + "px");
+      var bounds = homeSky.getBoundingClientRect();
+      var x = cursorX - bounds.left;
+      var y = cursorY - bounds.top;
+      if (x < 0 || x >= bounds.width || y < 0 || y >= bounds.height) {
+        settleClouds();
+        return;
+      }
+
+      homeSky.style.setProperty("--cloud-x", ((x / bounds.width - 0.5) * 104) + "px");
+      homeSky.style.setProperty("--cloud-y", ((y / bounds.height - 0.5) * 72) + "px");
+      homeSky.style.setProperty("--cloud-focus-x", x + "px");
+      homeSky.style.setProperty("--cloud-focus-y", y + "px");
     }
 
-    window.addEventListener("pointermove", function (event) {
+    homeSky.addEventListener("pointermove", function (event) {
       if (!canDrift.matches || event.pointerType === "touch") {
         return;
       }
@@ -101,7 +109,7 @@
       }
     }, { passive: true });
 
-    document.documentElement.addEventListener("pointerleave", settleClouds);
+    homeSky.addEventListener("pointerleave", settleClouds);
     window.addEventListener("blur", settleClouds);
     canDrift.addEventListener("change", settleClouds);
   }

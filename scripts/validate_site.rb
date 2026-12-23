@@ -774,11 +774,17 @@ def assert_home_hero(html)
 end
 
 def assert_home_latest_posts(html, posts)
-  lists = class_regions(html, "ol", "post-list--home")
-  fail_with("home missing latest posts list") if lists.empty?
-
-  rows = lists.flat_map { |_attrs, list| list.scan(%r{<li\b([^>]*)>(.*?)</li>}m) }
   expected = posts.first(HOME_LATEST_POST_LIMIT)
+  rows = html.scan(%r{<(article|ol)\b([^>]*)>(.*?)</\1>}m).flat_map do |tag, attrs, body|
+    classes = html_attribute(attrs, "class").to_s.split
+    if tag == "article" && classes.include?("home-featured")
+      [[attrs, body]]
+    elsif tag == "ol" && classes.include?("post-list--home")
+      body.scan(%r{<li\b([^>]*)>(.*?)</li>}m)
+    else
+      []
+    end
+  end
   fail_with("home must show #{expected.size} recent posts") unless rows.size == expected.size
 
   rows.zip(expected).each_with_index do |((attrs, body), post), index|

@@ -5,20 +5,13 @@ permalink: /
 home: true
 ---
 
-<div class="home-clouds" aria-hidden="true"></div>
-<div class="home-page">
-  <section class="home-writing" aria-labelledby="latest-post">
-    {% if site.posts.size == 0 %}
+<section class="home-hero" aria-labelledby="latest-post" data-home-sky>
+  <div class="home-clouds" aria-hidden="true"></div>
+  {% if site.posts.size > 0 %}
+    {% include home-post.html post=site.posts.first featured=true %}
+  {% else %}
     <h1 id="latest-post">Latest posts</h1>
-    {% endif %}
-    <ol class="post-list post-list--home" role="list">
-      {% if site.posts.size > 0 %}
-      <li class="home-featured">
-        {% include home-post.html post=site.posts.first featured=true %}
-      </li>
-      {% endif %}
-    </ol>
-  </section>
+  {% endif %}
 
   <section class="home-gallery" aria-label="Art">
     {% assign art_posts = site.posts | where_exp: 'post', 'post.art_images.size > 0' %}
@@ -108,11 +101,12 @@ home: true
             var height = artwork.height || 825;
             var url = artwork.url || gallery;
             var label = (artwork.url ? "Read art post: " : "Explore paintings: ") + artwork.title;
+            var contain = width * 3 < height * 4 || width > height * 2;
             if (insert) {
               document.write(
                 '<a class="home-art-link" href="' + escapeAttr(url) + '" aria-label="' + escapeAttr(label) + '">' +
                   '<span class="home-art-frame">' +
-                    '<img src="' + escapeAttr(artwork.src) + '" alt="' + escapeAttr(artwork.alt) + '" width="' + width + '" height="' + height + '">' +
+                    '<img src="' + escapeAttr(artwork.src) + '" alt="' + escapeAttr(artwork.alt) + '" width="' + width + '" height="' + height + '"' + (contain ? ' data-contain' : '') + '>' +
                   '</span>' +
                   '<span class="home-art-caption">' + escapeText(artwork.title) + '</span>' +
                 '</a>'
@@ -125,6 +119,7 @@ home: true
               image.setAttribute("height", height);
               image.setAttribute("alt", artwork.alt);
               image.setAttribute("src", artwork.src);
+              image.toggleAttribute("data-contain", contain);
               link.setAttribute("href", url);
               link.setAttribute("aria-label", label);
               link.querySelector(".home-art-caption").textContent = artwork.title;
@@ -150,13 +145,15 @@ home: true
         </a>
       </noscript>
     </figure>
-    <a class="home-art-index-link" href="{{ '/art/' | relative_url }}">All art <span aria-hidden="true">↗</span></a>
   </section>
+</section>
 
+<div class="home-page">
   <section class="home-post-index" aria-labelledby="latest-posts">
     <div class="home-section-heading">
       <h2 id="latest-posts">Latest posts</h2>
-      <a href="{{ '/blog/' | relative_url }}">All posts <span aria-hidden="true">↗</span></a>
+      <a href="{{ '/blog/' | relative_url }}">All posts</a>
+      <a href="{{ '/art/' | relative_url }}">All art</a>
     </div>
     {% if site.posts.size > 1 %}
     <ol class="post-list post-list--home home-more-posts" start="2" role="list">

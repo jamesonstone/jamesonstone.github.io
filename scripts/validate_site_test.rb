@@ -485,6 +485,21 @@ class ValidateSiteTest < Minitest::Test
     end
   end
 
+  def test_home_featured_article_must_precede_post_index
+    with_site_fixture do |root|
+      path = File.join(root, "_site", "index.html")
+      html = File.read(path)
+      reordered = html.sub(%r{(<article class="home-featured">.*?</article>)(<ol class="post-list--home home-more-posts".*?</ol>)}m, '\2\1')
+      refute_equal html, reordered
+      File.write(path, reordered)
+
+      _stdout, stderr, status = run_validator(root)
+
+      refute status.success?
+      assert_includes stderr, "home recent post 1 must link to #{FIXTURE_NEWEST_POST}"
+    end
+  end
+
   def test_public_lists_exclude_unpublished_posts_and_posts_scheduled_after_the_build
     with_site_fixture do |root|
       {
@@ -712,15 +727,18 @@ class ValidateSiteTest < Minitest::Test
     end.sort_by { |date, route, *| [date, route] }.reverse
 
     home_rows = posts.first(5).each_with_index.map do |(date, route, title, category, _archive), index|
-      featured = index.zero? ? ' class="home-featured"' : ""
-      heading = index.zero? ? "h1" : "h3"
-      %(<li#{featured}><#{heading}><a href="#{route}">#{title}</a></#{heading}>#{post_summary(date.iso8601, category)}</li>)
+      summary = post_summary(date.iso8601, category)
+      if index.zero?
+        %(<article class="home-featured"><h1><a href="#{route}">#{title}</a></h1>#{summary}</article>)
+      else
+        %(<li><h3><a href="#{route}">#{title}</a></h3>#{summary}</li>)
+      end
     end
-    home_lists = %(<ol class="post-list--home">#{home_rows.first}</ol>)
+    home_content = home_rows.first.to_s
     if home_rows.size > 1
-      home_lists += %(<ol class="post-list--home home-more-posts" start="2">#{home_rows.drop(1).join}</ol>)
+      home_content += %(<ol class="post-list--home home-more-posts" start="2">#{home_rows.drop(1).join}</ol>)
     end
-    write_site_file(root, "index.html", website_html("Jameson Stone", body: home_lists))
+    write_site_file(root, "index.html", website_html("Jameson Stone", body: home_content))
 
     archive = posts.group_by { |date, *| date.year }.map do |year, entries|
       rows = entries.map do |date, route, title, category, legacy|
