@@ -10,7 +10,7 @@ Use warm white for the reading surface and dark ink for type, including large li
 
 The homepage opens with oversized black type on a violet-pink sky. The artwork aligns beside the lead excerpt and overlaps the transition into the solid white post index. On narrow screens, stack the lead essay, artwork, and post index. Keep the clouds within the top band and respect the system reduced-motion preference.
 
-Blog, Art, Projects, and About share the homepage's heavy type, wide header, white background, and coral accents. Their colored mastheads introduce the page's content. Keep the archive easy to scan, let artwork dominate its gallery, and make the featured project links visible on every screen. Set About's footnotes beside the biography on wide screens and below it on phones.
+Blog, Art, Projects, Reasoning Machines, and About share the homepage's heavy type, wide header, white background, and coral accents. Their colored mastheads introduce the page's content. Keep the archive easy to scan, let artwork dominate its gallery, and make the featured project links visible on every screen. Use the Projects card style for the Reasoning Machines directory and give research tools their own section. Set About's footnotes beside the biography on wide screens and below it on phones.
 
 ## Colors
 

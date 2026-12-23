@@ -75,14 +75,8 @@ class MachineContentTest < Minitest::Test
         assert_includes full, "https://jamesonstone.io/assets/images/art/rubber-hose-#{subject}.webp"
       end
       assert_art_previews(File.join(root, "_site"))
-      %w[reasoningmachines.co github.com/appliedsymbolics ambientos.dev opencarrier.dev
-         openvital.co limina-dev.github.io github.com/spectral7-ltd
-         scout.jamesonstone.io narrowband.jamesonstone.io].each do |host|
-        assert_includes full, "https://#{host}"
-      end
-      inexo_link = "[InExo AI](https://inexo.ai/)"
-      assert_includes full, inexo_link
-      assert_includes File.read(File.join(root, "_site", "llms.txt")), inexo_link
+      assert_reasoning_machines_directory(File.join(root, "_site"), full)
+      assert_includes File.read(File.join(root, "_site", "llms.txt")), "[InExo AI](https://inexo.ai/)"
       assert_includes full, "The Internet was Always Just a Transport Layer"
       index = File.read(File.join(root, "_site", "index.html"))
       assert_includes index, 'id="site-family"'
@@ -124,14 +118,6 @@ class MachineContentTest < Minitest::Test
       expertise = File.read(File.join(root, "_site", "blog", "2026", "11", "04", "expertise-is-learned-structure.html"))
       assert_match(/property="og:description" content="Expertise is learned structure\./, expertise)
       refute_match(/property="og:description" content="tl;dr:/, expertise)
-      page = File.read(File.join(root, "_site", "reasoning-machines", "index.html"))
-      assert_includes page, '<h1 id="reasoning-machines">Reasoning Machines</h1>'
-      assert_includes page, 'href="/llms.txt" aria-label='
-      assert_includes page, 'href="/full-llms.txt" aria-label='
-      assert_includes page, 'rel="describedby"'
-      refute_includes page, '<pre'
-      assert_includes page, '<a href="https://reasoningmachines.co/">Reasoning Machines</a>'
-      assert_includes page, '<a href="https://inexo.ai/">InExo AI</a>'
       metrics = File.read(File.join(root, "_site", "metrics", "index.html"))
       assert_includes metrics, 'name="robots" content="noindex, nofollow"'
       refute_includes metrics, 'http-equiv="refresh"'
@@ -167,6 +153,38 @@ class MachineContentTest < Minitest::Test
   end
 
   private
+
+  def assert_reasoning_machines_directory(site, full)
+    directory = File.read(File.join(site, "reasoning-machines", "index.html"))
+    assert_match(/<header class="section-masthead" id="reasoning-machines">\s*<h1>Reasoning Machines<\/h1>/, directory)
+    assert_includes directory, 'href="/reasoning-machines/" aria-current="page"'
+    assert_includes directory, 'href="/llms.txt" aria-label='
+    assert_includes directory, 'href="/full-llms.txt" aria-label='
+    assert_includes directory, 'rel="describedby"'
+    refute_includes directory, '<pre'
+
+    section = full[%r{^Source: https://jamesonstone\.io/reasoning-machines/$\n(.*?)^## Projects$}m, 1]
+    assert section, "expected a public Reasoning Machines section"
+    assert_includes section, "## Studio and organizations"
+    assert_includes section, "## Research tools"
+    {
+      "Reasoning Machines" => "https://reasoningmachines.co/",
+      "Applied Symbolics" => "https://github.com/appliedsymbolics",
+      "Ambient OS" => "https://ambientos.dev/",
+      "OpenCarrier" => "https://opencarrier.dev/",
+      "OpenVital" => "https://openvital.co/",
+      "InExo AI" => "https://inexo.ai/",
+      "LiminaDev" => "https://limina-dev.github.io/",
+      "Spectral7" => "https://github.com/spectral7-ltd",
+      "Scout" => "https://scout.jamesonstone.io/",
+      "Narrowband" => "https://narrowband.jamesonstone.io/",
+      "All projects & source code" => "https://jamesonstone.io/projects/"
+    }.each do |label, url|
+      assert_includes section, "[#{label}](#{url})"
+      browser_url = url.delete_prefix("https://jamesonstone.io")
+      assert_includes directory, %(href="#{browser_url}")
+    end
+  end
 
   def assert_art_previews(site)
     art = File.read(File.join(site, "art", "index.html"))

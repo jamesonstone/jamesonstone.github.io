@@ -76,7 +76,11 @@
   --section-end: #f7d9ee;
 }
 
-.is-projects-index .site-main > h2 {
+.is-reasoning-machines-index {
+  --project-card-min: 24rem;
+}
+
+:is(.is-projects-index, .is-reasoning-machines-index) .site-main > h2 {
   margin: clamp(2.15rem, 5vw, 4.25rem) 0 1rem;
   width: fit-content;
   border-bottom: 0.23rem solid var(--section-marker);
@@ -86,32 +90,32 @@
   letter-spacing: -0.04em;
 }
 
-.is-projects-index .project-list {
+.is-section-index .project-list {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
   gap: 0 clamp(1.25rem, 3vw, 2.5rem);
   margin-bottom: 0;
 }
 
-.is-projects-index .project-list > li {
+.is-section-index .project-list > li {
   min-width: 0;
   border-top: 1px solid var(--line);
   font-size: 1rem;
   overflow-wrap: anywhere;
 }
 
-.is-projects-index .project-list--featured {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+.is-section-index .project-list--featured {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--project-card-min, 19rem)), 1fr));
   gap: clamp(0.85rem, 2vw, 1.4rem);
 }
 
-.is-projects-index .project-list--featured > li {
+.is-section-index .project-list--featured > li {
   display: flex;
   padding: clamp(1.15rem, 2.6vw, 2rem);
   border-top: 0.23rem solid #a68eec;
   background: #f5f0ff;
 }
 
-.is-projects-index .project-list--featured > li:nth-child(2n) {
+.is-section-index .project-list--featured > li:nth-child(2n) {
   border-color: #eaa3cf;
   background: #fff0f8;
 }
@@ -123,19 +127,19 @@
   gap: 0.65rem;
 }
 
-.is-projects-index .project-entry h3 {
+.is-section-index :is(.project-entry h3, .site-family-list > li > strong) {
   font-size: clamp(1.8rem, 3.4vw, 2.9rem);
   font-weight: 850;
   line-height: 1;
   letter-spacing: -0.04em;
 }
 
-.is-projects-index .project-entry h3 a {
+.is-section-index .project-entry h3 a {
   color: var(--text);
   text-decoration-color: transparent;
 }
 
-.is-projects-index .project-entry h3 a:is(:hover, :focus-visible) {
+.is-section-index .project-entry h3 a:is(:hover, :focus-visible) {
   color: var(--accent);
   text-decoration-color: currentColor;
 }
@@ -151,6 +155,14 @@
   font-weight: 650;
 }
 
+.site-family-list > li {
+  flex-direction: column;
+}
+
+.site-family-list p {
+  margin: 0.65rem 0 0;
+}
+
 @media (max-width: 27rem) {
   .is-section-index .site-nav {
     gap: 0.2rem 0.68rem;
@@ -158,11 +170,11 @@
 }
 
 @media (prefers-reduced-motion: no-preference) and (hover: hover) {
-  .is-projects-index .project-list--featured > li {
+  .is-section-index .project-list--featured > li {
     transition: background-color 180ms ease, border-color 180ms ease;
   }
 
-  .is-projects-index .project-list--featured > li:has(a:is(:hover, :focus-visible)) {
+  .is-section-index .project-list--featured > li:has(a:is(:hover, :focus-visible)) {
     border-color: var(--section-marker);
     background: #f1e5ff;
   }
