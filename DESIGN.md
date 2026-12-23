@@ -8,7 +8,7 @@ description: Warm white, dark ink, and muted bronze for a writing-led personal s
 
 Use warm white for the reading surface and dark ink for type, including large linked headlines. Use muted bronze for smaller links, underlines, focus, and active navigation. Let spacing and thin rules establish hierarchy. The site's paintings and essay illustrations provide the color and texture.
 
-The Future Index homepage uses indigo type, cool sky colors, and a bright rule above the post index. Local cloud imagery sits behind the text at low contrast. The lead title stays above the artwork on narrow screens. Keep motion subtle and respect the system reduced-motion preference.
+The homepage opens with oversized black type on a violet-pink sky. The artwork aligns beside the lead excerpt and overlaps the transition into the solid white post index. On narrow screens, stack the lead essay, artwork, and post index. Keep the clouds within the top band and respect the system reduced-motion preference.
 
 ## Colors
 

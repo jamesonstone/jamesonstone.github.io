@@ -11,8 +11,11 @@ const skyStorageKey = "jamesonstone.homeSky";
 function loadPage(storage, strips = [], { homepage = false, canMove = true } = {}) {
   const emoji = { textContent: "✨" };
   const properties = new Map();
+  const skyListeners = new Map();
   const sky = {
     dataset: { homeSky: "" },
+    addEventListener: (type, listener) => skyListeners.set(type, listener),
+    getBoundingClientRect: () => ({ left: 40, top: 100, width: 800, height: 400 }),
     style: {
       setProperty: (name, value) => properties.set(name, value),
       removeProperty: (name) => properties.delete(name),
@@ -61,8 +64,14 @@ function loadPage(storage, strips = [], { homepage = false, canMove = true } = {
     sky,
     properties,
     move: (clientX, clientY, pointerType = "mouse") => {
-      windowListeners.get("pointermove")?.({ clientX, clientY, pointerType });
+      const event = { clientX, clientY, pointerType };
+      skyListeners.get("pointermove")?.(event);
+      windowListeners.get("pointermove")?.(event);
     },
+    moveOutside: (clientX, clientY) => {
+      windowListeners.get("pointermove")?.({ clientX, clientY, pointerType: "mouse" });
+    },
+    leaveSky: () => skyListeners.get("pointerleave")?.(),
     disableMotion() {
       motion.matches = false;
       motionListeners.get("change")?.(motion);
@@ -116,7 +125,7 @@ test("homepage loads and history restores select different skies", () => {
   };
   const first = loadPage(storage, [], { homepage: true });
   const original = first.sky.dataset.homeSky;
-  assert.ok(["cirrus", "mint", "blush"].includes(original));
+  assert.ok(["cirrus", "blush", "sunset"].includes(original));
   first.pageshow({ persisted: false });
   assert.equal(first.sky.dataset.homeSky, original);
 
@@ -135,44 +144,66 @@ test("the homepage selects a sky when session storage is unavailable", () => {
   const deny = () => { throw new Error("Session storage is unavailable"); };
   const { sky, pageshow } = loadPage({ getItem: deny, setItem: deny }, [], { homepage: true });
   const first = sky.dataset.homeSky;
-  assert.ok(["cirrus", "mint", "blush"].includes(first));
+  assert.ok(["cirrus", "blush", "sunset"].includes(first));
   pageshow({ persisted: true });
   assert.notEqual(sky.dataset.homeSky, first);
 });
 
-test("fine pointer moves coalesce and use the latest coordinates", () => {
+test("fine pointer moves coalesce and use coordinates relative to the hero", () => {
   const page = loadPage({}, [], { homepage: true });
-  page.move(100, 100);
-  page.move(750, 600);
+  page.move(140, 150);
+  page.move(640, 400);
   assert.equal(page.properties.size, 0);
   assert.equal(page.flushFrames(), 1);
   assert.deepEqual(Object.fromEntries(page.properties), {
     "--cloud-x": "26px",
     "--cloud-y": "18px",
-    "--cloud-focus-x": "750px",
-    "--cloud-focus-y": "600px",
+    "--cloud-focus-x": "600px",
+    "--cloud-focus-y": "300px",
   });
 
-  page.move(250, 200);
+  page.move(240, 200);
   assert.equal(page.flushFrames(), 1);
   assert.deepEqual(Object.fromEntries(page.properties), {
     "--cloud-x": "-26px",
     "--cloud-y": "-18px",
-    "--cloud-focus-x": "250px",
-    "--cloud-focus-y": "200px",
+    "--cloud-focus-x": "200px",
+    "--cloud-focus-y": "100px",
   });
+});
+
+test("cloud motion settles when the pointer leaves the hero and stays still outside it", () => {
+  const page = loadPage({}, [], { homepage: true });
+  page.move(640, 400);
+  assert.equal(page.flushFrames(), 1);
+  assert.equal(page.properties.size, 4);
+
+  page.move(240, 200);
+  page.leaveSky();
+  assert.equal(page.flushFrames(), 0);
+  assert.equal(page.properties.size, 0);
+
+  page.moveOutside(640, 550);
+  assert.equal(page.flushFrames(), 0);
+  assert.equal(page.properties.size, 0);
+
+  page.move(640, 400);
+  assert.equal(page.flushFrames(), 1);
+  page.move(640, 550);
+  assert.equal(page.flushFrames(), 1);
+  assert.equal(page.properties.size, 0);
 });
 
 test("touch events and disabled motion keep the sky still", () => {
   const touch = loadPage({}, [], { homepage: true });
   const touchResting = new Map(touch.properties);
-  touch.move(800, 600, "touch");
+  touch.move(640, 400, "touch");
   assert.equal(touch.flushFrames(), 0);
   assert.deepEqual(touch.properties, touchResting);
 
   const still = loadPage({}, [], { homepage: true, canMove: false });
   const stillResting = new Map(still.properties);
-  still.move(800, 600);
+  still.move(640, 400);
   assert.equal(still.flushFrames(), 0);
   assert.deepEqual(still.properties, stillResting);
 });
@@ -180,11 +211,11 @@ test("touch events and disabled motion keep the sky still", () => {
 test("switching to reduced motion cancels queued cloud movement", () => {
   const page = loadPage({}, [], { homepage: true });
   const resting = new Map(page.properties);
-  page.move(800, 600);
+  page.move(640, 400);
   assert.equal(page.flushFrames(), 1);
   assert.notDeepEqual(page.properties, resting);
 
-  page.move(200, 200);
+  page.move(240, 200);
   page.disableMotion();
   assert.equal(page.flushFrames(), 0);
   assert.deepEqual(page.properties, resting);

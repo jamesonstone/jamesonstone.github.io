@@ -43,7 +43,8 @@ Tracking issue [GH-188](https://github.com/jamesonstone/jamesonstone.github.io/i
 - [The Print Shop](https://github.com/jamesonstone/jamesonstone.github.io/issues/287) puts the rotating artwork on a mounted print beside the lead essay. Use the existing artwork so returning readers see different work from the collection. Put the print immediately after the lead essay on smaller screens so art gets a visible place before the rest of the reading list. Keep five posts in publication order and keep the newest title visually dominant.
 - Use a full-print link so the image and caption open the same work. Lift and straighten the print on pointer hover and keyboard focus. Keep the mounted presentation and visible focus indication when the reader prefers reduced motion.
 - [Future Index](https://github.com/jamesonstone/jamesonstone.github.io/issues/289) replaces the mounted print with an angular art frame and moves the other recent posts into a full-width index with a dedicated date and topic column. Keep the newest essay as the largest type, lead with it on every screen, and keep the art directly after it in reading order.
-- Pair each cloud image with its own homepage colors. Select one local image per page entry and use tab storage to avoid immediate repeats. Let fine pointers move the background softly across the entire homepage. Keep the background static on touch and with reduced motion. Keep text contrast and all navigation independent of the cloud layer.
+- [GH-293](https://github.com/jamesonstone/jamesonstone.github.io/issues/293) follows the selected full-width headline and violet-pink cloud mockup. On desktop the artwork starts beside the lead excerpt and overlaps the boundary with the white post index. On phones it follows the excerpt in normal flow.
+- Pair each cloud image with its own hero colors. Select one local image per page entry and use tab storage to avoid immediate repeats. Confine the clouds and cursor response to the masthead and lead story area. The post index, projects, and footer use a solid white reading surface. Keep the background static on touch and with reduced motion.
 
 ## DISCOVERIES
 
@@ -58,6 +59,10 @@ The header emoji has a JavaScript regression test for page entry, browser-histor
 For The Print Shop, the normal Jekyll build and site validator confirm that all five posts remain in publication order across the two groups. Chromium confirmed the desktop hierarchy, the lead–art–recent posts order on phones, stable pointer hover, visible keyboard focus and activation, reduced motion, art rotation on reload and history restoration, and the linked no-JavaScript fallback.
 
 For Future Index, the Jekyll build and validator confirmed the five-post feed and preserved artwork fallback. Chromium verified that reloads and history restoration change the sky, each new page requests one cloud image, pointer movement shifts the clouds across content sections, and the scene stays still with reduced motion and touch. Layout checks covered widths from 320 to 1440 pixels. The three local WebP backgrounds are ImageGen studies of blue cirrus, sea-glass wisps, and lilac altocumulus, with optimized files under `assets/images/home/`.
+
+For GH-293, the original cirrus and lilac scenes take on the mockup's violet-pink palette. The ImageGen sunset scene uses the supplied reference's periwinkle-to-orchid sky and wispy coral clouds. It replaces the mint scene. The artwork uses the published gallery rotation, with edge-to-edge previews for landscape images near the frame proportions and full previews for portrait and very wide art.
+
+The site validator checks the lead story and recent posts in rendered document order. Chromium verified the original mockup width, art overlap on desktop, the stacked phone layout, and a white post index from 320 to 1440 pixels. Rotation and the static art and sky fallbacks work, and cursor movement stops moving the clouds when it reaches the white area or reduced motion is enabled.
 
 ## OUTCOME
 
