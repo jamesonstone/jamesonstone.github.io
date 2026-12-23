@@ -53,6 +53,7 @@
 .blog-feature__art {
   display: block;
   width: min(100%, 34rem);
+  aspect-ratio: 3 / 2;
   justify-self: end;
   overflow: hidden;
 }

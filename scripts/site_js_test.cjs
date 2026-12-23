@@ -7,9 +7,21 @@ const vm = require("node:vm");
 const script = fs.readFileSync(path.join(__dirname, "../assets/js/site.js"), "utf8");
 const storageKey = "jamesonstone.headerEmoji";
 const skyStorageKey = "jamesonstone.homeSky";
+const blogArtStorageKey = "jamesonstone.blogFeatureImage";
+const blogImages = ["/assets/first.webp", "/assets/second.webp", "/assets/third.webp"];
 
-function loadPage(storage, strips = [], { homepage = false, canMove = true } = {}) {
+function loadPage(storage, strips = [], { homepage = false, blog = false, canMove = true } = {}) {
   const emoji = { textContent: "✨" };
+  const blogImage = {
+    src: blogImages[0],
+    getAttribute: (name) => blogImage[name],
+    setAttribute: (name, value) => { blogImage[name] = value; },
+  };
+  const blogTemplate = {
+    content: { firstElementChild: { cloneNode: () => blogImage } },
+    dataset: { blogFeatureImages: blogImages.join(",") },
+    replaceWith: (image) => { blogTemplate.insertedSource = image.src; },
+  };
   const properties = new Map();
   const skyListeners = new Map();
   const sky = {
@@ -34,6 +46,7 @@ function loadPage(storage, strips = [], { homepage = false, canMove = true } = {
       querySelector(selector) {
         if (selector === "[data-random-header-emoji]") return emoji;
         if (selector === "[data-home-sky]" && homepage) return sky;
+        if (selector === "[data-blog-feature-images]" && blog) return blogTemplate;
         return null;
       },
       querySelectorAll: (selector) => selector === ".art-strip" ? strips : [],
@@ -60,6 +73,8 @@ function loadPage(storage, strips = [], { homepage = false, canMove = true } = {
   });
   return {
     emoji,
+    blogImage,
+    blogTemplate,
     pageshow: windowListeners.get("pageshow"),
     sky,
     properties,
@@ -147,6 +162,39 @@ test("the homepage selects a sky when session storage is unavailable", () => {
   assert.ok(["cirrus", "blush", "sunset"].includes(first));
   pageshow({ persisted: true });
   assert.notEqual(sky.dataset.homeSky, first);
+});
+
+test("blog entry and history restoration rotate the feature without repeating recent images", () => {
+  const values = new Map();
+  const storage = {
+    getItem: (key) => values.get(key),
+    setItem: (key, value) => values.set(key, value),
+  };
+
+  const first = loadPage(storage, [], { blog: true });
+  assert.equal(first.blogImage.src, blogImages[0]);
+  assert.equal(first.blogTemplate.insertedSource, blogImages[0]);
+  first.pageshow({ persisted: false });
+  assert.equal(first.blogImage.src, blogImages[0]);
+
+  const second = loadPage(storage, [], { blog: true });
+  assert.equal(second.blogImage.src, blogImages[1]);
+  assert.equal(second.blogTemplate.insertedSource, blogImages[1]);
+  first.pageshow({ persisted: true });
+  assert.equal(first.blogImage.src, blogImages[2]);
+  assert.equal(values.get(blogArtStorageKey), blogImages[2]);
+
+  loadPage(storage);
+  assert.equal(values.get(blogArtStorageKey), blogImages[2]);
+});
+
+test("blog history restoration rotates even with session storage disabled", () => {
+  const deny = () => { throw new Error("Session storage is unavailable"); };
+  const page = loadPage({ getItem: deny, setItem: deny }, [], { blog: true });
+  const initialImage = page.blogImage.src;
+  page.pageshow({ persisted: true });
+  assert.notEqual(page.blogImage.src, initialImage);
+  assert.ok(blogImages.includes(page.blogImage.src));
 });
 
 test("fine pointer moves coalesce and use coordinates relative to the hero", () => {

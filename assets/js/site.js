@@ -4,6 +4,9 @@
   var homeSkies = ["cirrus", "blush", "sunset"];
   var homeSkyKey = "jamesonstone.homeSky";
   var homeSky = document.querySelector("[data-home-sky]");
+  var blogFeatureTemplate = document.querySelector("[data-blog-feature-images]");
+  var blogFeatureImageKey = "jamesonstone.blogFeatureImage";
+  var blogFeatureImage;
 
   function getLastValue(storageKey) {
     try {
@@ -57,6 +60,27 @@
     var sky = pickValue(homeSkies, getLastValue(homeSkyKey), homeSky.dataset.homeSky);
     homeSky.dataset.homeSky = sky;
     setLastValue(homeSkyKey, sky);
+  }
+
+  function rotateBlogFeatureImage(restoring) {
+    if (!blogFeatureTemplate) {
+      return;
+    }
+
+    var entering = !blogFeatureImage;
+    if (entering) {
+      blogFeatureImage = blogFeatureTemplate.content.firstElementChild.cloneNode(true);
+    }
+    var images = blogFeatureTemplate.dataset.blogFeatureImages.split(",");
+    var displayedImage = blogFeatureImage.getAttribute("src");
+    var image = pickValue(images, getLastValue(blogFeatureImageKey), restoring ? displayedImage : null);
+    if (image !== displayedImage) {
+      blogFeatureImage.setAttribute("src", image);
+    }
+    if (entering) {
+      blogFeatureTemplate.replaceWith(blogFeatureImage);
+    }
+    setLastValue(blogFeatureImageKey, image);
   }
 
   function enableCloudDrift() {
@@ -144,6 +168,7 @@
   });
 
   rotatePageText(false);
+  rotateBlogFeatureImage(false);
   if (homeSky) {
     rotateHomeSky();
     enableCloudDrift();
@@ -152,6 +177,7 @@
     if (event.persisted) {
       rotatePageText(true);
       rotateHomeSky();
+      rotateBlogFeatureImage(true);
     }
   });
 }());
