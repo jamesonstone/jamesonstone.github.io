@@ -8,22 +8,34 @@ featured_image: /assets/images/blog/writing-is-thinking.webp
 featured_summary: "A generated document skips the part where I find out what I actually believe."
 ---
 
-<h1 class="blog-title" id="blog">Blog</h1>
-
 {% assign featured = site.posts | where: "url", page.featured_post | first %}
-{% if featured %}
-<section class="blog-feature" aria-labelledby="blog-feature-title">
-  <a class="blog-feature__link" href="{{ featured.url | relative_url }}" aria-labelledby="blog-feature-title">
-    <div>
-      <h2 id="blog-feature-title">{{ featured.title | escape_once }}</h2>
-      <p>{{ page.featured_summary | escape }}</p>
-    </div>
-    <img src="{{ page.featured_image | relative_url }}" width="1050" height="700" alt="">
-  </a>
-</section>
-{% endif %}
+<div class="section-masthead blog-masthead">
+  <h1 id="blog">Blog</h1>
+  {% if featured %}
+    <section class="blog-feature" aria-labelledby="blog-feature-title">
+      <a class="blog-feature__link" href="{{ featured.url | relative_url }}" aria-labelledby="blog-feature-title" aria-describedby="blog-feature-summary">
+        <div class="blog-feature__copy">
+          <p class="blog-feature__label">Featured essay</p>
+          <h2 id="blog-feature-title">{{ featured.title | escape_once }}</h2>
+          <p id="blog-feature-summary">{{ page.featured_summary | escape }}</p>
+        </div>
+        <span class="blog-feature__art">
+          <img src="{{ page.featured_image | relative_url }}" width="1050" height="700" alt="">
+        </span>
+      </a>
+    </section>
+  {% endif %}
+</div>
 
 {% assign post_years = site.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
+<nav class="blog-year-nav" aria-label="Archive years">
+  <span>Archive</span>
+  <ul role="list">
+    {% for year in post_years %}
+      <li><a href="#blog-year-{{ year.name }}">{{ year.name }}</a></li>
+    {% endfor %}
+  </ul>
+</nav>
 {% for year in post_years %}
   <section class="blog-year" aria-labelledby="blog-year-{{ year.name }}">
     <h2 id="blog-year-{{ year.name }}">{{ year.name }}</h2>

@@ -1,0 +1,169 @@
+.is-section-index {
+  --bg: #fff;
+  --text: #110e1b;
+  --muted: #544a62;
+  --accent: #47267d;
+  --accent-2: #2b154e;
+  --line: #e1dbe7;
+  --wide: 96rem;
+  --measure: var(--wide);
+  --gutter: clamp(1rem, 3vw, 3rem);
+  --sans: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --section-start: #d8d1ff;
+  --section-end: #f7d4ee;
+  --section-marker: #ff636d;
+  font-family: var(--sans);
+}
+
+.is-section-index .site-header__inner {
+  gap: 0.35rem 1rem;
+  min-height: clamp(3.25rem, 5vw, 4.5rem);
+  padding-block: 0.55rem;
+  border: 0;
+}
+
+.is-section-index .site-title {
+  font-size: clamp(1.42rem, 2.9vw, 2.75rem);
+  font-weight: 850;
+  letter-spacing: -0.045em;
+}
+
+.is-section-index .site-title__emoji {
+  display: none;
+}
+
+.is-section-index .site-nav a {
+  color: var(--text);
+  font-size: clamp(0.8rem, 1.25vw, 1.12rem);
+  font-weight: 730;
+}
+
+.is-section-index .site-nav [aria-current] {
+  text-decoration-color: var(--section-marker);
+  text-decoration-thickness: 0.16em;
+  text-underline-offset: 0.32em;
+}
+
+.is-section-index .site-main {
+  width: min(var(--wide), calc(100% - 2 * var(--gutter)));
+  padding-top: clamp(0.55rem, 2vw, 1.4rem);
+}
+
+.section-masthead {
+  margin-bottom: clamp(2rem, 5vw, 4rem);
+  padding: clamp(1.15rem, 4vw, 4rem);
+  background: linear-gradient(118deg, var(--section-start), var(--section-end));
+}
+
+.is-section-index .section-masthead h1 {
+  margin: 0;
+  font-size: clamp(3.1rem, 7.6vw, 7.5rem);
+  font-weight: 900;
+  letter-spacing: -0.055em;
+  line-height: 0.94;
+  overflow-wrap: anywhere;
+}
+
+.section-masthead > p {
+  max-width: 48ch;
+  margin: 1rem 0 0;
+  font-size: clamp(1rem, 2vw, 1.32rem);
+  line-height: 1.45;
+}
+
+.is-projects-index {
+  --section-start: #cfc9ff;
+  --section-end: #f7d9ee;
+}
+
+.is-projects-index .site-main > h2 {
+  margin: clamp(2.15rem, 5vw, 4.25rem) 0 1rem;
+  width: fit-content;
+  border-bottom: 0.23rem solid var(--section-marker);
+  padding-bottom: 0.22rem;
+  font-size: clamp(1.6rem, 3.4vw, 2.65rem);
+  font-weight: 840;
+  letter-spacing: -0.04em;
+}
+
+.is-projects-index .project-list {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  gap: 0 clamp(1.25rem, 3vw, 2.5rem);
+  margin-bottom: 0;
+}
+
+.is-projects-index .project-list > li {
+  min-width: 0;
+  border-top: 1px solid var(--line);
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+}
+
+.is-projects-index .project-list--featured {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: clamp(0.85rem, 2vw, 1.4rem);
+}
+
+.is-projects-index .project-list--featured > li {
+  display: flex;
+  padding: clamp(1.15rem, 2.6vw, 2rem);
+  border-top: 0.23rem solid #a68eec;
+  background: #f5f0ff;
+}
+
+.is-projects-index .project-list--featured > li:nth-child(2n) {
+  border-color: #eaa3cf;
+  background: #fff0f8;
+}
+
+.is-projects-index .project-entry {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.65rem;
+}
+
+.is-projects-index .project-entry h3 {
+  font-size: clamp(1.8rem, 3.4vw, 2.9rem);
+  font-weight: 850;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.is-projects-index .project-entry h3 a {
+  color: var(--text);
+  text-decoration-color: transparent;
+}
+
+.is-projects-index .project-entry h3 a:is(:hover, :focus-visible) {
+  color: var(--accent);
+  text-decoration-color: currentColor;
+}
+
+.is-projects-index .project-entry__meta {
+  font-size: 0.91rem;
+  font-weight: 650;
+}
+
+.is-projects-index .project-entry__links {
+  margin-top: auto;
+  padding-top: 0.4rem;
+  font-weight: 650;
+}
+
+@media (max-width: 27rem) {
+  .is-section-index .site-nav {
+    gap: 0.2rem 0.68rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .is-projects-index .project-list--featured > li {
+    transition: background-color 180ms ease, border-color 180ms ease;
+  }
+
+  .is-projects-index .project-list--featured > li:has(a:is(:hover, :focus-visible)) {
+    border-color: var(--section-marker);
+    background: #f1e5ff;
+  }
+}

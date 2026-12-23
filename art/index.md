@@ -6,7 +6,13 @@ permalink: /art/
 art_index: true
 ---
 
-<h1>Art</h1>
+<div class="section-masthead">
+  <h1>Art</h1>
+  <nav class="art-index-jumps" aria-label="Art sections">
+    <a href="#art-paintings">Paintings</a>
+    <a href="#art-posts">Art posts</a>
+  </nav>
+</div>
 
 <section class="art-strip-section" aria-labelledby="art-paintings">
   <header class="art-strip-heading">
@@ -25,7 +31,7 @@ art_index: true
 
 <section class="art-strip-section" aria-labelledby="art-posts">
   <header class="art-strip-heading">
-    <h2 id="art-posts">Art</h2>
+    <h2 id="art-posts">Art posts</h2>
     <p>AI-generated images with short reflections.</p>
   </header>
   {% assign art_posts = site.posts | where_exp: 'post', 'post.art_images.size > 0' %}

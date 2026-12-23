@@ -61,6 +61,16 @@ class MachineContentTest < Minitest::Test
       end
       assert_includes full, "![A Mote of Dust Suspended in a Sunbeam]"
       assert_includes full, "[Art index](https://jamesonstone.io/art/)"
+      about = full[/Source: https:\/\/jamesonstone\.io\/about\/\n(.*?)\n## Reasoning Machines\n/m, 1]
+      assert about, "expected a public About section"
+      image_url = "https://jamesonstone.io/assets/images/art/keep-it-lit-shelter-the-flame.webp"
+      art_post_url = "https://jamesonstone.io/blog/2026/12/10/keep-it-lit.html"
+      assert_match(/^ {0,3}\[!\[[^\]]+\]\(#{Regexp.escape(image_url)}\)\]\(#{Regexp.escape(art_post_url)}\)$/, about)
+      about_page = File.read(File.join(root, "_site", "about", "index.html"))
+      assert_match(%r{<a href="/blog/2026/12/10/keep-it-lit\.html">\s*<img src="/assets/images/art/keep-it-lit-shelter-the-flame\.webp"}, about_page)
+      assert_includes about, "[keep it lit](#{art_post_url})"
+      projects = File.read(File.join(root, "_site", "projects", "index.html"))
+      assert_match(/<header[^>]*\bid="projects"[^>]*>\s*<h1>Projects<\/h1>/, projects)
       %w[ghost cat].each do |subject|
         assert_includes full, "https://jamesonstone.io/assets/images/art/rubber-hose-#{subject}.webp"
       end
@@ -157,8 +167,8 @@ class MachineContentTest < Minitest::Test
   def assert_art_previews(site)
     art = File.read(File.join(site, "art", "index.html"))
     gallery = File.read(File.join(site, "paintings", "index.html"))
-    assert_includes art, '<body class="is-art-index">'
-    refute_includes gallery, "is-art-index"
+    assert_includes art[/<body class="([^"]*)"/, 1].to_s.split, "is-art-index"
+    refute_includes gallery[/<body class="([^"]*)"/, 1].to_s.split, "is-art-index"
     %w[art-paintings art-posts].each do |label|
       assert_includes art, %(<div class="art-strip" role="group" aria-labelledby="#{label}" tabindex="0">)
     end

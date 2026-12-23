@@ -45,6 +45,8 @@ Tracking issue [GH-188](https://github.com/jamesonstone/jamesonstone.github.io/i
 - [Future Index](https://github.com/jamesonstone/jamesonstone.github.io/issues/289) replaces the mounted print with an angular art frame and moves the other recent posts into a full-width index with a dedicated date and topic column. Keep the newest essay as the largest type, lead with it on every screen, and keep the art directly after it in reading order.
 - [GH-293](https://github.com/jamesonstone/jamesonstone.github.io/issues/293) follows the selected full-width headline and violet-pink cloud mockup. On desktop the artwork starts beside the lead excerpt and overlaps the boundary with the white post index. On phones it follows the excerpt in normal flow.
 - Pair each cloud image with its own hero colors. Select one local image per page entry and use tab storage to avoid immediate repeats. Confine the clouds and cursor response to the masthead and lead story area. The post index, projects, and footer use a solid white reading surface. Keep the background static on touch and with reduced motion.
+- [GH-297](https://github.com/jamesonstone/jamesonstone.github.io/issues/297) carries the homepage's oversized type and violet, pink, and coral accents into the public Blog, Art, and Projects indexes. Use a shared masthead and white content surface, with a page-specific composition. Enlarge the illustrated archive feature and keep all year groups. Keep the paintings and illustrations in separate browsable strips. Give featured projects more visual weight while preserving the machine-readable source lists and the updater's Markdown boundaries.
+- The user chose Life in Footnotes for About. Write a short first-person bio backed by published work. Use the existing ghost illustration, put linked notes beside the essay on wide screens, and keep those notes in reading order on phones. Use native footnote links and preserve the profile and contact destinations.
 
 ## DISCOVERIES
 
@@ -63,6 +65,8 @@ For Future Index, the Jekyll build and validator confirmed the five-post feed an
 For GH-293, the original cirrus and lilac scenes take on the mockup's violet-pink palette. The ImageGen sunset scene uses the supplied reference's periwinkle-to-orchid sky and wispy coral clouds. It replaces the mint scene. The artwork uses the published gallery rotation, with edge-to-edge previews for landscape images near the frame proportions and full previews for portrait and very wide art.
 
 The site validator checks the lead story and recent posts in rendered document order. Chromium verified the original mockup width, art overlap on desktop, the stacked phone layout, and a white post index from 320 to 1440 pixels. Rotation and the static art and sky fallbacks work, and cursor movement stops moving the clouds when it reaches the white area or reduced motion is enabled.
+
+For GH-297, the Jekyll build, site validator, and project tests passed. Chromium verified the four pages from 320 to 1440 pixels, the Art gallery at 1920 pixels, blog year links, native gallery scrolling with keyboard, mouse, touch, and JavaScript disabled, and About footnote navigation and return links. The machine-content test verifies that the styled About illustration retains its own link to the published art post in both exports and that the Projects masthead preserves its existing fragment URL.
 
 ## OUTCOME
 
