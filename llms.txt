@@ -102,3 +102,4 @@ Put the AGI in the bag, bro.
 - [Scout](https://scout.jamesonstone.io/): AI research intelligence.
 - [Narrowband](https://narrowband.jamesonstone.io/): Software opportunity research.
 - [OpenVital](https://openvital.co/): The healthcare AI arm of Reasoning Machines. Medproof is its first product in development.
+- [InExo AI](https://inexoai.github.io/): AI model development, testing, and training within Reasoning Machines Labs.
