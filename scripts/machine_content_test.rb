@@ -65,7 +65,9 @@ class MachineContentTest < Minitest::Test
       assert about, "expected a public About section"
       image_url = "https://jamesonstone.io/assets/images/art/keep-it-lit-shelter-the-flame.webp"
       art_post_url = "https://jamesonstone.io/blog/2026/12/10/keep-it-lit.html"
-      assert_match(/^ {0,3}\[\s*!\[[^\]]+\]\(#{Regexp.escape(image_url)}\)\s*keep it lit\s*\]\(#{Regexp.escape(art_post_url)}\)\s*$/, about)
+      assert_match(/^ {0,3}\[!\[[^\]]+\]\(#{Regexp.escape(image_url)}\)\]\(#{Regexp.escape(art_post_url)}\)$/, about)
+      about_page = File.read(File.join(root, "_site", "about", "index.html"))
+      assert_match(%r{<a href="/blog/2026/12/10/keep-it-lit\.html">\s*<img src="/assets/images/art/keep-it-lit-shelter-the-flame\.webp"}, about_page)
       assert_includes about, "[keep it lit](#{art_post_url})"
       projects = File.read(File.join(root, "_site", "projects", "index.html"))
       assert_match(/<header[^>]*\bid="projects"[^>]*>\s*<h1>Projects<\/h1>/, projects)

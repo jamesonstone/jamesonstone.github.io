@@ -28,23 +28,30 @@
   letter-spacing: -0.025em;
 }
 
-.about-illustration-link {
-  display: block;
-  color: var(--text);
-  text-underline-offset: 0.23em;
-}
-
 .about-illustration {
   margin: 0;
 }
 
 .about-illustration-frame {
-  display: block;
   overflow: hidden;
+}
+
+.about-illustration-frame p {
+  margin: 0;
+}
+
+.about-illustration-frame a {
+  display: block;
+}
+
+.about-illustration-frame a:focus-visible {
+  position: relative;
+  outline-offset: -3px;
 }
 
 .about-illustration img {
   width: 100%;
+  aspect-ratio: 3 / 2;
   border-radius: 0;
 }
 
@@ -137,7 +144,7 @@
     transition: transform 420ms cubic-bezier(0.2, 0.75, 0.25, 1);
   }
 
-  .about-illustration-link:is(:hover, :focus-visible) img {
+  .about-illustration-frame a:is(:hover, :focus-visible) img {
     transform: scale(1.04) rotate(-1deg);
   }
 }

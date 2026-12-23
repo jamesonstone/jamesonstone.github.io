@@ -14,12 +14,14 @@ about_index: true
 I’m Jameson Stone. I build software, write about how people and machines think, and paint. This site is where those things meet.
 
 </div>
-<a class="about-illustration-link" href="{{ '/blog/2026/12/10/keep-it-lit.html' | relative_url }}">
-  <figure class="about-illustration">
-<span class="about-illustration-frame"><img src="{{ '/assets/images/art/keep-it-lit-shelter-the-flame.webp' | relative_url }}" alt="An indigo cartoon ghost kneels and cups one hand above a glowing candle flame." width="1536" height="1024"></span>
-    <figcaption>keep it lit</figcaption>
-  </figure>
-</a>
+<figure class="about-illustration">
+<div class="about-illustration-frame" markdown="1">
+
+[![keep it lit. An indigo cartoon ghost kneels and cups one hand above a glowing candle flame.]({{ '/assets/images/art/keep-it-lit-shelter-the-flame.webp' | relative_url }})]({{ '/blog/2026/12/10/keep-it-lit.html' | relative_url }})
+
+</div>
+<figcaption>keep it lit</figcaption>
+</figure>
 </header>
 
 <article class="about-copy" aria-label="About Jameson" markdown="1">
