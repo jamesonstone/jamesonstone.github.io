@@ -5,6 +5,8 @@ baseurl: ""
 metrics_worker_origin: "https://jamesonstone-blog-metrics.reading-stats-24.workers.dev"
 
 markdown: kramdown
+kramdown:
+  footnote_backlink: "Back to reference"
 highlighter: rouge
 theme: null
 permalink: /blog/:year/:month/:day/:title.html

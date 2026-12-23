@@ -61,6 +61,10 @@ class MachineContentTest < Minitest::Test
       end
       assert_includes full, "![A Mote of Dust Suspended in a Sunbeam]"
       assert_includes full, "[Art index](https://jamesonstone.io/art/)"
+      about = full[/Source: https:\/\/jamesonstone\.io\/about\/\n(.*?)\n## Reasoning Machines\n/m, 1]
+      assert about, "expected a public About section"
+      assert_match(%r{^ {0,3}!\[[^\]]+\]\(https://jamesonstone\.io/assets/images/art/keep-it-lit-shelter-the-flame\.webp\)$}, about)
+      assert_includes about, "[keep it lit](https://jamesonstone.io/blog/2026/12/10/keep-it-lit.html)"
       %w[ghost cat].each do |subject|
         assert_includes full, "https://jamesonstone.io/assets/images/art/rubber-hose-#{subject}.webp"
       end
@@ -157,7 +161,7 @@ class MachineContentTest < Minitest::Test
   def assert_art_previews(site)
     art = File.read(File.join(site, "art", "index.html"))
     gallery = File.read(File.join(site, "paintings", "index.html"))
-    assert_includes art, '<body class="is-art-index">'
+    assert_match(/<body class="[^"]*\bis-art-index\b[^"]*">/, art)
     refute_includes gallery, "is-art-index"
     %w[art-paintings art-posts].each do |label|
       assert_includes art, %(<div class="art-strip" role="group" aria-labelledby="#{label}" tabindex="0">)
