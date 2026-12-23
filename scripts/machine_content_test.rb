@@ -80,7 +80,7 @@ class MachineContentTest < Minitest::Test
          scout.jamesonstone.io narrowband.jamesonstone.io].each do |host|
         assert_includes full, "https://#{host}"
       end
-      inexo_link = "[InExo AI](https://inexoai.github.io/)"
+      inexo_link = "[InExo AI](https://inexo.ai/)"
       assert_includes full, inexo_link
       assert_includes File.read(File.join(root, "_site", "llms.txt")), inexo_link
       assert_includes full, "The Internet was Always Just a Transport Layer"
@@ -131,7 +131,7 @@ class MachineContentTest < Minitest::Test
       assert_includes page, 'rel="describedby"'
       refute_includes page, '<pre'
       assert_includes page, '<a href="https://reasoningmachines.co/">Reasoning Machines</a>'
-      assert_includes page, '<a href="https://inexoai.github.io/">InExo AI</a>'
+      assert_includes page, '<a href="https://inexo.ai/">InExo AI</a>'
       metrics = File.read(File.join(root, "_site", "metrics", "index.html"))
       assert_includes metrics, 'name="robots" content="noindex, nofollow"'
       refute_includes metrics, 'http-equiv="refresh"'
