@@ -38,3 +38,7 @@ The studio directory now lives at /reasoning-machines/ with a Reasoning Machines
 InExo AI is a Reasoning Machines Labs organization for AI model development, testing, and training. Its canonical site is https://inexo.ai/, hosted by GitHub Pages in the existing `inexoai` organization. Squarespace remains the DNS provider. The `www.inexo.ai` and original `inexoai.github.io` addresses redirect to the apex. The public Project Iris repository is the first work linked from the landing page.
 
 List InExo AI beside OpenVital in the personal and studio directories. Keep the personal site's curated and full-content machine indexes aligned with that listing. Verify the canonical landing page over HTTPS before publishing the two directory links.
+
+## Personal site directory design (GH-305)
+
+Apply the shared section masthead and Projects card styling to the personal directory. Keep the existing page fragment and organization descriptions and destinations, and give the research tools their own section. Use ordinary links and list markup so the same page source continues to supply the full public text exports.
