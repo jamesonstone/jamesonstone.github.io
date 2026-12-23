@@ -47,6 +47,7 @@ Tracking issue [GH-188](https://github.com/jamesonstone/jamesonstone.github.io/i
 - Pair each cloud image with its own hero colors. Select one local image per page entry and use tab storage to avoid immediate repeats. Confine the clouds and cursor response to the masthead and lead story area. The post index, projects, and footer use a solid white reading surface. Keep the background static on touch and with reduced motion.
 - [GH-297](https://github.com/jamesonstone/jamesonstone.github.io/issues/297) carries the homepage's oversized type and violet, pink, and coral accents into the public Blog, Art, and Projects indexes. Use a shared masthead and white content surface, with a page-specific composition. Enlarge the illustrated archive feature and keep all year groups. Keep the paintings and illustrations in separate browsable strips. Give featured projects more visual weight while preserving the machine-readable source lists and the updater's Markdown boundaries.
 - The user chose Life in Footnotes for About. Write a short first-person bio backed by published work. Use the existing ghost illustration, put linked notes beside the essay on wide screens, and keep those notes in reading order on phones. Use native footnote links and preserve the profile and contact destinations.
+- The Blog archive rotates three illustrations for “Writing Is Thinking” when readers enter, reload, or return through browser history. Keep the art still during a visit, favor a different image from the last view in that tab, and use the first illustration when JavaScript is disabled. Insert the selected image from an inert template so a slow script does not trigger a request for the fallback too. The original article and its image stay at their existing URLs.
 
 ## DISCOVERIES
 
@@ -70,7 +71,7 @@ For GH-297, the Jekyll build, site validator, and project tests passed. Chromium
 
 ## OUTCOME
 
-The homepage leads with the latest published post and keeps paintings and projects in a secondary column. The archive features “Writing Is Thinking” alongside its existing illustration. The remaining article list is chronological. The new color and typography apply across the existing templates and shared navigation.
+The homepage leads with the latest published post and keeps paintings and projects in a secondary column. The archive features “Writing Is Thinking” with a 3:2 illustration from a set of three. The remaining article list is chronological. The new color and typography apply across the existing templates and shared navigation.
 
 ## REPOSITORY MEMORY
 

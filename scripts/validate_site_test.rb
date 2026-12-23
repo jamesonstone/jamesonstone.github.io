@@ -16,6 +16,7 @@ VALIDATOR = File.join(REPO_ROOT, "scripts", "validate_site.rb")
 FIXTURE_BUILD_TIME = Time.iso8601("2026-06-08T00:00:00-04:00")
 FIXTURE_FEATURE_POST = "/blog/2026/06/07/new-post.html"
 FIXTURE_FEATURE_IMAGE = "/assets/images/social/posts/2026-06-07-new-post.png"
+FIXTURE_ALTERNATE_FEATURE_IMAGE = "/assets/images/social/blog-alternate.png"
 FIXTURE_NEWEST_POST = "/blog/2026/06/07/another-post.html"
 
 LEGACY_POSTS = {
@@ -557,6 +558,19 @@ class ValidateSiteTest < Minitest::Test
     end
   end
 
+  def test_blog_feature_requires_all_rotation_images_in_its_markup
+    with_site_fixture do |root|
+      path = File.join(root, "_site", "blog", "index.html")
+      html = File.read(path).sub(",#{FIXTURE_ALTERNATE_FEATURE_IMAGE}", "")
+      File.write(path, html)
+
+      _stdout, stderr, status = run_validator(root)
+
+      refute status.success?
+      assert_includes stderr, "blog feature must list every rotation image in order"
+    end
+  end
+
   def test_blog_archive_must_include_every_post
     with_site_fixture do |root|
       path = File.join(root, "_site", "blog", "index.html")
@@ -760,15 +774,23 @@ class ValidateSiteTest < Minitest::Test
     File.write(blog_source, <<~MARKDOWN)
       ---
       featured_post: #{FIXTURE_FEATURE_POST}
-      featured_image: #{FIXTURE_FEATURE_IMAGE}
+      featured_images:
+        - #{FIXTURE_FEATURE_IMAGE}
+        - #{FIXTURE_ALTERNATE_FEATURE_IMAGE}
       ---
       Blog.
     MARKDOWN
     image_path = FIXTURE_FEATURE_IMAGE.delete_prefix("/")
-    write_site_file(root, image_path, File.binread(File.join(root, image_path)))
+    alternate_image_path = FIXTURE_ALTERNATE_FEATURE_IMAGE.delete_prefix("/")
+    image = File.binread(File.join(root, image_path))
+    File.binwrite(File.join(root, alternate_image_path), image)
+    write_site_file(root, image_path, image)
+    write_site_file(root, alternate_image_path, image)
+    feature_image = %(<img src="#{FIXTURE_FEATURE_IMAGE}" alt="" width="1200" height="630">)
     feature = <<~HTML
       <section class="blog-feature"><a href="#{FIXTURE_FEATURE_POST}">New Post
-      <img src="#{FIXTURE_FEATURE_IMAGE}" alt="" width="1200" height="630"></a></section>
+      <template data-blog-feature-images="#{FIXTURE_FEATURE_IMAGE},#{FIXTURE_ALTERNATE_FEATURE_IMAGE}">#{feature_image}</template>
+      <noscript>#{feature_image}</noscript></a></section>
     HTML
     write_site_file(root, "blog/index.html", website_html("Blog", body: "#{feature}#{archive}"))
   end

@@ -4,7 +4,10 @@ title: Blog
 permalink: /blog/
 blog_index: true
 featured_post: /blog/2026/11/30/writing-is-thinking.html
-featured_image: /assets/images/blog/writing-is-thinking.webp
+featured_images:
+  - /assets/images/blog/writing-is-thinking-paper-thoughts.webp
+  - /assets/images/blog/writing-is-thinking-pencil-orbit.webp
+  - /assets/images/blog/writing-is-thinking-ink-lantern.webp
 featured_summary: "A generated document skips the part where I find out what I actually believe."
 ---
 
@@ -20,7 +23,9 @@ featured_summary: "A generated document skips the part where I find out what I a
           <p id="blog-feature-summary">{{ page.featured_summary | escape }}</p>
         </div>
         <span class="blog-feature__art">
-          <img src="{{ page.featured_image | relative_url }}" width="1050" height="700" alt="">
+          {% capture feature_image %}<img src="{{ page.featured_images | first | relative_url }}" width="1050" height="700" alt="">{% endcapture %}
+          <template data-blog-feature-images="{% for image in page.featured_images %}{{ image | relative_url | escape }}{% unless forloop.last %},{% endunless %}{% endfor %}">{{ feature_image }}</template>
+          <noscript>{{ feature_image }}</noscript>
         </span>
       </a>
     </section>

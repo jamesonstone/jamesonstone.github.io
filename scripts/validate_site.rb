@@ -803,9 +803,13 @@ end
 def assert_blog_feature(html, posts)
   source = front_matter(File.join(ROOT, "blog", "index.md"))
   route = source["featured_post"]
-  image = source["featured_image"]
+  images = source["featured_images"]
   fail_with("blog feature must select a published post") unless posts.any? { |post| post[:route] == route }
-  fail_with("blog feature must use a site image") unless image.to_s.start_with?("/assets/")
+  unless images.is_a?(Array) && images.size >= 2 && images.uniq == images &&
+         images.all? { |image| image.is_a?(String) && image.start_with?("/assets/") }
+    fail_with("blog feature must use distinct site images")
+  end
+  image_urls = images.map { |image| relative_site_url(image) }
 
   features = class_regions(html, "section", "blog-feature")
   fail_with("blog must render one static illustrated feature") unless features.size == 1
@@ -814,15 +818,23 @@ def assert_blog_feature(html, posts)
     fail_with("blog feature must link to #{route}")
   end
 
-  image_tag = links.first.last[%r{<img\b([^>]*)>}, 1].to_s
-  unless html_attribute(image_tag, "src") == relative_site_url(image) && html_attribute(image_tag, "alt")
-    fail_with("blog feature must show #{image} with an alt attribute")
+  feature = links.first.last
+  template = feature.match(%r{<template\b([^>]*)>\s*(<img\b[^>]*>)\s*</template>}m)
+  unless template && html_attribute(template[1], "data-blog-feature-images").to_s.split(",") == image_urls
+    fail_with("blog feature must list every rotation image in order")
+  end
+  image_tag = template[2]
+  fallback = feature[%r{<noscript>\s*(<img\b[^>]*>)\s*</noscript>}m, 1]
+  unless fallback == image_tag && html_attribute(image_tag, "src") == image_urls.first && html_attribute(image_tag, "alt")
+    fail_with("blog feature must show #{images.first} with an alt attribute")
   end
   width = Integer(html_attribute(image_tag, "width"), exception: false)
   height = Integer(html_attribute(image_tag, "height"), exception: false)
   fail_with("blog feature image must declare its dimensions") unless width && height
-  assert_file(site_path(image))
-  assert_image_dimensions(image, width, height)
+  images.each do |image|
+    assert_file(site_path(image))
+    assert_image_dimensions(image, width, height)
+  end
 end
 
 def assert_blog_archive(html, posts)
@@ -856,8 +868,8 @@ if File.file?(home_source) && File.read(home_source).include?("jamesonstone.home
   assert_home_hero(home_html)
 end
 
-blog_html = static_markup(File.read(site_path("/blog/index.html")))
+blog_html = File.read(site_path("/blog/index.html"))
 assert_blog_feature(blog_html, published_post_records)
-assert_blog_archive(blog_html, published_post_records)
+assert_blog_archive(static_markup(blog_html), published_post_records)
 
 puts "validate_site: ok"
