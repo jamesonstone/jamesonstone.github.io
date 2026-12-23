@@ -32,3 +32,9 @@ A later explicit request replaces the LiminaDev and Spectral7 placeholders with 
 
 ## Dedicated directory (GH-82)
 The studio directory now lives at /reasoning-machines/ with a Reasoning Machines header link. The old homepage #site-family anchor remains as a compact link to that page. Public descriptions and destinations are unchanged. Machine content is covered by docs/specs/0003-reasoning-machines-machine-content/SPEC.md.
+
+## InExo AI
+
+InExo AI is a Reasoning Machines Labs organization for AI model development, testing, and training. The existing `inexoai` GitHub organization owns the landing page at https://inexoai.github.io/. Its public Project Iris repository is the first work linked from the landing page.
+
+List InExo AI beside OpenVital in the personal and studio directories. Keep the personal site's curated and full-content machine indexes aligned with that listing. Verify the organization landing page over HTTPS before publishing the two directory links.
