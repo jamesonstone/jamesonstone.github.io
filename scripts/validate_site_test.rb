@@ -650,6 +650,7 @@ class ValidateSiteTest < Minitest::Test
       "art/index.html" => "Art",
       "paintings/index.html" => "Paintings",
       "projects/index.html" => "Projects",
+      "hexpad/index.html" => "HexPad",
       "about/index.html" => "About",
       "reasoning-machines/index.html" => "Reasoning Machines"
     }.each do |route, title|
@@ -880,6 +881,7 @@ class ValidateSiteTest < Minitest::Test
         - [Art](https://jamesonstone.github.io/art/): Art index.
         - [Paintings](https://jamesonstone.github.io/paintings/): Painting archive.
         - [Projects](https://jamesonstone.github.io/projects/): Project notes.
+        - [HexPad](https://jamesonstone.github.io/hexpad/): Prompt drafting.
         - [About](https://jamesonstone.github.io/about/): Profile and contact.
         - [Reasoning Machines](https://jamesonstone.github.io/reasoning-machines/): Directory.
         - [Full content](https://jamesonstone.github.io/llms-full.txt): Content.
