@@ -18,7 +18,7 @@ Just put the AGI in the bag, bro.
 ## Art
 
 [Art index]({{ '/art/' | absolute_url }})
-{% assign public_paths = 'about.md|reasoning-machines.md|projects.md|hexpad/index.md|paintings/index.md' | split: '|' %}
+{% assign public_paths = 'about.md|reasoning-machines.md|projects.md|kit/index.md|hexpad/index.md|paintings/index.md' | split: '|' %}
 {% for public_path in public_paths %}
 {% assign document = site.pages | where: 'path', public_path | first %}
 {% if document and document.published != false %}

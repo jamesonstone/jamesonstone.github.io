@@ -47,3 +47,5 @@ The static page, Projects card, and public indexes are implemented in this repos
 ## REPOSITORY MEMORY
 
 This spec retains the canonical URL, release boundary, and ordering for the company listing.
+
+The [product-page spec](../0010-product-pages/SPEC.md) records the shared design for Kit and HexPad.

@@ -12,6 +12,8 @@ The homepage opens with oversized black type on a violet-pink sky. The artwork a
 
 Blog, Art, Projects, Reasoning Machines, and About share the homepage's heavy type, wide header, white background, and coral accents. Their colored mastheads introduce the page's content. Keep the archive easy to scan, let artwork dominate its gallery, and make the featured project links visible on every screen. Use the Projects card style for the Reasoning Machines directory and give research tools their own section. Set About's footnotes beside the biography on wide screens and below it on phones.
 
+Product pages use the Projects masthead, keep Projects active in the navigation, and pair the introduction and install links with a short example. Give Kit the first, full-width card in the featured Projects list.
+
 ## Colors
 
 ```yaml

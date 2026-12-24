@@ -11,13 +11,13 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
     {% if page.home %}<link rel="stylesheet" href="{{ '/assets/css/home.css' | relative_url }}">{% endif %}
-    {% if page.blog_index or page.art_index or page.projects_index or page.reasoning_machines_index or page.about_index %}<link rel="stylesheet" href="{{ '/assets/css/sections.css' | relative_url }}">{% endif %}
+    {% if page.blog_index or page.art_index or page.projects_index or page.reasoning_machines_index or page.about_index or page.project_page %}<link rel="stylesheet" href="{{ '/assets/css/sections.css' | relative_url }}">{% endif %}
     {% if page.blog_index %}<link rel="stylesheet" href="{{ '/assets/css/blog.css' | relative_url }}">{% endif %}
     {% if page.art_index %}<link rel="stylesheet" href="{{ '/assets/css/art-index.css' | relative_url }}">{% endif %}
     {% if page.about_index %}<link rel="stylesheet" href="{{ '/assets/css/about.css' | relative_url }}">{% endif %}
-    {% if page.hexpad_product %}<link rel="stylesheet" href="{{ '/assets/css/hexpad.css' | relative_url }}">{% endif %}
+    {% if page.project_page %}<link rel="stylesheet" href="{{ '/assets/css/product.css' | relative_url }}">{% endif %}
   </head>
-  <body{% if page.home %} class="is-home"{% elsif page.blog_index %} class="is-section-index is-blog-index"{% elsif page.art_index %} class="is-section-index is-art-index"{% elsif page.projects_index %} class="is-section-index is-projects-index"{% elsif page.reasoning_machines_index %} class="is-section-index is-reasoning-machines-index"{% elsif page.about_index %} class="is-section-index is-about-index"{% endif %}>
+  <body{% if page.home %} class="is-home"{% elsif page.blog_index %} class="is-section-index is-blog-index"{% elsif page.art_index %} class="is-section-index is-art-index"{% elsif page.projects_index %} class="is-section-index is-projects-index"{% elsif page.reasoning_machines_index %} class="is-section-index is-reasoning-machines-index"{% elsif page.about_index %} class="is-section-index is-about-index"{% elsif page.project_page %} class="is-section-index is-project-page"{% endif %}>
     <a class="skip-link" href="#main-content">Skip to content</a>
     <header class="site-header">
       <div class="site-header__inner">
@@ -28,14 +28,14 @@
         <nav class="site-nav" aria-label="Primary navigation">
           <a href="{{ '/blog/' | relative_url }}"{% if page.blog_index %} aria-current="page"{% elsif page.collection == 'posts' %} aria-current="location"{% endif %}>Blog</a>
           <a href="{{ '/art/' | relative_url }}"{% if page.url == '/art/' %} aria-current="page"{% elsif page.url == '/paintings/' %} aria-current="location"{% endif %}>Art</a>
-          <a href="{{ '/projects/' | relative_url }}"{% if page.url == '/projects/' %} aria-current="page"{% elsif page.hexpad_product %} aria-current="location"{% endif %}>Projects</a>
+          <a href="{{ '/projects/' | relative_url }}"{% if page.url == '/projects/' %} aria-current="page"{% elsif page.project_page %} aria-current="location"{% endif %}>Projects</a>
           <a href="{{ '/reasoning-machines/' | relative_url }}"{% if page.url == '/reasoning-machines/' %} aria-current="page"{% endif %}>[reasoning machines]</a>
           <a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About</a>
         </nav>
       </div>
     </header>
 
-    <main id="main-content" tabindex="-1" class="site-main{% if page.home %} site-main--home{% elsif page.hexpad_product %} site-main--hexpad{% endif %}">
+    <main id="main-content" tabindex="-1" class="site-main{% if page.home %} site-main--home{% endif %}">
       {{ content }}
     </main>
 

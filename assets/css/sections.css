@@ -71,7 +71,7 @@
   line-height: 1.45;
 }
 
-.is-projects-index {
+:is(.is-projects-index, .is-project-page) {
   --section-start: #cfc9ff;
   --section-end: #f7d9ee;
 }
@@ -80,7 +80,8 @@
   --project-card-min: 24rem;
 }
 
-:is(.is-projects-index, .is-reasoning-machines-index) .site-main > h2 {
+:is(.is-projects-index, .is-reasoning-machines-index) .site-main > h2,
+.is-project-page .product-section > h2 {
   margin: clamp(2.15rem, 5vw, 4.25rem) 0 1rem;
   width: fit-content;
   border-bottom: 0.23rem solid var(--section-marker);
@@ -108,6 +109,10 @@
   gap: clamp(0.85rem, 2vw, 1.4rem);
 }
 
+.is-projects-index .project-list--featured {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(19rem, 28%)), 1fr));
+}
+
 .is-section-index .project-list--featured > li {
   display: flex;
   padding: clamp(1.15rem, 2.6vw, 2rem);
@@ -118,6 +123,16 @@
 .is-section-index .project-list--featured > li:nth-child(2n) {
   border-color: #eaa3cf;
   background: #fff0f8;
+}
+
+.is-projects-index .project-list--featured > .project-list__lead {
+  grid-column: 1 / -1;
+  border-color: var(--section-marker);
+  background: #f1e5ff;
+}
+
+.is-projects-index .project-list__lead .project-entry h3 {
+  font-size: clamp(2.35rem, 5vw, 4rem);
 }
 
 .is-projects-index .project-entry {
