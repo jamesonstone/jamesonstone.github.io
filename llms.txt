@@ -17,6 +17,7 @@ Put the AGI in the bag, bro.
 
 ## Latest Posts
 
+- [rain off the rocks](https://jamesonstone.io/blog/2026/12/24/rain-off-the-rocks.html): A watercolor of a warrior watching a rain-wet mountain pass.
 - [The Deployment Monolith](https://jamesonstone.io/blog/2026/12/24/the-deployment-monolith.html): Separate services are not modular if a central orchestrator still develops, deploys, and operates them as one system.
 - [The Weight of Consensus](https://jamesonstone.io/blog/2026/12/24/the-weight-of-consensus.html): A coding agent weights consensus from its training data, and the narrow goal-driven understanding that keeps a system coherent still belongs to the builder.
 - [Don't Let Someone Else Make It Scary](https://jamesonstone.io/blog/2026/12/23/dont-let-someone-else-make-it-scary.html): Fear of AI often arrives as a retelling. Understand the thing yourself, and decide what you actually fear.
