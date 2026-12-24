@@ -650,6 +650,7 @@ class ValidateSiteTest < Minitest::Test
       "art/index.html" => "Art",
       "paintings/index.html" => "Paintings",
       "projects/index.html" => "Projects",
+      "kit/index.html" => "Kit",
       "hexpad/index.html" => "HexPad",
       "about/index.html" => "About",
       "reasoning-machines/index.html" => "Reasoning Machines"
@@ -881,6 +882,7 @@ class ValidateSiteTest < Minitest::Test
         - [Art](https://jamesonstone.github.io/art/): Art index.
         - [Paintings](https://jamesonstone.github.io/paintings/): Painting archive.
         - [Projects](https://jamesonstone.github.io/projects/): Project notes.
+        - [Kit](https://jamesonstone.github.io/kit/): Repository guidance for coding agents.
         - [HexPad](https://jamesonstone.github.io/hexpad/): Prompt drafting.
         - [About](https://jamesonstone.github.io/about/): Profile and contact.
         - [Reasoning Machines](https://jamesonstone.github.io/reasoning-machines/): Directory.

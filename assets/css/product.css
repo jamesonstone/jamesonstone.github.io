@@ -1,0 +1,119 @@
+.product-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 4rem);
+}
+
+.product-hero > div > p {
+  max-width: 48ch;
+}
+
+.product-kicker,
+.product-actions {
+  font: 700 0.9rem/1.5 var(--sans);
+}
+
+.product-kicker {
+  margin-bottom: 0.8rem;
+  color: var(--accent);
+}
+
+.product-lead {
+  margin-top: 0.85rem;
+  margin-bottom: 0.7rem;
+  font: 750 clamp(1.3rem, 2.5vw, 1.75rem)/1.3 var(--sans);
+  letter-spacing: -0.025em;
+}
+
+.product-actions p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.2rem;
+  margin: 0;
+}
+
+.product-actions a:first-child {
+  display: inline-block;
+  padding: 0.7rem 1rem;
+  border: 1px solid var(--text);
+  border-radius: 2px;
+  background: var(--text);
+  color: var(--bg);
+  text-decoration: none;
+}
+
+.product-actions a:first-child:hover,
+.product-actions a:first-child:focus {
+  background: var(--bg);
+  color: var(--text);
+}
+
+.product-sample {
+  width: min(100%, 34rem);
+  justify-self: end;
+  margin: 0;
+  border: 1px solid #41324d;
+  background: #21182e;
+  color: #f7efff;
+}
+
+.product-sample figcaption {
+  padding: 0.65rem 1rem;
+  border-bottom: 1px solid #665072;
+  color: #f6bbd9;
+  font: 650 0.85rem/1.5 var(--sans);
+}
+
+.product-sample pre {
+  margin: 0;
+  padding: clamp(1.15rem, 4vw, 2rem);
+  border: 0;
+  background: transparent;
+  font-size: 0.92rem;
+  line-height: 1.75;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.product-sample code {
+  font-size: inherit;
+}
+
+.product-section {
+  max-width: 52rem;
+  border-top: 1px solid var(--line);
+  padding-block: 1.8rem 0.65rem;
+}
+
+.is-project-page .product-section > h2,
+.product-options h3 {
+  margin-top: 0;
+}
+
+.product-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.product-section pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 50rem) {
+  .product-hero,
+  .product-options {
+    grid-template-columns: 1fr;
+  }
+
+  .product-sample {
+    justify-self: start;
+  }
+
+  .product-options {
+    gap: 0;
+  }
+}

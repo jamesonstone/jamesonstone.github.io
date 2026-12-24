@@ -13,6 +13,14 @@ projects_index: true
 ## Public Projects
 
 <ul class="project-list project-list--featured">
+  <li class="project-list__lead">
+    <article class="project-entry">
+      <h3><a href="{{ '/kit/' | relative_url }}">Kit</a></h3>
+      <p class="project-entry__meta">Repository-local contracts for coding agents</p>
+      <p>A provider-neutral CLI that installs agent contracts and contextual rules, maintains project memory, and validates repository guidance.</p>
+      <p class="project-entry__links"><a href="{{ '/kit/#install' | relative_url }}">Install Kit</a><a href="https://github.com/jamesonstone/kit">Source</a></p>
+    </article>
+  </li>
   <li>
     <article class="project-entry">
       <h3><a href="{{ '/hexpad/' | relative_url }}">HexPad</a></h3>
@@ -27,14 +35,6 @@ projects_index: true
       <p class="project-entry__meta">Attention for active Git work</p>
       <p>A native macOS window and CLI for tracking open pull requests, review feedback, merge conflicts, and GitHub Actions across your projects.</p>
       <p class="project-entry__links"><a href="https://github.com/jamesonstone/hyperlite/blob/main/docs/USER_GUIDE.md">Read the guide</a><a href="https://github.com/jamesonstone/hyperlite">Source</a></p>
-    </article>
-  </li>
-  <li>
-    <article class="project-entry">
-      <h3><a href="https://github.com/jamesonstone/kit">Kit</a></h3>
-      <p class="project-entry__meta">Repository-local contracts for coding agents</p>
-      <p>A provider-neutral CLI that installs agent contracts and contextual rules, maintains project memory, and validates repository guidance.</p>
-      <p class="project-entry__links"><a href="https://github.com/jamesonstone/kit#how-kit-works">Get started</a><a href="https://github.com/jamesonstone/kit">Source</a></p>
     </article>
   </li>
   <li>

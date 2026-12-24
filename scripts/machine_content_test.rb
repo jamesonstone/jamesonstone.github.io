@@ -14,7 +14,7 @@ class MachineContentTest < Minitest::Test
     Dir.mktmpdir("machine-content") do |temporary_root|
       root = File.realpath(temporary_root)
       %w[_config.yml _data _layouts _includes _posts assets index.md about.md projects.md
-         reasoning-machines.md hexpad paintings art blog feed.xml llms.txt llms-full.txt full-llms.txt
+         reasoning-machines.md kit hexpad paintings art blog feed.xml llms.txt llms-full.txt full-llms.txt
          metrics].each do |path|
         FileUtils.cp_r(File.join(ROOT, path), root)
       end
@@ -71,11 +71,13 @@ class MachineContentTest < Minitest::Test
       assert_includes about, "[keep it lit](#{art_post_url})"
       projects = File.read(File.join(root, "_site", "projects", "index.html"))
       assert_match(/<header[^>]*\bid="projects"[^>]*>\s*<h1>Projects<\/h1>/, projects)
+      assert_match(%r{<ul class="project-list project-list--featured">\s*<li class="project-list__lead">\s*<article[^>]*>\s*<h3><a href="/kit/">Kit</a>}, projects)
       %w[ghost cat].each do |subject|
         assert_includes full, "https://jamesonstone.io/assets/images/art/rubber-hose-#{subject}.webp"
       end
       assert_art_previews(File.join(root, "_site"))
       assert_reasoning_machines_directory(File.join(root, "_site"), full)
+      assert_product_pages(File.join(root, "_site"), full)
       assert_hexpad_export(full)
       assert_includes File.read(File.join(root, "_site", "llms.txt")), "[InExo AI](https://inexo.ai/)"
       assert_includes full, "The Internet was Always Just a Transport Layer"
@@ -154,6 +156,23 @@ class MachineContentTest < Minitest::Test
   end
 
   private
+
+  def assert_product_pages(site, full)
+    %w[kit hexpad].each do |product|
+      page = File.read(File.join(site, product, "index.html"))
+      assert_includes page, '<body class="is-section-index is-project-page">'
+      assert_includes page, '<header class="section-masthead product-hero">'
+      assert_includes page, 'href="/projects/" aria-current="location"'
+      assert_includes page, %(rel="canonical" href="https://jamesonstone.io/#{product}/")
+      assert_includes page, 'id="install"'
+    end
+
+    kit = full[%r{^Source: https://jamesonstone\.io/kit/$\n(.*?)^## HexPad$}m, 1]
+    assert kit, "expected a public Kit section"
+    assert_includes kit, "[Download Kit](https://github.com/jamesonstone/kit/releases/latest)"
+    assert_includes kit, "[View source on GitHub](https://github.com/jamesonstone/kit)"
+    assert_match(%r{^go install github\.com/jamesonstone/kit/v3/cmd/kit@latest$}, kit)
+  end
 
   def assert_hexpad_export(full)
     section = full[%r{^Source: https://jamesonstone\.io/hexpad/$\n(.*?)^## Paintings$}m, 1]
