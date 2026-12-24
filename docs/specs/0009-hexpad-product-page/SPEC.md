@@ -30,7 +30,7 @@ Build the page in the existing Jekyll site and render it with the shared shell. 
 
 ## DECISIONS
 
-Host the page on the existing GitHub Pages site so the two listings can use `https://jamesonstone.io/hexpad/` as the canonical URL. Link to the latest release rather than a versioned VSIX so the download does not go stale.
+Host the page on the existing GitHub Pages site so the two listings can use `https://jamesonstone.io/hexpad/` as the canonical URL. Link to the latest release rather than a versioned VSIX so the download does not go stale. Use Markdown source for the shared web page and full-content export so the install list and release links retain their semantics.
 
 ## DISCOVERIES
 

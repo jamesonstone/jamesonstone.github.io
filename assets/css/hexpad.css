@@ -33,14 +33,15 @@
   letter-spacing: -0.025em;
 }
 
-.hexpad-actions {
+.hexpad-actions p {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.75rem 1.2rem;
+  margin: 0;
 }
 
-.hexpad-download {
+.hexpad-actions a:first-child {
   display: inline-block;
   padding: 0.7rem 1rem;
   border: 1px solid var(--text);
@@ -50,8 +51,8 @@
   text-decoration: none;
 }
 
-.hexpad-download:hover,
-.hexpad-download:focus {
+.hexpad-actions a:first-child:hover,
+.hexpad-actions a:first-child:focus {
   background: var(--bg);
   color: var(--text);
 }
