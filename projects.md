@@ -15,6 +15,14 @@ projects_index: true
 <ul class="project-list project-list--featured">
   <li>
     <article class="project-entry">
+      <h3><a href="{{ '/hexpad/' | relative_url }}">HexPad</a></h3>
+      <p class="project-entry__meta">Prompt drafting in VS Code</p>
+      <p>An open-source extension for writing coding-agent prompts in Markdown, with task templates and a freeform Scratchpad.</p>
+      <p class="project-entry__links"><a href="{{ '/hexpad/#install' | relative_url }}">Install HexPad</a><a href="https://github.com/jamesonstone/hexpad">Source</a></p>
+    </article>
+  </li>
+  <li>
+    <article class="project-entry">
       <h3><a href="https://github.com/jamesonstone/hyperlite">Hyperlite</a></h3>
       <p class="project-entry__meta">Attention for active Git work</p>
       <p>A native macOS window and CLI for tracking open pull requests, review feedback, merge conflicts, and GitHub Actions across your projects.</p>

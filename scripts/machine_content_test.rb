@@ -14,7 +14,7 @@ class MachineContentTest < Minitest::Test
     Dir.mktmpdir("machine-content") do |temporary_root|
       root = File.realpath(temporary_root)
       %w[_config.yml _data _layouts _includes _posts assets index.md about.md projects.md
-         reasoning-machines.md paintings art blog feed.xml llms.txt llms-full.txt full-llms.txt
+         reasoning-machines.md hexpad paintings art blog feed.xml llms.txt llms-full.txt full-llms.txt
          metrics].each do |path|
         FileUtils.cp_r(File.join(ROOT, path), root)
       end
@@ -76,6 +76,7 @@ class MachineContentTest < Minitest::Test
       end
       assert_art_previews(File.join(root, "_site"))
       assert_reasoning_machines_directory(File.join(root, "_site"), full)
+      assert_hexpad_export(full)
       assert_includes File.read(File.join(root, "_site", "llms.txt")), "[InExo AI](https://inexo.ai/)"
       assert_includes full, "The Internet was Always Just a Transport Layer"
       index = File.read(File.join(root, "_site", "index.html"))
@@ -153,6 +154,20 @@ class MachineContentTest < Minitest::Test
   end
 
   private
+
+  def assert_hexpad_export(full)
+    section = full[%r{^Source: https://jamesonstone\.io/hexpad/$\n(.*?)^## Paintings$}m, 1]
+    assert section, "expected a public HexPad section"
+    html, stderr, status = Open3.capture3(
+      "bundle", "exec", "ruby", "-e", 'require "kramdown"; puts Kramdown::Document.new(STDIN.read).to_html',
+      stdin_data: section, chdir: ROOT
+    )
+    assert status.success?, stderr
+    assert_includes html, '<a href="https://github.com/jamesonstone/hexpad/releases/latest">Download the VSIX</a>'
+    assert_includes html, '<a href="https://github.com/jamesonstone/hexpad">View source on GitHub</a>'
+    assert_match(/<ol>\s*<li>Download the .*?latest GitHub release.*?<\/ol>/m, html)
+    assert_equal 1, html.scan("<pre").length, "only the sample draft should render as a code block"
+  end
 
   def assert_reasoning_machines_directory(site, full)
     directory = File.read(File.join(site, "reasoning-machines", "index.html"))
