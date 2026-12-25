@@ -17,6 +17,7 @@ Put the AGI in the bag, bro.
 
 ## Latest Posts
 
+- [Memory Systems XXXIX: One of the Threads](https://jamesonstone.io/blog/2026/12/25/memory-systems-one-of-the-threads.html): A memory system sits inside the process it tries to understand, as one of the threads.
 - [three perfections](https://jamesonstone.io/blog/2026/12/24/three-perfections.html): An ink-wash river crossing with a three-line prayer.
 - [rain off the rocks](https://jamesonstone.io/blog/2026/12/24/rain-off-the-rocks.html): A watercolor of a warrior watching a rain-wet mountain pass.
 - [The Deployment Monolith](https://jamesonstone.io/blog/2026/12/24/the-deployment-monolith.html): Separate services are not modular if a central orchestrator still develops, deploys, and operates them as one system.
