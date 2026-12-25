@@ -31,4 +31,4 @@ Where I land is that memory can hand over a pointer without handing over the thi
 
 [1] Bingyang Wang, Xinyan Velocity Yu, Yunjie Tian, Haozheng Luo, Di Fu, Nuno Vasconcelos, and Yijiang Li, "Demystifying Thinking With Images," arXiv:2612.12272, December 2026. https://arxiv.org/abs/2612.12272
 
-*[A philosophical exploration in memory systems](/blog/2026/11/08/memory-systems-introduction.html), part 38.* [Terms](/blog/2026/11/08/memory-systems-terms.html) · [Previous: Don't Eat the Menu](/blog/2026/12/21/memory-systems-dont-eat-the-menu.html)
+*[A philosophical exploration in memory systems](/blog/2026/11/08/memory-systems-introduction.html), part 38.* [Terms](/blog/2026/11/08/memory-systems-terms.html) · [Previous: Don't Eat the Menu](/blog/2026/12/21/memory-systems-dont-eat-the-menu.html) · [Next: One of the Threads](/blog/2026/12/25/memory-systems-one-of-the-threads.html)
