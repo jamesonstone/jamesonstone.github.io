@@ -48,3 +48,9 @@ Kit has a product page with release links, install instructions, and a short com
 ## REPOSITORY MEMORY
 
 DESIGN.md records the shared product-page design and Kit’s placement. The HexPad feature spec links to this page for the common design.
+
+## Kit design essay
+
+GH-323 adds a reading section to the Kit page. Keep the overview and install instructions easy to reach. Explain the distinction between repository knowledge, contextual rules, and repeatable checks through one example and link to the published research. Use Markdown for the essay so both full-content exports carry the same prose.
+
+The Jekyll build and site validator passed. The safe-mode fixture passed 335 assertions and verifies the essay heading and a research link in the export. Chromium checked the reading section from 320 to 1440 pixels with visible focus and no horizontal overflow. All three published research destinations returned HTTP 200.
