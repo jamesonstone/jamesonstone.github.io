@@ -13,7 +13,7 @@ Consider a stale heading in a README. The agent can compare the entire diff with
 
 The same authority across contexts makes ownership more important. Two agents can take separate worktrees and complete separate pull requests. A shared branch or deployment action needs one owner so parallel work does not duplicate a write. The assignment also carries the target and any limits. A delegated agent can act within those limits using the access its host provides.
 
-Kit's checks cover the contract delivered to a repository, the embedded rules, and recognition of prior PR templates during reconciliation. Those checks establish what guidance reaches an agent. A comparison across agent hosts would be needed to measure whether the new guidance produces fewer handoffs or catches a different set of mistakes.
+Kit's checks verify the contract and rules it distributes to a repository, and confirm that reconciliation recognizes prior PR templates. A comparison across agent hosts would be needed to measure whether the new guidance produces fewer handoffs or catches a different set of mistakes.
 
 ## References
 
