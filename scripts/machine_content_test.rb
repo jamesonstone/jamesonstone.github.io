@@ -172,6 +172,8 @@ class MachineContentTest < Minitest::Test
     assert_includes kit, "[Download Kit](https://github.com/jamesonstone/kit/releases/latest)"
     assert_includes kit, "[View source on GitHub](https://github.com/jamesonstone/kit)"
     assert_match(%r{^go install github\.com/jamesonstone/kit/v3/cmd/kit@latest$}, kit)
+    assert_match(/^## Why Kit exists$/, kit)
+    assert_includes kit, "[What the Repo Knows](https://jamesonstone.io/blog/2026/11/22/coding-agent-harness-research-what-the-repo-knows.html)"
   end
 
   def assert_hexpad_export(full)

@@ -103,6 +103,11 @@
   overflow-wrap: anywhere;
 }
 
+.product-essay > p {
+  max-width: 68ch;
+  font-family: var(--body);
+}
+
 @media (max-width: 50rem) {
   .product-hero,
   .product-options {
