@@ -23,4 +23,4 @@ The objection to this is fair: if everyone is inside the process, nobody can say
 
 [1] Stephen West, "Episode #254 ... The Philosophy of Alan Watts - What is reality?," *Philosophize This!*, December 2, 2026. Quotations are from my own transcript of the episode audio, which is unofficial; no official transcript had been posted.
 
-*[A philosophical exploration in memory systems](/blog/2026/11/08/memory-systems-introduction.html), part 39.* [Terms](/blog/2026/11/08/memory-systems-terms.html) · [Previous: Reference and Resource](/blog/2026/12/22/memory-systems-reference-and-resource.html)
+*[A philosophical exploration in memory systems](/blog/2026/11/08/memory-systems-introduction.html), part 39.* [Terms](/blog/2026/11/08/memory-systems-terms.html) · [Previous: Reference and Resource](/blog/2026/12/22/memory-systems-reference-and-resource.html) · [Next: Why Not an L7 Proxy First](/blog/2026/12/26/memory-systems-why-not-an-l7-proxy-first.html)
