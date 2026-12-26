@@ -17,6 +17,7 @@ Put the AGI in the bag, bro.
 
 ## Latest Posts
 
+- [Information Refineries, Not Mines](https://jamesonstone.io/blog/2026/12/26/information-refineries-not-mines.html): Closed computation refines information already in its inputs; synthesis across domains can still change what we look for next.
 - [Memory Systems XL: Why Not an L7 Proxy First](https://jamesonstone.io/blog/2026/12/26/memory-systems-why-not-an-l7-proxy-first.html): An L7 proxy is the wrong first architecture for Nightingale. Keep the mesh contract on Unix domain sockets.
 - [Memory Systems XXXIX: One of the Threads](https://jamesonstone.io/blog/2026/12/25/memory-systems-one-of-the-threads.html): A memory system sits inside the process it tries to understand, as one of the threads.
 - [three perfections](https://jamesonstone.io/blog/2026/12/24/three-perfections.html): An ink-wash river crossing with a three-line prayer.
