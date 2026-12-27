@@ -17,6 +17,7 @@ Put the AGI in the bag, bro.
 
 ## Latest Posts
 
+- [the gust](https://jamesonstone.io/blog/2026/12/27/the-gust.html): A black-and-gray study of a Japanese maple with leaves carried by the wind.
 - [what the wind carries](https://jamesonstone.io/blog/2026/12/26/what-the-wind-carries.html): An American traditional tattoo flash study of a weeping cherry in full bloom.
 - [Coding-Agent Harness Research IX: Scope Carries Authority](https://jamesonstone.io/blog/2026/12/26/coding-agent-harness-research-scope-carries-authority.html): Kit gives agents the same delivery authority within the assigned scope and asks them to record verified diff evidence.
 - [Information Refineries, Not Mines](https://jamesonstone.io/blog/2026/12/26/information-refineries-not-mines.html): Closed computation refines information already in its inputs; synthesis across domains can still change what we look for next.
