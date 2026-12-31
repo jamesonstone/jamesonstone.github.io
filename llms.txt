@@ -17,6 +17,7 @@ Put the AGI in the bag, bro.
 
 ## Latest Posts
 
+- [Coding-Agent Harness Research X: One Skill, Several Discovery Paths](https://jamesonstone.io/blog/2026/12/31/coding-agent-harness-research-one-skill-several-discovery-paths.html): Kit validates one repository-owned skill bundle and links it into explicitly configured discovery paths.
 - [On the Lindy-ness of Household Products](https://jamesonstone.io/blog/2026/12/31/on-the-lindy-ness-of-household-products.html): Old household products stay because they work. A new product needs a track record, not only a better story.
 - [Expertise at the Limit](https://jamesonstone.io/blog/2026/12/29/expertise-at-the-limit.html): Expertise still matters at the limit. In the easy middle, a few beginners on tractors are enough.
 - [Slow to React](https://jamesonstone.io/blog/2026/12/29/slow-to-react.html): When a company becomes the villain of the week, wait until the noise settles before you walk away.
