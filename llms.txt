@@ -17,6 +17,7 @@ Put the AGI in the bag, bro.
 
 ## Latest Posts
 
+- [Coding-Agent Harness Research XI: The Harness Outside the Commit](https://jamesonstone.io/blog/2027/01/01/coding-agent-harness-research-the-harness-outside-the-commit.html): Kit can keep the working spec close to the code and archive it locally without adding harness files to the product commit.
 - [Don't Sweat the Technique](https://jamesonstone.io/blog/2027/01/01/dont-sweat-the-technique.html): Current performance is a snapshot. Keep verdicts about methods provisional.
 - [Coding-Agent Harness Research X: One Skill, Several Discovery Paths](https://jamesonstone.io/blog/2026/12/31/coding-agent-harness-research-one-skill-several-discovery-paths.html): Kit validates one repository-owned skill bundle and links it into explicitly configured discovery paths.
 - [On the Lindy-ness of Household Products](https://jamesonstone.io/blog/2026/12/31/on-the-lindy-ness-of-household-products.html): Old household products stay because they work. A new product needs a track record, not only a better story.
