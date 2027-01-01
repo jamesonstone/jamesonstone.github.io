@@ -13,6 +13,8 @@ Kit makes the discovery difference explicit [1]. A project can enable Agent Skil
 
 A symlink trades synchronization for filesystem dependence. It only helps when a checkout preserves links and the host follows them. Kit checks the canonical bundle locally and reports occupied destinations. If the team changes its configuration, the old links remain until the team removes them. This preserves existing entries and makes removing a discovery path a separate repository change that reviewers can see. Each host still decides when it loads a skill and what the skill can do.
 
+A shared bundle also needs an owner for updates. If a Kit change affects a command or workflow a skill documents, update the skill in the same pull request and point it to `kit guide` or the canonical repository guidance.
+
 On macOS, Kit's tests read the same reference and asset through links in two configured roots. They also confirmed that forced reconciliation preserved occupied paths. The project check flagged host extensions as advisories and failed on invalid standard metadata. A Windows cross-build passed. Windows link creation remains unverified at runtime.
 
 In an earlier isolated Claude Code 2.1.358 run, the skill appeared in the startup lists after the per-skill symlink was created and disappeared when the link was removed. The host could access a bundled reference and asset through the link before calling the model. The test had no signed-in model session, so it left model-driven reference following unverified.
